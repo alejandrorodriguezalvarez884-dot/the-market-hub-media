@@ -16,3 +16,6 @@ own colour.
 
 The logos are the companies' trademarks: they name the company a slide talks about, nothing more.
 A missing one is added the same way; a company with none here is written as text.
+
+- anthropic.svg: Simple Icons (CC0), the "anthropic" icon of simple-icons 13.21.0, filled #191919; added 2026-11-30 for the
+  Aprende reel on index entry.

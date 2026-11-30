@@ -30,6 +30,7 @@ en la fila.
 | 2026-11-23 | Comprar con acciones: la ecuación de canje, la prima y el hueco (CrowdStrike compra Zscaler, 1,135 acciones por cada una; prima del 33,7 % con los cierres del viernes; a las 18:06, Zscaler +15,2 %, CrowdStrike −10,8 %, canje de 232,37 $ frente a 224,43 $: hueco del 3,5 %; el cambio de cromos; concepto nuevo, fuera de «Por hacer») | `2026-11-23-canje-en-acciones` |
 | 2026-11-25 | Los tipos de la Fed y por qué mueven la bolsa: la deuda, el bono y el valor del futuro (el objetivo, del 3,75 % al 4,00 %, FRED; la PCE de octubre al 3,8 % y un 98 % de probabilidad de subida en diciembre según CME Group; a las 18:06, Nasdaq 100 −3,2 % y Dow −0,7 %; en 2022, de 0,25 % a 4,50 % y el Nasdaq 100 −33,0 % frente al Dow −8,8 %; la panadería y los 100 € a diez años) | `2026-11-25-tipos-de-la-fed` |
 | 2026-11-27 | Preapertura, postcierre y por qué una acción abre con hueco (Vertex anuncia con la sesión cerrada que la FDA retrasa hasta tres meses su decisión sobre el povetacicept; postcierre a 520 $; el jueves, Acción de Gracias, cerrado; abre el viernes a 517,37 $ frente a 564,12 $, hueco del −8,3 %; Nvidia, +5,1 % en la preapertura, +1,8 % en la apertura y −0,6 % a las 18:06; la tienda y la bici; sesión corta del Black Friday) | `2026-11-27-preapertura-y-huecos` |
+| 2026-11-30 | Entrar en un índice: el índice es una lista con pesos y los fondos que lo copian compran al que entra, al cierre (Anthropic entra al cierre del 30 en los MSCI Global Standard, grandes empresas, y el 21 de diciembre en los FTSE; salió a 83 $ el 19; a las 18:07, 100,90 $, +9,8 % desde el viernes y +21,6 % desde la salida; Tesla en 2020, +70,3 % del anuncio del 16 de noviembre a su último día fuera, el 18 de diciembre, con 4,3 veces el volumen normal, y −6,5 % el 21, ya dentro; la foto de grupo; de la lista, n.º 28, con MSCI) | `2026-11-30-entrar-en-un-indice` |
 
 ### Por hacer
 
@@ -62,7 +63,6 @@ concepto que no está en la lista se puede hacer si hoy lo pide el mercado; se a
 25. El dólar fuerte y las multinacionales
 26. Rentabilidad en dólares y en euros: el tipo de cambio
 27. Una salida a bolsa (OPV / IPO), paso a paso
-28. El rebalanceo de un índice: qué pasa cuando una empresa entra en el S&P 500
 29. Qué mueve el petróleo: la OPEP+ y los inventarios
 30. El oro como refugio
 31. El capex: lo que gastan las grandes en centros de datos
