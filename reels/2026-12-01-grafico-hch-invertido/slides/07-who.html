@@ -1,0 +1,32 @@
+<!doctype html>
+<!-- The name and the dates: Texas Instruments, March to July 2025, with prices and months -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+<link rel="stylesheet" href="../../../theme/chart.css">
+</head>
+<body class="light chart-reel" data-bg="plain">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Lee el gráfico</header>
+<main class="reel">
+<p class="kicker in">El valor</p>
+<div class="reveal pop" data-say="texas">
+  <div><b>Texas Instruments</b><small>Marzo a julio de 2025</small></div>
+</div>
+<div class="plot"><canvas class="chart"></canvas></div>
+<p class="source in" data-say="texas">Texas Instruments (TXN) · velas diarias · Yahoo Finance</p>
+</main>
+<script src="../data/candles.js"></script>
+<script src="../data/episode.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/chart.js"></script>
+<script>
+reelChart("canvas.chart", chartOf({
+  show: [{ to: EPISODE.peak }],
+  axis: { say: "texas" },
+  marks: [{ type: "level", price: EPISODE.line, from: EPISODE.n1, dash: true, at: 0, for: 0.01, label: "189,90 $" }],
+}));
+</script>
+</body>
+</html>
