@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="tape">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Cierre</header>
+<main class="reel">
+<p class="kicker in">Wall Street cierra · martes 1</p>
+<h1 class="in">Tercer día<br><span class="g">en verde</span></h1>
+<div class="card chartcard in">
+  <div class="chart-head"><span class="name">S&amp;P 500<small>Las últimas 10 sesiones · en %</small></span></div>
+  <div id="streak"></div>
+  <p class="note">Cierre de cada día frente al anterior · Yahoo Finance</p>
+</div>
+<span class="sticker amber small pop" data-say="mínimo"><span class="logo"><img src="../../../theme/logos/nvidia.svg" alt="Nvidia"></span> Mínimo del año: hace 11 días</span>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>reelStreak("#streak", { symbol: "^GSPC", day: "2026-12-01", days: 10, run: 3, label: "3 seguidos", at: 0.1, run_say: 0.7 });</script>
+</body>
+</html>

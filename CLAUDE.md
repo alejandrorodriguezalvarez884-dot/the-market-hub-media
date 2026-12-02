@@ -144,6 +144,16 @@ slop, sin cambiar mucho el estilo»): mismo formato, pero sin el «¿Qué está 
 preguntas de una o dos palabras que se contestan solas, sin muletillas y sin la misma pregunta final
 cada día; `make reelcheck` rechaza las más claras (`DAILY_SLOP` en `reels.py`) antes de pagar la voz.
 
+**Y los diarios cuentan una historia, con gráficas de datos reales** (el usuario, 2026-12-02:
+«Quiero que cuenten una historia y que mejoren mucho las gráficas y cómo muestran las cosas. Que
+sean interesantes y no solo una recopilación de noticias y datos»): un solo hilo por reel en seis a
+ocho escenas (de dónde viene, qué ha pasado, por qué, qué pesa en contra, qué queda abierto), lo
+demás al pie; las series se leen con `make reeldata` (Yahoo Finance: barras de 5 minutos y un año
+de cierres, en `data/series.js`, con los hechos que dan sentido a la cifra) y se dibujan con
+`theme/reel-charts.js` (la línea de la sesión que avanza con la voz, la racha, las barras, el mapa
+de sectores, la cadena de causa y efecto). `make reelcheck` rechaza más de ocho escenas o menos de
+tres gráficas. El modelo: `examples/2026-12-01-close/`. Siguen en HTML.
+
 **Los reels a demanda y sus vídeos largos se dibujan con Remotion** (el usuario, 2026-11-09:
 «usar remotion para los videos»; todo en [docs/remotion.md](docs/remotion.md)): cada escena es
 un componente de React (`slides/<escena>.tsx`) con el kit de Market Hub (`remotion/src/kit/`: los

@@ -29,3 +29,7 @@ reels/*/voice/
 # Remotion: its Chrome Headless Shell and the bundler's cache (remotion/, docs/remotion.md)
 .remotion/
 .cache/
+
+# The daily reels' model (examples/): made to look at, never published
+examples/*/build/
+examples/*/voice/

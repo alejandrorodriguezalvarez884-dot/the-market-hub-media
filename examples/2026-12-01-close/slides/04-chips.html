@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="tape">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Cierre</header>
+<main class="reel center">
+<p class="kicker in">Los chips</p>
+<h1 class="small in">La chispa: <span class="y">Cerebras</span></h1>
+<div class="card in">
+  <p class="label">Martes 1 · frente al lunes</p>
+  <div id="bars"></div>
+  <p class="note">Yahoo Finance, al cierre</p>
+</div>
+<span class="sticker amber small pop" data-say="alianza"><span class="logo"><img src="../../../theme/logos/nvidia.svg" alt="Nvidia"></span> Alianza de varios años</span>
+<span class="sticker green small tilt pop" data-say="Nvidia#2+0.9">Cerebras: 4 días seguidos al alza</span>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>reelBars("#bars", { sort: false, hl: ["Cerebras", "AMD", "Nvidia"], rows: [
+  ["Cerebras", 17.3, "", "diecisiete"], ["AMD", 8.4, "amd", "AMD"], ["Nvidia", 2.7, "nvidia", "Nvidia#2"],
+  ["Nasdaq 100", 1.7, "", "Nvidia#2+0.5"], ["S&P 500", 0.8, "", "Nvidia#2+0.65"]] });</script>
+</body>
+</html>

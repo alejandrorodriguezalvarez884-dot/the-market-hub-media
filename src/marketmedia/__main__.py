@@ -26,6 +26,7 @@
     python -m marketmedia reel <reel> [--dry-run]        speak it, draw it and make the film (build/reel.mp4)
     python -m marketmedia reelpost <reel>                publish it on Instagram, write it down, tell the portal, then on X
     python -m marketmedia reelx <reel>                   post its thread on X with the film (when reelpost could not)
+    python -m marketmedia reeldata <reel> <symbol>...     the series a daily reel's charts draw (5-minute bars and a year of closes), into its data/
     python -m marketmedia candles <reel> <symbol> <from> <to>   a chart-reading reel's daily candles, from Yahoo Finance, into its data/
 
 <video> is the folder's name, or a part of it that only one video has.
@@ -466,6 +467,20 @@ def _film(args, channel) -> int:
     return 0
 
 
+def _reeldata(args, channel) -> int:
+    """Read the series a daily reel's charts draw, from Yahoo Finance, into its data/series.js, and
+    say what gives each figure its meaning (series.facts)."""
+    import json
+
+    from . import series
+    reel = reels.find(args.reel)
+    for symbol, given in series.keep(reel.path, args.symbols).items():
+        print(f"{symbol}  {given['name']}: {len(given['intraday'])} bars of 5 minutes, {len(given['daily'])} days, read {given['read_at']}")
+        print(json.dumps(series.facts(given, args.day), indent=2, ensure_ascii=False))
+    print(f"{reel.path.name}/data/series.js")
+    return 0
+
+
 def _candles(args, channel) -> int:
     """Read a stock's or an index's daily candles from Yahoo Finance into a reel's data/."""
     reel = reels.find(args.reel)
@@ -605,6 +620,10 @@ def main(argv: list[str] | None = None) -> int:
     xing = commands.add_parser("reelx")
     xing.add_argument("reel")
     xing.add_argument("--again", action="store_true")
+    series_of = commands.add_parser("reeldata")
+    series_of.add_argument("reel")
+    series_of.add_argument("symbols", nargs="+", help="as Yahoo Finance writes them: ^GSPC ^NDX NVDA CL=F")
+    series_of.add_argument("--day", help="the session the facts are about (the last one if not said)")
     reading = commands.add_parser("candles")
     reading.add_argument("reel")
     reading.add_argument("symbol", help="as Yahoo Finance writes it: TSLA, ^GSPC, ^NDX")
@@ -617,7 +636,7 @@ def main(argv: list[str] | None = None) -> int:
     run = {"new": _new, "status": _status, "check": _check, "frames": _frames, "voice": _voice, "render": _render,
            "kit": _kit, "published": _published, "auth": _auth, "upload": _upload, "instagram": _instagram,
            "story": _story, "carousel": _carousel, "posts": _posts, "xcheck": _xcheck, "xpost": _xpost, "xwho": _xwho, "xposted": _xposted, "xfront": _xfront,
-           "reelnew": _reelnew, "longnew": _longnew, "reelcheck": _reelcheck, "reel": _reel, "reelpost": _reelpost, "reelx": _reelx, "candles": _candles, "film": _film}[args.command]
+           "reelnew": _reelnew, "longnew": _longnew, "reelcheck": _reelcheck, "reel": _reel, "reelpost": _reelpost, "reelx": _reelx, "candles": _candles, "reeldata": _reeldata, "film": _film}[args.command]
     try:
         return run(args, channels.load())
     except (LookupError, ValueError, FileNotFoundError, PermissionError, RuntimeError, scripts.Invalid, xposts.Invalid) as exc:

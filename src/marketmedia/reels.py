@@ -103,7 +103,11 @@ def every(root: Path | None = None) -> list[Reel]:
 
 
 def find(name: str, root: Path | None = None) -> Reel:
-    """The reel with this folder name, or the only one whose name has ``name`` in it."""
+    """The reel with this folder name, or the only one whose name has ``name`` in it; or the
+    example a path leads to (examples/2026-12-01-close: the daily reels' model, never published)."""
+    path = (root or ROOT) / name
+    if "/" in name and (path / "script.md").is_file() and NAME.fullmatch(path.name):
+        return Reel(path)
     reels = every(root)
     exact = [r for r in reels if r.name == name]
     matches = exact or [r for r in reels if name and name in r.name]
@@ -189,6 +193,8 @@ def problems(reel: Reel, channel: Channel) -> list[str]:
     found = scripts.problems(script)
     if reel.daily:
         found += sounds_made(script)
+        drawn = [reel.drawing(scene.name) for scene in script.scenes]
+        found += told_as_a_list(script, sum(1 for d in drawn if d and d.suffix == ".html" and charted(d.read_text(encoding="utf-8"))))
     if script.voice and script.voice not in channel.reel_voice_names():
         found.append(f"'voice: {script.voice}' is not one of [reel.voices] in channel.toml")
     if script.kind != "reel":
@@ -257,6 +263,31 @@ def sounds_made(script: scripts.Script) -> list[str]:
     if len(asked) > QUESTIONS:
         found.append(f"sounds machine-made: {len(asked)} questions before the last scene ({', '.join(asked)}); "
                      f"{QUESTIONS} at most: say the answer as a fact")
+    return found
+
+
+# A daily reel tells one story with charts of real data, not a list of news on cards (the owner,
+# 2026-12-02: "quiero que cuenten una historia y que mejoren mucho las gráficas y cómo muestran las
+# cosas. Que sean interesantes y no solo una recopilación de noticias y datos"). What can be counted
+# of that is counted here; the rest is the skill (daily-reel, steps 2 to 4).
+STORY_SCENES = 8    # scenes at most: by 2026-12-01 every daily reel had nine, one per piece of news
+STORY_CHARTS = 3    # slides that draw real data with theme/reel-charts.js, at least
+STORY_FROM = 5      # scenes from which the charts are counted: a real reel, not a stub
+CHART = re.compile(r"\breel(Line|Bars|Tiles|Streak)\s*\(")
+
+
+def charted(slide: str) -> bool:
+    """Whether a slide draws one of the theme's charts (theme/reel-charts.js)."""
+    return bool(CHART.search(slide))
+
+
+def told_as_a_list(script: scripts.Script, charts: int) -> list[str]:
+    """What makes a daily reel a list instead of a story: too many scenes, too few charts."""
+    found = []
+    if len(script.scenes) > STORY_SCENES:
+        found.append(f"told as a list: {len(script.scenes)} scenes; {STORY_SCENES} at most. One thread; what is not part of it goes to the caption")
+    if len(script.scenes) >= STORY_FROM and charts < STORY_CHARTS:
+        found.append(f"told as a list: {charts} slides draw a chart (reelLine, reelBars, reelTiles, reelStreak); {STORY_CHARTS} at least (make reeldata)")
     return found
 
 

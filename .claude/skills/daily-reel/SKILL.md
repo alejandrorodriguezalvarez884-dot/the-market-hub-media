@@ -93,18 +93,71 @@ reported (before the open, after the close, overnight) and who reports next, rea
 the 8-K, and tell how the shares took it. A large company's results is a scene of its own; in
 `week` and `ahead` the results of the week are a scene, or two.
 
-Pick **seven to ten things**, one per scene. A rumour, a price target or someone's call on a
-stock is not a fact for the reel. Politics only when it moved the market, and the move is the
-point.
+A rumour, a price target or someone's call on a stock is not a fact for the reel. Politics only
+when it moved the market, and the move is the point.
+
+## 2b. Find the story, and its series
+
+**A daily reel tells one story, with charts of real data; it is not a round-up** (the user,
+2026-12-02: "quiero que cuenten una historia y que mejoren mucho las gráficas y cómo muestran las
+cosas. Que sean interesantes y no solo una recopilación de noticias y datos"). By then every daily
+reel had nine scenes, one per piece of news (the indices, three movers, oil, results, tomorrow),
+each on the same card with bars. The model of what it is now: `examples/2026-12-01-close/` (that
+day's close, made again), to read before writing.
+
+From everything you read, find **the one thing today is about**, and say it in a sentence with a
+"but", a "because" or a "while" in it: "the chips bounce the day their boss testifies in
+Washington, while the 10-year bond goes above 5 %". If the sentence is "several things happened",
+keep looking: which one moved the index, and which others are its causes, its effects or its
+counterweight? Then choose only what belongs to that sentence:
+
+- **Where it comes from**: what makes today's figure mean something. Read it, do not guess it:
+
+  ```bash
+  make reeldata REEL=<folder> SYMBOLS="^GSPC ^NDX ^DJI NVDA CL=F ^TNX"
+  ```
+
+  reads from Yahoo Finance, for each symbol, the 5-minute bars of the last five sessions and a
+  year of daily closes, keeps them in `data/series.js` (what the charts draw), and prints the
+  facts worked out from them: the days in a row it has gone the same way, the last day it moved as
+  much, how far it is from its high and its low of the year, the week, the month and the year so
+  far, and at what time **in Spain** the session made its high and its low. Those are figures from
+  a source (Yahoo Finance, read now): name it in the script's sources. Ask for the indices, the two
+  to four stocks of the story, and oil, the bond or the dollar if they are part of it. Index
+  symbols start with `^`; futures end in `=F` (`ES=F` for `ahead`).
+- **What happened and why**: the cause, from its source, and the moment it shows on the chart (the
+  hour the line turned, the gap at the open).
+- **Who it reaches**: one to three stocks or sectors that moved *because of it*. A stock that moved
+  20 % for a reason of its own (a trial, a contract) is not part of the story.
+- **What weighs against it**, if anything does: the thing that did not go along (the bond, oil, the
+  sector that fell).
+- **What is left open**: the dated event that will settle it, with its time.
+
+**Six to eight scenes** (`make reelcheck` refuses more than eight). What is true and worth knowing
+but outside the thread (other movers, other results) goes in the caption, one line each, not in
+the film. On a day with no thread (flat indices, no news) the story is that: how narrow the day
+was, and what it is waiting for.
 
 ## 3. The script
 
 `script.md` (see `templates/reel/script.md` and the last reel in `reels/`): `kind: reel`, a
 title, a one-line description, a few tags and **every source**, each "what it is | address".
-Then the scenes, `## 01-hook` to `## 09-question`, each with what is said.
+Then the scenes, `## 01-hook` to the closing question (six to eight), each with what is said.
 
-- **A story, not a list** (the user, 2026-11-02, after the first reel: "inspírate más en el reel").
-  One thread for the day, told with tension and turns. The tension comes from the facts put side
+- **A story, not a list** (the user, 2026-11-02, after the first reel: "inspírate más en el reel";
+  and 2026-12-02: "que cuenten una historia... no solo una recopilación de noticias y datos").
+  One thread for the day (step 2b), in this order, each scene one beat of it:
+  1. **The hook**: today in one line, with what makes it odd or new.
+  2. **Where it comes from**: the fall before the bounce, the run, the level it is back at.
+  3. **Today**: what moved and how much, against what did not.
+  4. **Why**: the cause, and who it reaches.
+  5. **The counterweight**, if there is one.
+  6. **What is left open**: the next dated event, and the question.
+
+  Each scene starts from where the one before ended: the stock the last scene named, the figure it
+  left on screen, the "why" it raised. If two scenes can be swapped and nothing breaks, it is a
+  list. A reader who hears only the narration should be able to say afterwards what the day was
+  about, in one sentence: yours, of step 2b. The tension comes from the facts put side
   by side, not from tricks: "Wall Street abre en verde. Nvidia, en cambio, cae un cinco por ciento"
   says the turn without "Pero el protagonista va al revés". Short sentences, an ellipsis only where
   the voice really holds (three at most).
@@ -140,8 +193,13 @@ Then the scenes, `## 01-hook` to `## 09-question`, each with what is said.
 - **Spanish from Spain**, spoken, short sentences: a reel runs **60 to 100 seconds** (the owner, 2026-11-03; the reference ran
   1:37 to 1:43), about 170 to 250 words. Numbers as they are said ("un seis por ciento", "ciento quince mil millones"),
   rounded as a person would say them; the exact figure goes on the slide.
-- **01-hook**: the day in one line, with the moment and the day ("Wall Street abre la semana en
-  verde"). The first two seconds decide whether anyone stays.
+- **01-hook**: the day in one line, with the moment and the day ("Tercer día seguido en verde en
+  Wall Street. Tiran los chips: Nvidia marcaba su mínimo del año hace once días"). The first two
+  seconds decide whether anyone stays, and most decide with the sound off: a chart is drawing
+  itself from the first frame (step 4).
+- **A figure with what it means**: not "sube un 2,7 %" alone but "sube un 2,7 %, y sigue un tercio
+  por debajo de su máximo de octubre" (from `make reeldata`). One such comparison per scene at
+  most; three figures in a row is a table read aloud.
 - **The last scene** asks the viewer a question about what is coming, to answer in the comments,
   and says when the next reel is (the close at 22:00, or tomorrow's open). Asking what they think
   is fine; saying what we think the market will do is not.
@@ -162,8 +220,8 @@ close, week, ahead) are **always HTML pages**, as follows, never Remotion (the u
 "para los vídeos programados no quiero usar remotion"); `make reelcheck` refuses one in `.tsx`.
 
 One page per scene, `slides/<scene>.html`, upright at 1080 × 1920, with `theme/reel.css` and
-`theme/reel.js` (read the comments at the top of both). Start from the slides of the last reel:
-the same pieces in another order is the format. Each scene:
+`theme/reel.js` (read the comments at the top of both), and the charts of `theme/reel-charts.js`.
+Start from the slides of `examples/2026-12-01-close/`. Each scene:
 
 - `<body data-bg="...">` and a `<canvas class="bg">`: tape, candles, grid, city or plain (the
   question). Change the background from one scene to the next.
@@ -182,6 +240,30 @@ the same pieces in another order is the format. Each scene:
   in the headline or beside its name in a card (`.logo.big` for a scene about one company). The
   logos are in `theme/logos/` (`SOURCES.md` says where each comes from); one that is missing is
   added there the same way, from Simple Icons, or the name goes as text.
+- **A chart of real data in at least three scenes, and never the same kind twice in a row**
+  (`make reelcheck` counts them). A scene shows its beat of the story, it does not list it: the
+  card with three lines and three bars that every scene had until 2026-12-01 is now the exception,
+  for a calendar or a comparison of two things. Load `../data/series.js` before `reel.js`, and
+  `reel-charts.js` after it; the top of `theme/reel-charts.js` says every option. What each is for:
+
+  | What the scene says | Draw |
+  |---|---|
+  | How the session went, and when it turned | `reelLine`, `span: "day"`, one series in % with `base: "Cierre del lunes"`: green over the dashed line, red under it; `draw` in steps so the line reaches each moment as the voice gets there; `marks` for the high, the low or the hour of the news. At the open, `whole: true` leaves the rest of the day empty, or `span: "days"` shows the last sessions with today's first minutes at the end |
+  | One index or stock did much more than the others | `reelLine` with two to four `series` (always in %, each with its name and figure riding on its head) |
+  | Where today comes from (the fall before, the level) | `reelLine`, `span: "daily"`, `from:` the start of the story; `marks` of type `event` on the high and the low with their dates; `focus` to close in from the months to the last days |
+  | A run of days | `reelStreak` (the last ten sessions as bars from zero, the run marked) |
+  | Who it reached, in order | `reelBars` (each row can wait for its own word) |
+  | The whole market at a glance, what rose and what did not | `reelTiles` (the eleven sectors, tinted by their move) |
+  | A cause and its effect | `.chain`: a `.node`, a `.link`, a `.node`, each coming in on its word. Only for a link a source states; two things that happened the same day are two chains |
+  | Two things against each other | `.duo` |
+
+  Everything a chart draws is real: the series of `data/series.js`, or rows you write from a source
+  of the script (the sectors, from the overview). The time on an intraday chart is Spain's. Say on
+  the card what the line is measured against and where it is from (`.note`).
+- **The hook's chart is on screen from the first frame** (its `draw` or `at` starts at 0 to 0.3):
+  whoever watches without sound sees the day before reading a word.
+- **Fill the frame**: `.reel.center` for a scene with little on it; a chart is `canvas.chart`
+  (520 px high), `.tall` (700) when it is the scene, `.low` (380) beside something else.
 - No emojis, photos or anything loaded from the network. The account's own picture
   (`channel/instagram-profile.jpg`) may close the reel.
 - Keep everything between 250 and 1450 px from the top and clear of the right edge: Instagram
@@ -190,7 +272,8 @@ the same pieces in another order is the format. Each scene:
 ## 5. The caption
 
 `caption.txt` (see `templates/reel/caption.txt`): the title in capitals; a sentence that sums up;
-one line per thing, starting with `▲`, `▼` or `·`, with its figure and its time; what comes next;
+one line per thing, starting with `▲`, `▼` or `·`, with its figure and its time (first the story's,
+then what was left out of the film: other movers, other results); what comes next;
 the closing question; `Fuentes:` and who they are; the notice exactly as `channel.toml` says it
 (`[reel] disclaimer`); `themarkethub.app`; three to six hashtags in Spanish. No emojis.
 
@@ -231,7 +314,8 @@ length; the whole must be 60 to 100 seconds (`make reelcheck` says so too). If i
 slide "waits for" a word its narration does not say, fix the `data-say`.
 
 **Look at every scene** before publishing: read `build/short-frames/<scene>.png` (the slide as
-its voice ends). Nothing cut or overflowing, nothing under the top 250 px or the bottom 470 px,
+its voice ends). Every chart drawn to its end, with its figure beside its head and no label on top
+of another; nothing cut or overflowing, nothing under the top 250 px or the bottom 470 px,
 no empty half, the figures right. Fix and run `make reel` again until it is right. Then read the
 script and the caption once more as a reader would: is every figure in a source of this run, and
 does nothing read as telling anyone what to do with their money?

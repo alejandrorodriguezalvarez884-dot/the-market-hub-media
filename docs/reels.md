@@ -49,6 +49,32 @@ antes del final), los puntos suspensivos de redoble (tres como mucho), las mulet
 «no es poca cosa», «el dato de la semana») y la misma pregunta final cada día. `make reelcheck` lo
 rechaza antes de pagar la voz; la skill `daily-reel` (paso 3) tiene el antes y el después.
 
+**Los diarios cuentan una historia, con gráficas de datos reales** (el usuario, 2026-12-02:
+«Quiero que cuenten una historia y que mejoren mucho las gráficas y cómo muestran las cosas. Que
+sean interesantes y no solo una recopilación de noticias y datos»). Hasta el 1 de diciembre cada
+diario tenía nueve escenas, una por noticia, todas con la misma tarjeta de filas y barras. Ahora:
+
+- **Un hilo por reel**, en seis a ocho escenas: el gancho, de dónde viene, qué ha pasado hoy, por
+  qué y a quién alcanza, qué pesa en contra y qué queda abierto. Lo que no es del hilo (otros
+  valores, otros resultados) va al pie, no a la película. La skill `daily-reel`, pasos 2b y 3.
+- **Las cifras, con lo que significan**: `make reeldata REEL=<carpeta> SYMBOLS="^GSPC ^NDX NVDA"`
+  lee de Yahoo Finance las barras de 5 minutos de las últimas cinco sesiones y un año de cierres,
+  las deja en `data/series.js` y dice los hechos que se sacan de ellas (días seguidos, el último
+  movimiento igual de grande, la distancia al máximo y al mínimo del año, y a qué hora de España
+  hizo el máximo y el mínimo la sesión). `src/marketmedia/series.py`.
+- **Gráficas que se dibujan con la voz** (`theme/reel-charts.js`, y su estilo al final de
+  `theme/reel.css`): `reelLine` (la sesión cada 5 minutos, varias series comparadas, o los cierres
+  de meses; la línea avanza por tramos, lleva su cifra en la punta, verde sobre el cierre anterior
+  y roja por debajo, con marcas en el máximo, el mínimo o la hora de la noticia, y puede acercarse
+  a una parte), `reelStreak` (las últimas sesiones como barras, con la racha marcada), `reelBars`
+  (filas ordenadas desde una línea de cero, cada una con su palabra), `reelTiles` (el mapa de los
+  sectores) y, en HTML, `.chain` (una causa y su efecto) y `.duo` (dos cosas frente a frente).
+- `make reelcheck` rechaza un diario con más de ocho escenas o con menos de tres gráficas.
+- **El modelo que se copia**: `examples/2026-12-01-close/` (el cierre del 1 de diciembre vuelto a
+  contar; no se publica; `make reel REEL=examples/2026-12-01-close` lo monta).
+
+Siguen en HTML, con la voz de Dani, el aspecto oscuro, de 60 a 100 segundos y sin fórmulas.
+
 **Cómo se dibujan** (desde el 2026-11-09; el usuario: «usar remotion para los videos»): los
 reels a demanda de reflexión, didácticos y especiales, y los vídeos largos, con **Remotion**
 (escenas en React, `slides/<escena>.tsx`, con el kit de `remotion/src/kit/`); los diarios (siempre: el usuario
@@ -306,6 +332,7 @@ dentro de `the-market-hub-media/`:
 
 ```bash
 make reelnew MOMENT=open                 # o close, o unas-palabras para uno a demanda
+make reeldata REEL=<carpeta> SYMBOLS="^GSPC ^NDX NVDA"   # las series de las gráficas de un diario (Yahoo Finance) y sus hechos
 make reelcheck REEL=<carpeta>            # lo que impide publicarlo
 make reel REEL=<carpeta> [DRY=1]         # voz, fotogramas y build/reel.mp4
 make reelpost REEL=<carpeta> [AGAIN=1]   # publicarlo (AGAIN=1: otra vez, si el usuario borró el primero)
