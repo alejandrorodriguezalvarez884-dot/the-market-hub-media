@@ -1,0 +1,32 @@
+<!doctype html>
+<!-- The pattern's name, marked on the chart -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+<link rel="stylesheet" href="../../../theme/chart.css">
+</head>
+<body class="light chart-reel" data-bg="plain">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Lee el gráfico</header>
+<main class="reel">
+<p class="kicker in">El patrón</p>
+<h1 class="small in">Una <span class="hl" data-say="envolvente">envolvente alcista</span></h1>
+<p class="secret">Valor <i></i> Fechas <i></i></p>
+<div class="choices"><span class="sticker green pop" data-say="velas">Patrón de velas, de giro al alza</span></div>
+<div class="plot"><canvas class="chart"></canvas></div>
+<p class="source">Velas diarias reales · Yahoo Finance</p>
+</main>
+<script src="../data/candles.js"></script>
+<script src="../data/episode.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/chart.js"></script>
+<script>
+reelChart("canvas.chart", chartOf({
+  show: [{ to: EPISODE.ask }],
+  marks: [{ type: "note", day: EPISODE.red, price: "high", side: "above", text: "Roja", color: "down", say: "roja" },
+          { type: "note", day: EPISODE.ask, price: "low", side: "below", text: "Verde", color: "up", say: "verde" }],
+}));
+</script>
+</body>
+</html>

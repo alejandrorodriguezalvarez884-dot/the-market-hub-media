@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- What makes it, each rule shown on the chart -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+<link rel="stylesheet" href="../../../theme/chart.css">
+</head>
+<body class="light chart-reel" data-bg="plain">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Lee el gráfico</header>
+<main class="reel">
+<p class="kicker in">Lo que se mira</p>
+<div class="checks">
+  <p class="in" data-say="caida">Una caída antes: −18,9 %</p>
+  <p class="in" data-say="abra">Abre un 2,9 % bajo el cierre anterior</p>
+  <p class="in" data-say="larga">Cuerpo verde: 2,2 veces el rojo</p>
+</div>
+<div class="plot short"><canvas class="chart"></canvas></div>
+<p class="source">Velas diarias reales · Yahoo Finance</p>
+</main>
+<script src="../data/candles.js"></script>
+<script src="../data/episode.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/chart.js"></script>
+<script>
+reelChart("canvas.chart", chartOf({
+  show: [{ to: EPISODE.ask }],
+  marks: [{ type: "move", id: "fall", from: [EPISODE.top2, 192.10], to: [EPISODE.ask, 155.79], label: "−18,9 %", color: "down", say: "caida" },
+          { type: "hide", marks: ["fall"], say: "abra" },
+          { type: "note", day: EPISODE.ask, price: "low", side: "below", text: "Abre aquí", color: "sky", say: "abra" },
+          { type: "note", day: EPISODE.ask, price: "high", side: "above", text: "Cierra aquí", color: "up", say: "larga" }],
+}));
+</script>
+</body>
+</html>
