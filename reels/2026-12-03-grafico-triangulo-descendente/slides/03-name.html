@@ -1,0 +1,32 @@
+<!doctype html>
+<!-- The name of the pattern, traced on the chart -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+<link rel="stylesheet" href="../../../theme/chart.css">
+</head>
+<body class="light chart-reel" data-bg="plain">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Lee el gráfico</header>
+<main class="reel">
+<p class="kicker in">El patrón</p>
+<h1 class="small in">Un <span class="hl" data-say="triangulo">triángulo descendente</span></h1>
+<p class="secret">Valor <i></i> Fechas <i></i></p>
+<div class="choices"><span class="sticker pop" data-say="encima">Patrón de continuación, bajista</span></div>
+<div class="plot"><canvas class="chart"></canvas></div>
+<p class="source">Velas diarias reales · Yahoo Finance</p>
+</main>
+<script src="../data/candles.js"></script>
+<script src="../data/episode.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/chart.js"></script>
+<script>
+reelChart("canvas.chart", chartOf({
+  show: [{ to: EPISODE.ask }],
+  marks: [{ type: "level", price: EPISODE.line, from: EPISODE.low1, to: EPISODE.ask, label: "Suelo", color: "sky", say: "suelo" },
+          { type: "path", points: [[EPISODE.top1, 183.85], [EPISODE.top2, 183.10], [EPISODE.ask, 171.39]], color: "down", say: "techos", for: 1.2 }],
+}));
+</script>
+</body>
+</html>

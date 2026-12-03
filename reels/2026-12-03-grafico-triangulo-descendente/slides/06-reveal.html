@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- The candles that came after, drawn in, and what happened -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+<link rel="stylesheet" href="../../../theme/chart.css">
+</head>
+<body class="light chart-reel" data-bg="plain">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Lee el gráfico</header>
+<main class="reel">
+<p class="kicker in">La respuesta</p>
+<h1 class="in">Esta vez, <span class="hl" data-say="cumplio">se cumplió</span></h1>
+<p class="secret">Valor <i></i> Fechas <i></i></p>
+<div class="choices"><span class="sticker pop" data-say="doble">Volumen ×2</span><span class="sticker pop" data-say="veinticinco">−25,0 % en un mes</span></div>
+<div class="plot"><canvas class="chart"></canvas></div>
+<p class="source">Velas diarias reales · Yahoo Finance</p>
+</main>
+<script src="../data/candles.js"></script>
+<script src="../data/episode.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/chart.js"></script>
+<script>
+reelChart("canvas.chart", chartOf({
+  show: [{ to: EPISODE.ask }, { to: EPISODE.brk, say: "siguiente", for: 0.5 }, { to: EPISODE.bottom, say: "mes", for: 1.6 }],
+  marks: [{ type: "level", price: EPISODE.line, from: EPISODE.low1, dash: true, at: 0, for: 0.01, color: "sky" },
+          { type: "note", day: EPISODE.brk, price: "low", side: "below", text: "−9,4 %", color: "down", say: "hundio" },
+          { type: "move", from: [EPISODE.ask, 168.96], to: [EPISODE.bottom, 126.76], label: "−25,0 %", color: "down", say: "veinticinco" }],
+}));
+</script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<!-- A pattern is not a promise: what could have gone the other way -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+<link rel="stylesheet" href="../../../theme/chart.css">
+</head>
+<body class="light chart-reel" data-bg="plain">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Lee el gráfico</header>
+<main class="reel">
+<p class="kicker red in">Ojo</p>
+<h1 class="small in">Un patrón <span class="hl" data-say="promesa">no es una promesa</span></h1>
+<div class="choices">
+  <span class="sticker pop" data-say="iguales">Techos casi iguales</span>
+  <span class="sticker pop" data-say="mercado">S&amp;P 500: −4,3 %</span>
+</div>
+<div class="plot"><canvas class="chart"></canvas></div>
+<p class="source">Meta Platforms (META) y S&amp;P 500 · velas diarias · Yahoo Finance</p>
+</main>
+<script src="../data/candles.js"></script>
+<script src="../data/episode.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/chart.js"></script>
+<script>
+reelChart("canvas.chart", chartOf({
+  show: [{ to: EPISODE.bottom }, { to: EPISODE.to, say: "aguantado", for: 1.2 }],
+  axis: { at: 0 },
+  marks: [{ type: "level", price: EPISODE.line, from: EPISODE.low1, dash: true, at: 0, for: 0.01, color: "sky" },
+          { type: "ring", day: EPISODE.low1, where: "low", color: "sky", say: "cuatro" },
+          { type: "ring", day: EPISODE.low2, where: "low", color: "sky", say: "cuatro+0.2" },
+          { type: "ring", day: EPISODE.low3, where: "low", color: "sky", say: "cuatro+0.4" },
+          { type: "ring", day: EPISODE.low4, where: "low", color: "sky", say: "cuatro+0.6" },
+          { type: "ring", day: EPISODE.top1, where: "high", color: "down", say: "iguales" },
+          { type: "ring", day: EPISODE.top2, where: "high", color: "down", say: "iguales+0.2" },
+          { type: "note", day: EPISODE.brk, price: "low", side: "below", text: "Cae todo el mercado", color: "ink", say: "mercado" }],
+}));
+</script>
+</body>
+</html>
