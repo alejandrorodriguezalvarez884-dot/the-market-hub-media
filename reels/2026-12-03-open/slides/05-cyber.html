@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="tape">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Apertura</header>
+<main class="reel">
+<p class="kicker in">Ciberseguridad</p>
+<h1 class="small in">Quienes venden <span class="g">seguridad</span></h1>
+<div class="card chartcard in">
+  <div class="chart-head"><span class="name">La apertura<small>Cada 5 minutos · hora de España · en %</small></span></div>
+  <canvas class="chart tall"></canvas>
+  <p class="note">Frente al cierre de ayer · Yahoo Finance, 15:46</p>
+</div>
+<span class="sticker green small pop" data-say="máximos"><span class="logo"><img src="../../../theme/logos/cloudflare.svg" alt="Cloudflare"></span> Máximo de un año</span>
+<span class="sticker tag small tilt pop" data-say="Palo"><span class="logo"><img src="../../../theme/logos/paloalto.svg" alt="Palo Alto Networks"></span> Palo Alto ▲ 13,7 %</span>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>reelLine("canvas.chart", { span: "day", day: "2026-12-03", unit: "pct", base: "Cierre de ayer", whole: true,
+  series: [{ symbol: "PANW", label: "Palo Alto", color: "amber" }, { symbol: "NET", label: "Cloudflare", color: "sky" }, { symbol: "CRWD", label: "CrowdStrike", color: "ink" }],
+  draw: [{ at: 0.3, for: 3 }] });</script>
+</body>
+</html>

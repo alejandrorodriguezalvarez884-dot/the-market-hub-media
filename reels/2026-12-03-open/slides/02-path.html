@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="grid">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Apertura</header>
+<main class="reel">
+<p class="kicker in">De dónde viene</p>
+<h1 class="small in">Casi <span class="r">la mitad</span> desde enero</h1>
+<div class="card chartcard in">
+  <div class="chart-head"><span class="name">Bitcoin<small>Cierre diario, en dólares</small></span></div>
+  <canvas class="chart tall"></canvas>
+  <p class="note">Hasta hoy a las 15:46 de España · Yahoo Finance</p>
+</div>
+<span class="sticker red small pop" data-say="cuarenta">▼ 46 % desde el 14 de enero</span>
+<span class="sticker amber small tilt pop" data-say="febrero">Su peor día desde febrero</span>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>reelLine("canvas.chart", { series: [{ symbol: "BTC-USD", color: "amber" }], span: "daily", from: "2026-01-01", unit: "price",
+  draw: [{ to: "2026-01-14", at: 0.1, for: 1 }, { say: "Hoy", for: 2.2 }],
+  marks: [{ type: "event", when: "2026-01-14", say: "enero", label: "14 ene · 96.929 $" },
+          { type: "event", when: "2026-12-03", say: "cincuenta", label: "Hoy · 52.259 $", color: "down" }] });</script>
+</body>
+</html>
