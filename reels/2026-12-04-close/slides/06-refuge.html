@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="candles">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Cierre</header>
+<main class="reel wide" style="right:110px">
+<p class="kicker in">Los sectores</p>
+<h1 class="small in">Fuera de la tecnología, <span class="g">otro día</span></h1>
+<div id="map"></div>
+<p class="lead dim fade" data-say="Salud" style="font-size:30px">Sectores de Yahoo Finance, al cierre · Market Hub</p>
+<span class="sticker green small pop" data-say="bono">Bono de EE. UU. a 10 años: 5,02 % (▼ 5 pb)</span>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>reelTiles("#map", { cols: 3, at: 0.2, rows: [["Salud", 1.56], ["Inmobiliario", 1.07], ["Consumo básico", 1.00], ["Materiales", 0.71],
+  ["Energía", 0.11], ["Finanzas", -0.28], ["Comunicación", -0.54], ["Eléctricas", -0.58], ["Consumo cíclico", -0.69],
+  ["Industria", -0.95], ["Tecnología", -3.79]] });</script>
+</body>
+</html>
