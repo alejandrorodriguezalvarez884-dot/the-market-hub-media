@@ -32,6 +32,7 @@ en la fila.
 | 2026-11-27 | Preapertura, postcierre y por qué una acción abre con hueco (Vertex anuncia con la sesión cerrada que la FDA retrasa hasta tres meses su decisión sobre el povetacicept; postcierre a 520 $; el jueves, Acción de Gracias, cerrado; abre el viernes a 517,37 $ frente a 564,12 $, hueco del −8,3 %; Nvidia, +5,1 % en la preapertura, +1,8 % en la apertura y −0,6 % a las 18:06; la tienda y la bici; sesión corta del Black Friday) | `2026-11-27-preapertura-y-huecos` |
 | 2026-11-30 | Entrar en un índice: el índice es una lista con pesos y los fondos que lo copian compran al que entra, al cierre (Anthropic entra al cierre del 30 en los MSCI Global Standard, grandes empresas, y el 21 de diciembre en los FTSE; salió a 83 $ el 19; a las 18:07, 100,90 $, +9,8 % desde el viernes y +21,6 % desde la salida; Tesla en 2020, +70,3 % del anuncio del 16 de noviembre a su último día fuera, el 18 de diciembre, con 4,3 veces el volumen normal, y −6,5 % el 21, ya dentro; la foto de grupo; de la lista, n.º 28, con MSCI) | `2026-11-30-entrar-en-un-indice` |
 | 2026-12-02 | Cómo se calcula un índice: el S&P 500 pesa el tamaño, el Dow suma precios y los divide por 0,16825 (1 $ = 5,94 puntos) (hoy, a las 18:07, Nvidia −3,1 % y el Dow +0,76 %; con los cierres del 1 de diciembre, Goldman pesa un 9,9 % del Dow y Nvidia un 1,8 %, y en el S&P 500, según el SPY, 0,4 % y 5,9 %; Nvidia le resta 29 puntos y Amgen, +4,0 %, le suma 111, el 29 % de la subida; la báscula; de la lista, n.º 3) | `2026-12-02-como-se-calcula-un-indice` |
+| 2026-12-04 | Las nóminas no agrícolas y la tasa de paro: dos encuestas, empresas (unas 119.000, con 622.000 centros) y hogares (unos 60.000) (hoy, el empleo de noviembre: −6.000 en las nóminas y el paro del 4,1 % al 4,0 %; en los hogares, 200.000 parados menos, 22.000 ocupados más y 178.000 activos menos; septiembre revisado de +60.000 a +3.000; la Fed, el 8 y 9 de diciembre; a las 18:06, S&P 500 −0,97 %; el pueblo de cien; de la lista, n.º 22) | `2026-12-04-nominas-no-agricolas` |
 
 ### Por hacer
 
@@ -57,7 +58,6 @@ concepto que no está en la lista se puede hacer si hoy lo pide el mercado; se a
 19. La diversificación y la correlación
 20. La volatilidad implícita y por qué cae después de los resultados
 21. Qué es una opción call y una put (para entender las noticias)
-22. El empleo en EE. UU.: las nóminas no agrícolas
 23. El PIB y la recesión técnica
 24. Los tipos reales: el tipo de interés menos la inflación
 25. El dólar fuerte y las multinacionales
