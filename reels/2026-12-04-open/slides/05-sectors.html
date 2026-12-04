@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="tape">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Apertura</header>
+<main class="reel center">
+<p class="kicker in">El resto de la bolsa</p>
+<h1 class="small in">Cae <span class="y">la tecnología</span></h1>
+<div id="map"></div>
+<span class="sticker green small pop" data-say="Dow">Dow Jones ▲ 0,15 %</span>
+<p class="lead dim fade" data-say="verde" style="font-size:28px">Sectores a las 15:46, Dow a las 15:47 · Yahoo Finance</p>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>reelTiles("#map", { cols: 3, say: "tecnología", rows: [["Salud", 1.68], ["Consumo básico", 1.38], ["Comunicación", 1.05], ["Inmobiliario", 0.81],
+  ["Materiales", 0.71], ["Finanzas", 0.41], ["Eléctricas", 0.13], ["Consumo cíclico", 0.04], ["Industria", -0.18],
+  ["Energía", -0.33], ["Tecnología", -3.17]] });</script>
+</body>
+</html>

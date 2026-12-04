@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="candles">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Apertura</header>
+<main class="reel center">
+<p class="kicker in">A quién alcanza</p>
+<h1 class="small in">El gasto en IA, <span class="r">en duda</span></h1>
+<div class="card in">
+  <p class="label">Hoy, 15:47 · frente al cierre del jueves</p>
+  <div id="bars"></div>
+  <p class="note">Yahoo Finance</p>
+</div>
+<span class="sticker red small pop" data-say="bajo"><span class="logo"><img src="../../../theme/logos/oracle.svg" alt="Oracle"></span> Oracle: mínimo de un año</span>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>reelBars("#bars", { sort: false, hl: ["CoreWeave", "Oracle"], rows: [
+  ["CoreWeave", -11.19, "", "CoreWeave"], ["AMD", -8.91, "amd", "AMD"], ["Nvidia", -7.65, "nvidia", "AMD+0.8"], ["Oracle", -7.63, "oracle", "Oracle"], ["S&P 500", -0.84, "", "bajo"]] });</script>
+</body>
+</html>
