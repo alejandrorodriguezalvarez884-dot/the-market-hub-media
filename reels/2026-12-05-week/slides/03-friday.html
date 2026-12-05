@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="candles">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · La semana</header>
+<main class="reel center">
+<p class="kicker in">El viernes</p>
+<h1 class="small in">El informe sobre <span class="y">OpenAI</span></h1>
+<div class="chain">
+  <div class="node down in" data-say="Journal"><small>OpenAI, fin de noviembre · según el WSJ</small><b>50.000 M$ al año</b><span class="fig r">≈ −20 % vs. objetivo</span></div>
+</div>
+<div class="card in" data-say="Cerebras">
+  <p class="label">Viernes 4 · frente al jueves</p>
+  <div id="bars"></div>
+  <p class="note">Yahoo Finance, al cierre</p>
+</div>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>reelBars("#bars", { sort: false, hl: ["Cerebras", "Oracle"], rows: [
+  ["Cerebras", -17.7, "", "Cerebras"], ["CoreWeave", -12.2, "", "Cerebras+0.5"], ["Oracle", -9.4, "oracle", "Oracle"],
+  ["AMD", -8.0, "amd", "Oracle+0.4"], ["Nvidia", -7.8, "nvidia", "Oracle+0.7"]] });</script>
+</body>
+</html>

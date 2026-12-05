@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="grid">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · La semana</header>
+<main class="reel">
+<p class="kicker in">De dónde viene</p>
+<h1 class="small in">Un rebote, y <span class="r">un viernes</span></h1>
+<div class="card chartcard in">
+  <div class="chart-head"><span class="name">S&amp;P 500<small>Las últimas 10 sesiones · en %</small></span></div>
+  <div id="streak"></div>
+  <p class="note">Cierre de cada día frente al anterior · Yahoo Finance</p>
+</div>
+<span class="sticker green small pop" data-say="rebotar">▲ 5,6 % la semana del 23 al 27 nov</span>
+<span class="sticker red small tilt pop" data-say="sesión">▼ 1,47 % el viernes 4</span>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>reelStreak("#streak", { symbol: "^GSPC", day: "2026-12-04", days: 10, run: 1, label: "Viernes", at: 0.1, run_say: "viernes" });</script>
+</body>
+</html>
