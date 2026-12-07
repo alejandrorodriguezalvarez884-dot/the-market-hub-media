@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="tape">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Apertura</header>
+<main class="reel">
+<p class="kicker in">Wall Street abre · lunes 7</p>
+<h1 class="in"><span class="logo"><img src="../../../theme/logos/tesla.svg" alt="Tesla"></span> Tesla, <span class="r">sin fusión</span></h1>
+<div class="card chartcard in">
+  <div class="chart-head"><span class="name">La apertura<small>Cada 5 minutos · hora de España · en %</small></span></div>
+  <canvas class="chart"></canvas>
+  <p class="note">Frente al cierre del viernes · Yahoo Finance, 15:46</p>
+</div>
+<span class="sticker amber small tilt pop" data-say="SpaceX">Se rompe la fusión con SpaceX</span>
+<span class="sticker green small pop" data-say="sube">Dow Jones ▲ 0,15 %</span>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>reelLine("canvas.chart", { span: "day", day: "2026-12-07", unit: "pct", base: "Cierre del viernes", whole: true,
+  series: [{ symbol: "TSLA", label: "Tesla", color: "red" }, { symbol: "^NDX", label: "Nasdaq 100", color: "amber" }, { symbol: "^DJI", label: "Dow Jones", color: "sky" }],
+  draw: [{ at: 0.1, for: 3 }] });</script>
+</body>
+</html>
