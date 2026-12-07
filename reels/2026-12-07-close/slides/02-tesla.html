@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="grid">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Cierre</header>
+<main class="reel">
+<p class="kicker in">Tesla</p>
+<h1 class="small in"><span class="logo big"><img src="../../../theme/logos/tesla.svg" alt="Tesla"></span> Sin fusión <span class="r">con SpaceX</span></h1>
+<div class="card chartcard in">
+  <div class="chart-head"><span class="name">Tesla<small>Cierre diario, en dólares</small></span></div>
+  <canvas class="chart tall"></canvas>
+  <p class="note">Hasta el cierre del 7 de diciembre · Yahoo Finance</p>
+</div>
+<span class="sticker red small pop" data-say="diez">▼ 10,4 % hoy · 368,12 $</span>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>reelLine("canvas.chart", { series: [{ symbol: "TSLA", color: "amber" }], span: "daily", from: "2026-10-01", to: "2026-12-07", unit: "price",
+  draw: [{ to: "2026-12-04", at: 0.1, for: 2 }, { say: "diez", for: 1.2 }],
+  marks: [{ type: "event", when: "2026-10-20", say: "octubre", label: "20 oct · 373,71 $" },
+          { type: "event", when: "2026-12-03", say: "SpaceX", label: "3 dic · 424,76 $" }] });</script>
+</body>
+</html>

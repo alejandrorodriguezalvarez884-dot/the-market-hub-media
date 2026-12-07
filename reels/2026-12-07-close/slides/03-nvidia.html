@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="candles">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Cierre</header>
+<main class="reel">
+<p class="kicker in">Nvidia</p>
+<h1 class="small in"><span class="logo big"><img src="../../../theme/logos/nvidia.svg" alt="Nvidia"></span> Cuarto día <span class="r">a la baja</span></h1>
+<div class="card chartcard in">
+  <div class="chart-head"><span class="name">Nvidia<small>Las últimas 10 sesiones · en %</small></span></div>
+  <div id="streak"></div>
+  <p class="note">Cierre de cada día frente al anterior · Yahoo Finance</p>
+</div>
+<span class="sticker red small pop" data-say="cuarenta">▼ 45 % bajo su máximo del 6 de octubre</span>
+<span class="sticker amber small tilt pop" data-say="mínimo">4 % sobre su mínimo del 20 de noviembre</span>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>reelStreak("#streak", { symbol: "NVDA", day: "2026-12-07", days: 10, run: 4, label: "4 seguidos", at: 0.1, run_say: "cuarto" });</script>
+</body>
+</html>
