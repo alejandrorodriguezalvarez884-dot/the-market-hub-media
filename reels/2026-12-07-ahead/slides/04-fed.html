@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="city">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Próxima semana</header>
+<main class="reel">
+<p class="kicker in">Miércoles 9 · 20:00 en España</p>
+<h1 class="small in">La Fed, ante <span class="y">una subida</span></h1>
+<div class="card chartcard in">
+  <div class="chart-head"><span class="name">Bono de EE. UU. a 10 años<small>Rentabilidad al cierre de cada día, en %</small></span></div>
+  <canvas class="chart"></canvas>
+  <p class="note">Del 2 de enero al 4 de diciembre de 2026 · Yahoo Finance</p>
+</div>
+<span class="sticker amber small pop" data-say="cuarto">+0,25 descontado (CME FedWatch)</span>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>window.SERIES["^TNX"] = Object.assign({}, window.SERIES["^TNX"], { currency: "" });  // a yield, not dollars
+reelLine("canvas.chart", { series: [{ symbol: "^TNX", label: "10 años", color: "amber" }], span: "daily", from: "2026-01-02", to: "2026-12-04", unit: "price",
+  draw: [{ at: 0.1, for: 2.5 }],
+  marks: [{ type: "event", when: "2026-02-27", say: "febrero", label: "27 feb · 3,96 %" }, { type: "event", when: "2026-12-04", say: "diez", label: "4 dic · 5,02 %" }] });</script>
+</body>
+</html>

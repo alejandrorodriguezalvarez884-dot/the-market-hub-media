@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="tape">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Próxima semana</header>
+<main class="reel center">
+<p class="kicker in">Miércoles 9 · tras el cierre</p>
+<h1 class="small in"><span class="logo big"><img src="../../../theme/logos/broadcom.svg" alt="Broadcom"></span> Presenta <span class="y">Broadcom</span></h1>
+<div class="card in">
+  <p class="label">Distancia a su máximo de 2026, al cierre del viernes 4</p>
+  <div id="bars"></div>
+  <p class="note">Máximos: Broadcom, 2 jun; Nvidia y Nasdaq 100, 6 oct · Yahoo Finance</p>
+</div>
+<span class="sticker tag small pop" data-say="Adobe">Y Adobe, la misma noche</span>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>reelBars("#bars", { sort: false, hl: ["Broadcom", "Nvidia"], decimals: 1, rows: [
+  ["Broadcom", -34.1, "broadcom", "tercio"], ["Nvidia", -42.0, "nvidia", "cuarenta"], ["Nasdaq 100", -13.9, "", "octubre"]] });</script>
+</body>
+</html>
