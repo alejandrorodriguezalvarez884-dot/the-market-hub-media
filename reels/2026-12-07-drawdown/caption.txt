@@ -1,0 +1,20 @@
+EL DRAWDOWN: TRAS CAER UN 50 %, HAY QUE SUBIR UN 100 %
+
+El drawdown es la caída desde el precio más alto hasta el punto más bajo, antes de recuperarse. Salir de él cuesta más de lo que costó caer, porque la subida se calcula sobre lo que queda.
+
+· Ejemplo: 100 € caen un 50 % y quedan 50 €. Si suben un 50 %, llegan a 75 €. Para volver a 100 € hace falta un +100 %.
+· La escalera: tras −10 %, +11,1 %; tras −20 %, +25 %; tras −50 %, +100 %; tras −80 %, +400 %. Subida necesaria = caída / (100 − caída).
+▼ Meta: de 382,18 $ (7 de septiembre de 2021) a 88,91 $ (3 de noviembre de 2022), −76,7 %. Para volver necesitaba +329,9 %, y no cerró por encima de su máximo hasta el 19 de enero de 2024 (383,45 $).
+▼ Nvidia, hoy: 130,59 $ a las 18:06 de España (−5,9 % frente al viernes), un 45,4 % por debajo de su máximo de 239,24 $ del 6 de octubre. Volver allí supone +83,2 %.
+· Nvidia avisó hoy de que su informe del trimestre llegará tarde y de que ha identificado debilidades materiales en su control interno (StockTitan).
+
+Hoy, a las 18:06 de España: Nasdaq 100 −1,68 %, S&P 500 −0,98 %.
+
+¿Sabías que tras caer un 50 % hay que subir un 100 %? Te leo en comentarios.
+
+Fuentes: Yahoo Finance (cierres de Nvidia y Meta), StockTitan y Market Hub (datos de Yahoo Finance), el 7 de diciembre de 2026. Las cifras de hoy cambian durante la sesión.
+
+Contenido informativo de The Market Hub. No es una recomendación de inversión.
+themarkethub.app
+
+#bolsa #aprende #nvidia #meta #wallstreet
