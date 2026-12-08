@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="grid">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Cierre</header>
+<main class="reel wide" style="right:110px">
+<p class="kicker in">Los sectores</p>
+<h1 class="small in">Tiran la <span class="y">tecnología</span> y el cable</h1>
+<div id="map"></div>
+<span class="sticker amber small pop" data-say="Charter">Charter ▲ 11,5 % · Comcast ▲ 8,6 %</span>
+<p class="lead dim fade" data-say="Materiales" style="font-size:30px">Sectores del S&amp;P 500, al cierre · Yahoo Finance</p>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>reelTiles("#map", { cols: 3, at: 0.2, rows: [["Comunicación", 1.67], ["Tecnología", 1.46], ["Energía", 0.29], ["Finanzas", 0.20],
+  ["Industria", -0.08], ["Consumo cíclico", -0.11], ["Salud", -0.14], ["Inmobiliario", -0.23], ["Consumo básico", -0.48],
+  ["Eléctricas", -1.02], ["Materiales", -1.16]] });</script>
+</body>
+</html>

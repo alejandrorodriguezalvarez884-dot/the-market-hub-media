@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="tape">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Cierre</header>
+<main class="reel">
+<p class="kicker in">Wall Street cierra · martes 8</p>
+<h1 class="in"><span class="logo big"><img src="../../../theme/logos/nvidia.svg" alt="Nvidia"></span> Nvidia, <span class="r">cinco días</span> en rojo</h1>
+<div class="card chartcard in">
+  <div class="chart-head"><span class="name">Nvidia<small>Las últimas 10 sesiones · en %</small></span></div>
+  <div id="streak"></div>
+  <p class="note">Cierre de cada día frente al anterior · Yahoo Finance</p>
+</div>
+<span class="sticker green small pop" data-say="Nasdaq">Nasdaq 100 ▲ 0,90 %</span>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>reelStreak("#streak", { symbol: "NVDA", day: "2026-12-08", days: 10, run: 5, label: "5 seguidos", at: 0.1, run_say: "quinto" });</script>
+</body>
+</html>

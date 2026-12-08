@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="candles">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Cierre</header>
+<main class="reel">
+<p class="kicker in">Nvidia, hoy</p>
+<h1 class="small in"><span class="logo big"><img src="../../../theme/logos/nvidia.svg" alt="Nvidia"></span> Abre en verde, <span class="r">cierra en rojo</span></h1>
+<div class="card chartcard in">
+  <div class="chart-head"><span class="name">Nvidia<small>La sesión · hora de España</small></span></div>
+  <canvas class="chart tall"></canvas>
+  <p class="note">Frente al cierre del lunes 7 · Yahoo Finance</p>
+</div>
+<span class="sticker red small pop" data-say="Cerró">Cierre ▼ 0,77 % · 129,86 $</span>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>reelLine("canvas.chart", { series: [{ symbol: "NVDA" }], span: "day", day: "2026-12-08", unit: "pct", base: "Cierre del lunes",
+  draw: [{ to: "15:35", at: 0.2, for: 0.8 }, { to: "17:30", say: "cinco", for: 1.6 }, { say: "Cerró", for: 2.0 }],
+  marks: [{ type: "peak", which: "high", say: "verde", label: "15:35 · +0,97 %" },
+          { type: "peak", which: "low", say: "perdía", label: "17:30 · −1,48 %" }] });</script>
+</body>
+</html>
