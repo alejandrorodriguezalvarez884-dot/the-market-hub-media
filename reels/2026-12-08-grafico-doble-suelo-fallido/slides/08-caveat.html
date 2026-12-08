@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- A pattern is not a promise: what could have gone the other way -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+<link rel="stylesheet" href="../../../theme/chart.css">
+</head>
+<body class="light chart-reel" data-bg="plain">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Lee el gráfico</header>
+<main class="reel">
+<p class="kicker red in">Ojo</p>
+<h1 class="small in">Un patrón <span class="hl" data-say="promesa">no es una promesa</span></h1>
+<div class="choices">
+  <span class="sticker pop" data-say="volumen">Menos volumen</span>
+  <span class="sticker pop" data-say="nasdaq">Nasdaq 100: −14,7 %</span>
+</div>
+<div class="plot"><canvas class="chart"></canvas></div>
+<p class="source">AMD y Nasdaq 100 · velas diarias · Yahoo Finance</p>
+</main>
+<script src="../data/candles.js"></script>
+<script src="../data/episode.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/chart.js"></script>
+<script>
+reelChart("canvas.chart", chartOf({
+  show: [{ to: EPISODE.to }],
+  axis: { at: 0 },
+  volume: true,
+  marks: [{ type: "level", price: EPISODE.line, from: EPISODE.peak, dash: true, at: 0, for: 0.01, color: "amber" },
+          { type: "zone", from: "2022-02-10", to: EPISODE.low2, label: "124 M", color: "down", say: "bajada" },
+          { type: "zone", from: "2022-03-09", to: EPISODE.ask, label: "101 M", color: "up", say: "subida" },
+          { type: "note", day: EPISODE.bottom, price: "low", side: "below", text: "Cae el Nasdaq 100", color: "ink", say: "nasdaq" }],
+}));
+</script>
+</body>
+</html>
