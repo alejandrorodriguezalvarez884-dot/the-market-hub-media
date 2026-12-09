@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="candles">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Apertura</header>
+<main class="reel">
+<p class="kicker in">La letra a 3 meses</p>
+<h1 class="small in">Ya está <span class="y">en el 4,25 %</span></h1>
+<div class="card chartcard in">
+  <div class="chart-head"><span class="name">Rendimiento de la letra del Tesoro de EE. UU. a 3 meses<small>Cierre diario, en %</small></span></div>
+  <canvas class="chart tall"></canvas>
+  <p class="note">Hoy, último dato a las 15:32 de España · Yahoo Finance</p>
+</div>
+<span class="sticker amber small pop" data-say="año">Máximo del año</span>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>window.SERIES["^IRX"].currency = "percent";  // a yield, not dollars
+reelLine("canvas.chart", { series: [{ symbol: "^IRX", color: "sky" }], span: "daily", from: "2026-08-01", unit: "price",
+  draw: [{ to: "2026-11-02", at: 0.1, for: 1.5 }, { say: "Rinde", for: 2 }],
+  marks: [{ type: "level", value: 4.25, say: "techo", label: "Techo si sube: 4,25 %" }] });</script>
+</body>
+</html>
