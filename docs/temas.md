@@ -34,6 +34,7 @@ en la fila.
 | 2026-12-02 | Cómo se calcula un índice: el S&P 500 pesa el tamaño, el Dow suma precios y los divide por 0,16825 (1 $ = 5,94 puntos) (hoy, a las 18:07, Nvidia −3,1 % y el Dow +0,76 %; con los cierres del 1 de diciembre, Goldman pesa un 9,9 % del Dow y Nvidia un 1,8 %, y en el S&P 500, según el SPY, 0,4 % y 5,9 %; Nvidia le resta 29 puntos y Amgen, +4,0 %, le suma 111, el 29 % de la subida; la báscula; de la lista, n.º 3) | `2026-12-02-como-se-calcula-un-indice` |
 | 2026-12-04 | Las nóminas no agrícolas y la tasa de paro: dos encuestas, empresas (unas 119.000, con 622.000 centros) y hogares (unos 60.000) (hoy, el empleo de noviembre: −6.000 en las nóminas y el paro del 4,1 % al 4,0 %; en los hogares, 200.000 parados menos, 22.000 ocupados más y 178.000 activos menos; septiembre revisado de +60.000 a +3.000; la Fed, el 8 y 9 de diciembre; a las 18:06, S&P 500 −0,97 %; el pueblo de cien; de la lista, n.º 22) | `2026-12-04-nominas-no-agricolas` |
 | 2026-12-07 | El drawdown: la caída desde el máximo, y por qué salir cuesta más que caer (100 € → 50 € → 75 €; tras −10 %, +11,1 %; −20 %, +25 %; −50 %, +100 %; −80 %, +400 %; Meta, de 382,18 $ el 7-sep-2021 a 88,91 $ el 3-nov-2022, −76,7 %, necesitaba +329,9 % y volvió a cerrar arriba el 19-ene-2024; hoy, a las 18:06, Nvidia a 130,59 $, −5,9 % en el día y −45,4 % desde su máximo de 239,24 $ del 6 de octubre: +83,2 % para volver, el día que avisa de que sus cuentas llegarán tarde; el pozo; de la lista, n.º 7) | `2026-12-07-drawdown` |
+| 2026-12-09 | La curva de tipos y qué significa que se invierta: lo que paga EE. UU. a cada plazo, puesto en fila; lo normal es que suba (hoy, día de la Fed, que decide a las 20:00 de España; a las 17:51, 3 meses 4,25 %, 5 años 4,81 %, 10 años 4,97 %, 30 años 5,33 %: +0,72 puntos; invertida el 4 de mayo de 2023, 3 meses 5,26 % y 10 años 3,37 %, el mínimo del 10 años menos 3 meses, −1,89; bajo cero antes de las recesiones de 2001, 2008 y 2020, y del 25 de octubre de 2022 al 12 de diciembre de 2024 sin recesión fechada por el NBER hasta noviembre de 2026; el préstamo a un amigo; de la lista, n.º 8) | `2026-12-09-curva-de-tipos` |
 
 ### Por hacer
 
@@ -45,7 +46,6 @@ concepto que no está en la lista se puede hacer si hoy lo pide el mercado; se a
 4. El dividendo y la fecha ex-dividendo
 5. Las recompras de acciones
 6. El split: por qué partir una acción no la abarata
-8. La curva de tipos y qué significa que se invierta
 10. Las ventas en corto y el short squeeze
 11. Margen bruto, operativo y neto
 12. El flujo de caja libre: beneficio no es caja

@@ -1,0 +1,20 @@
+LA CURVA DE TIPOS: LO QUE PAGA EE. UU. A CADA PLAZO, Y QUÉ SIGNIFICA QUE SE INVIERTA
+
+La curva de tipos pone en fila lo que paga Estados Unidos por pedir prestado a cada plazo, de tres meses a treinta años. Lo normal es que suba: cuanto más tiempo queda atado el dinero, más se pide por él.
+
+· Ejemplo: prestar a un amigo para una semana o para diez años. A diez años se pide más.
+▲ Hoy, a las 17:51 de España: 3 meses, 4,25 %; 5 años, 4,81 %; 10 años, 4,97 %; 30 años, 5,33 %. El bono a 10 años paga 0,72 puntos más que la letra a 3 meses.
+▼ El 4 de mayo de 2023, la curva estaba invertida: 3 meses, 5,26 %; 10 años, 3,37 %. Ese día, el 10 años menos el 3 meses llegó a −1,89 puntos, su mínimo.
+· El 10 años menos el 3 meses se puso por debajo de cero antes de las recesiones de 2001, 2008 y 2020. La última inversión duró del 25 de octubre de 2022 al 12 de diciembre de 2024, y hasta noviembre de 2026 no hay recesión fechada por el NBER. Una señal, no una promesa.
+· Hoy, 9 de diciembre, decide la Reserva Federal, a las 20:00 de España. Ella mueve el tramo corto; el largo lo pone el mercado.
+
+Hoy, a las 18:06 de España: S&P 500 −0,23 %, Nasdaq 100 +0,14 %.
+
+¿Sabías que estuvo invertida más de dos años? Esta noche, en el cierre, lo que decida la Fed. Te leo en comentarios.
+
+Fuentes: Yahoo Finance (rendimientos del Tesoro de hoy), FRED de la Reserva Federal de San Luis (DGS3MO, DGS5, DGS10, DGS30, T10Y3M y USREC), Reserva Federal (calendario) y Market Hub (datos de Yahoo Finance), el 9 de diciembre de 2026. Las cifras de hoy cambian durante la sesión.
+
+Contenido informativo de The Market Hub. No es una recomendación de inversión.
+themarkethub.app
+
+#bolsa #aprende #bonos #reservafederal #wallstreet
