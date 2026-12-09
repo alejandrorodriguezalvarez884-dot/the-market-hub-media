@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="tape">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Cierre</header>
+<main class="reel center">
+<p class="kicker in">Los chips</p>
+<h1 class="small in"><span class="logo big"><img src="../../../theme/logos/micron.svg" alt="Micron"></span> Micron, <span class="g">+11 %</span></h1>
+<div class="card in">
+  <p class="label">Miércoles 9 · frente al martes</p>
+  <div id="bars"></div>
+  <p class="note">Yahoo Finance, al cierre</p>
+</div>
+<span class="sticker amber small pop" data-say="recomprar">Fin del límite a recomprar acciones: 2 años</span>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>reelBars("#bars", { sort: false, decimals: 1, hl: ["Micron", "Nvidia"], rows: [
+  ["Micron", 11.11, "", "Micron"], ["Nvidia", 2.28, "nvidia", "Nvidia"], ["Broadcom", 1.39, "broadcom", "Nvidia+0.4"],
+  ["Nasdaq 100", 0.60, "", "Nasdaq"]] });</script>
+</body>
+</html>

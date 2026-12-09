@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="candles">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Cierre</header>
+<main class="reel">
+<p class="kicker in">La tarde, minuto a minuto</p>
+<h1 class="small in">Del <span class="r">−1,1 %</span> a <span class="y">cero</span></h1>
+<div class="card chartcard in">
+  <div class="chart-head"><span class="name">S&amp;P 500<small>La sesión · hora de España</small></span></div>
+  <canvas class="chart tall"></canvas>
+  <p class="note">Frente al cierre del martes 8 · Yahoo Finance</p>
+</div>
+<span class="sticker green small pop" data-say="cierra">Cierre: 7.258,07 · ▲ 0,01 %</span>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>reelLine("canvas.chart", { series: [{ symbol: "^GSPC", color: "sky" }], span: "day", day: "2026-12-09", unit: "pct", base: "Cierre del martes",
+  draw: [{ to: "19:55", at: 0.1, for: 0.8 }, { to: "21:25", say: "conocerse", for: 2.6 }, { say: "sube", for: 2.2 }],
+  marks: [{ type: "event", when: "20:00", say: "conocerse", label: "20:00 · la Fed" },
+          { type: "peak", which: "low", say: "fondo", label: "21:25 · −1,14 %", color: "down" }] });</script>
+</body>
+</html>
