@@ -1,0 +1,34 @@
+<!doctype html>
+<!-- The name and the dates come in, and the prices and months on the chart -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+<link rel="stylesheet" href="../../../theme/chart.css">
+</head>
+<body class="light chart-reel" data-bg="plain">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Lee el gráfico</header>
+<main class="reel">
+<p class="kicker in">El valor</p>
+<div class="reveal pop" data-say="asml">
+  <span class="logo"><img src="../../../theme/logos/asml.svg" alt="ASML"></span>
+  <div><b>ASML</b><small>Noviembre de 2023 a marzo de 2024</small></div>
+</div>
+<div class="plot"><canvas class="chart"></canvas></div>
+<p class="source in" data-say="asml">ASML · velas diarias · Yahoo Finance</p>
+</main>
+<script src="../data/candles.js"></script>
+<script src="../data/episode.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/chart.js"></script>
+<script>
+reelChart("canvas.chart", chartOf({
+  show: [{ to: EPISODE.to }],
+  axis: { say: "asml" },
+  marks: [{ type: "level", price: EPISODE.edge, from: EPISODE.pre, dash: true, at: 0, for: 0.01, color: "amber", label: "778,67 $" },
+          { type: "note", day: EPISODE.ask, price: "low", side: "below", text: "24 ene.", color: "ink", say: "asml" }],
+}));
+</script>
+</body>
+</html>

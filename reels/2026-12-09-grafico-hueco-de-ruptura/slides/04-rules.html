@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- What makes it, each rule shown on the chart as it is said -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+<link rel="stylesheet" href="../../../theme/chart.css">
+</head>
+<body class="light chart-reel" data-bg="plain">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Lee el gráfico</header>
+<main class="reel">
+<p class="kicker in">Lo que se mira</p>
+<div class="checks">
+  <p class="in" data-say="lateral">Zona lateral: 26 sesiones</p>
+  <p class="in" data-say="hueco">Hueco sobre el máximo: +6,1 %</p>
+  <p class="in" data-say="volumen">Volumen: 8,8 veces lo normal</p>
+</div>
+<div class="plot short"><canvas class="chart"></canvas></div>
+<p class="source">Velas diarias reales · Yahoo Finance</p>
+</main>
+<script src="../data/candles.js"></script>
+<script src="../data/episode.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/chart.js"></script>
+<script>
+reelChart("canvas.chart", chartOf({
+  show: [{ to: EPISODE.ask }],
+  marks: [{ type: "zone", from: EPISODE.box0, to: EPISODE.pre, label: "26 sesiones", color: "sky", say: "lateral" },
+          { type: "move", from: [EPISODE.pre, EPISODE.edge], to: [EPISODE.ask, EPISODE.gapLow], label: "+6,1 %", color: "up", say: "hueco" },
+          { type: "note", day: EPISODE.ask, price: "high", side: "above", text: "x8,8 volumen", color: "ink", say: "volumen" }],
+}));
+</script>
+</body>
+</html>
