@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="grid">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Cierre</header>
+<main class="reel">
+<p class="kicker in">De dónde viene</p>
+<h1 class="small in">A un paso del <span class="r">−10 %</span></h1>
+<div class="card chartcard in">
+  <div class="chart-head"><span class="name">S&amp;P 500<small>Cierre diario, en % desde su máximo del 6 de octubre (7.818,93)</small></span></div>
+  <canvas class="chart tall"></canvas>
+  <p class="note">Hasta el cierre del 10 de diciembre (7.046,57) · Yahoo Finance</p>
+</div>
+<span class="sticker red small pop" data-say="semana">▼ 4,9 % esta semana</span>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>reelLine("canvas.chart", { series: [{ symbol: "^GSPC", color: "sky" }], span: "daily", from: "2026-10-07", to: "2026-12-10", unit: "pct", base: "Máximo del 6 oct",
+  draw: [{ to: "2026-12-04", at: 0.1, for: 1.8 }, { say: "semana", for: 1.6 }],
+  marks: [{ type: "peak", which: "low", say: "llegaba", label: "20 nov", color: "down" }] });</script>
+</body>
+</html>

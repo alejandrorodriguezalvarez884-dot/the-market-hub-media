@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="tape">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Cierre</header>
+<main class="reel">
+<p class="kicker in">Nvidia</p>
+<h1 class="small in"><span class="logo"><img src="../../../theme/logos/nvidia.svg" alt="Nvidia"></span> De vuelta <span class="r">al mínimo</span></h1>
+<div class="card chartcard in">
+  <div class="chart-head"><span class="name">Nvidia<small>Cierre diario, en dólares</small></span></div>
+  <canvas class="chart tall"></canvas>
+  <p class="note">Hasta el cierre del 10 de diciembre · Yahoo Finance</p>
+</div>
+<span class="sticker red small pop" data-say="cinco">Hoy: 125,57 $ · ▼ 5,5 %</span>
+<span class="sticker amber small pop" data-say="Huang">Huang, ante el Congreso · 20:00</span>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>reelLine("canvas.chart", { series: [{ symbol: "NVDA", color: "sky" }], span: "daily", from: "2026-09-15", to: "2026-12-10", unit: "price",
+  draw: [{ to: "2026-12-09", at: 0.1, for: 1.6 }, { say: "centavos", for: 1.0 }],
+  marks: [{ type: "event", when: "2026-10-06", say: "mitad", label: "6 oct · 239,24 $", color: "up" },
+          { type: "event", when: "2026-11-20", say: "mínimo", label: "20 nov · 125,53 $", color: "down" }] });</script>
+</body>
+</html>

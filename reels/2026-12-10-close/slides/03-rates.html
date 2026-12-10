@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="city">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Cierre</header>
+<main class="reel wide" style="right:110px">
+<style>.tile{min-height:0;padding:16px 18px}.tile b{font-size:26px}.tile span{font-size:38px;white-space:nowrap}.node{padding:18px 26px 20px}.node b{font-size:42px}</style>
+<p class="kicker in">Los tipos</p>
+<h1 class="small in">Ningún sector <span class="r">en verde</span></h1>
+<div class="chain">
+  <div class="node in" data-say="Fed"><small>Miércoles 9 · la Fed</small><b>Tipos al 4 %–4,25 %</b><span class="fig y">▲ 0,25</span></div>
+  <i class="link" data-say="subyacente"></i>
+  <div class="node in" data-say="subyacente"><small>Jueves 10 · IPC de noviembre</small><b>Subyacente, 2,9 % en un año</b></div>
+</div>
+<span class="sticker amber small pop" data-say="dólar">Índice del dólar: 105,73 · máximo del año</span>
+<div id="map" class="fade" data-say="sector"></div>
+<p class="lead dim fade" data-say="sector" style="font-size:28px">Sectores de EE. UU., al cierre · Market Hub (Yahoo Finance)</p>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>reelTiles("#map", { cols: 4, say: "sector", rows: [["Tecnología", -4.15], ["Materiales", -3.91], ["Industria", -3.65], ["Finanzas", -2.69],
+  ["Salud", -2.28], ["Consumo cíclico", -2.03], ["Eléctricas", -1.90], ["Inmobiliario", -1.86],
+  ["Energía", -1.64], ["Comunicación", -1.63], ["Consumo básico", -1.61]] });</script>
+</body>
+</html>

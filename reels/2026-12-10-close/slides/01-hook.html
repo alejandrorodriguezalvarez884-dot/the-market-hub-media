@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="tape">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Cierre</header>
+<main class="reel">
+<p class="kicker in">Wall Street cierra · jueves 10</p>
+<h1 class="in">Su peor día<br>desde el <span class="r">20 de noviembre</span></h1>
+<div class="card chartcard in">
+  <div class="chart-head"><span class="name">La sesión<small>Cada 5 minutos · hora de España</small></span></div>
+  <canvas class="chart tall"></canvas>
+  <p class="note">Frente al cierre del miércoles 9 · Yahoo Finance</p>
+</div>
+<span class="sticker amber small pop" data-say="mínimo">VIX, el índice del miedo: 25,8 · ▲ 24 %</span>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>reelLine("canvas.chart", { span: "day", day: "2026-12-10", base: "Cierre del miércoles",
+  series: [{ symbol: "^DJI", label: "Dow Jones", color: "amber" }, { symbol: "^GSPC", label: "S&P 500", color: "sky" }],
+  draw: [{ to: "18:00", at: 0.1, for: 2.0 }, { say: "mínimo", for: 2.4 }] });</script>
+</body>
+</html>
