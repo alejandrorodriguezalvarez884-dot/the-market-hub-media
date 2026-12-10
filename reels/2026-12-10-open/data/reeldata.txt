@@ -1,0 +1,230 @@
+uv run python -m marketmedia reeldata reels/2026-12-10-open ^GSPC ^NDX ^DJI AVGO NVDA ^TNX 
+^GSPC  S&P 500: 317 bars of 5 minutes, 252 days, read 2026-12-10T14:47:06Z
+{
+  "day": "2026-12-10",
+  "close": 7240.46,
+  "previous_close": 7258.07,
+  "change_pct": -0.24,
+  "streak_days": -1,
+  "largest_move_since": "2026-12-07",
+  "year_high": {
+    "day": "2026-10-06",
+    "close": 7818.93,
+    "from_it_pct": -7.4
+  },
+  "year_low": {
+    "day": "2026-03-30",
+    "close": 6343.72,
+    "from_it_pct": 14.14
+  },
+  "week_pct": -2.23,
+  "month_pct": -3.73,
+  "ytd_pct": 5.77,
+  "session": {
+    "bars": 5,
+    "from": "15:30",
+    "to": "15:47",
+    "open_pct": -0.5,
+    "high": {
+      "at": "15:40",
+      "price": 7246.05,
+      "pct": -0.17
+    },
+    "low": {
+      "at": "15:30",
+      "price": 7221.76,
+      "pct": -0.5
+    }
+  }
+}
+^NDX  NASDAQ-100: 317 bars of 5 minutes, 252 days, read 2026-12-10T14:47:06Z
+{
+  "day": "2026-12-10",
+  "close": 26925.42,
+  "previous_close": 26852.44,
+  "change_pct": 0.27,
+  "streak_days": 3,
+  "largest_move_since": "2026-12-09",
+  "year_high": {
+    "day": "2026-10-06",
+    "close": 31224.47,
+    "from_it_pct": -13.77
+  },
+  "year_low": {
+    "day": "2026-03-30",
+    "close": 22953.38,
+    "from_it_pct": 17.3
+  },
+  "week_pct": -2.48,
+  "month_pct": -2.94,
+  "ytd_pct": 6.64,
+  "session": {
+    "bars": 5,
+    "from": "15:30",
+    "to": "15:47",
+    "open_pct": -0.42,
+    "high": {
+      "at": "15:45",
+      "price": 26946.19,
+      "pct": 0.35
+    },
+    "low": {
+      "at": "15:30",
+      "price": 26738.39,
+      "pct": -0.42
+    }
+  }
+}
+^DJI  Dow Jones Industrial Average: 317 bars of 5 minutes, 252 days, read 2026-12-10T14:47:06Z
+{
+  "day": "2026-12-10",
+  "close": 50211.69,
+  "previous_close": 50735.17,
+  "change_pct": -1.03,
+  "streak_days": -2,
+  "largest_move_since": "2026-11-20",
+  "year_high": {
+    "day": "2026-08-05",
+    "close": 54349.12,
+    "from_it_pct": -7.61
+  },
+  "year_low": {
+    "day": "2026-03-27",
+    "close": 45166.64,
+    "from_it_pct": 11.17
+  },
+  "week_pct": -1.85,
+  "month_pct": -3.87,
+  "ytd_pct": 4.47,
+  "session": {
+    "bars": 5,
+    "from": "15:30",
+    "to": "15:47",
+    "open_pct": -0.94,
+    "high": {
+      "at": "15:35",
+      "price": 50339.84,
+      "pct": -0.78
+    },
+    "low": {
+      "at": "15:47",
+      "price": 50211.69,
+      "pct": -1.03
+    }
+  }
+}
+AVGO  Broadcom Inc.: 317 bars of 5 minutes, 252 days, read 2026-12-10T14:47:06Z
+{
+  "day": "2026-12-10",
+  "close": 340.24,
+  "previous_close": 316.37,
+  "change_pct": 7.54,
+  "streak_days": 3,
+  "largest_move_since": "2026-11-09",
+  "year_high": {
+    "day": "2026-06-02",
+    "close": 481.57,
+    "from_it_pct": -29.35
+  },
+  "year_low": {
+    "day": "2026-11-05",
+    "close": 291.53,
+    "from_it_pct": 16.71
+  },
+  "week_pct": -1.12,
+  "month_pct": 2.49,
+  "ytd_pct": -1.69,
+  "session": {
+    "bars": 5,
+    "from": "15:30",
+    "to": "15:47",
+    "open_pct": 4.82,
+    "high": {
+      "at": "15:45",
+      "price": 340.7,
+      "pct": 7.69
+    },
+    "low": {
+      "at": "15:30",
+      "price": 331.62,
+      "pct": 4.82
+    }
+  }
+}
+NVDA  NVIDIA Corporation: 317 bars of 5 minutes, 252 days, read 2026-12-10T14:47:06Z
+{
+  "day": "2026-12-10",
+  "close": 131.85,
+  "previous_close": 132.82,
+  "change_pct": -0.73,
+  "streak_days": -1,
+  "largest_move_since": "2026-12-08",
+  "year_high": {
+    "day": "2026-10-06",
+    "close": 239.24,
+    "from_it_pct": -44.89
+  },
+  "year_low": {
+    "day": "2026-11-20",
+    "close": 125.53,
+    "from_it_pct": 5.03
+  },
+  "week_pct": -12.43,
+  "month_pct": -21.93,
+  "ytd_pct": -29.3,
+  "session": {
+    "bars": 5,
+    "from": "15:30",
+    "to": "15:47",
+    "open_pct": -0.92,
+    "high": {
+      "at": "15:35",
+      "price": 132.07,
+      "pct": -0.56
+    },
+    "low": {
+      "at": "15:30",
+      "price": 131.6,
+      "pct": -0.92
+    }
+  }
+}
+^TNX  CBOE Interest Rate 10 Year T Note: 336 bars of 5 minutes, 252 days, read 2026-12-10T14:47:06Z
+{
+  "day": "2026-12-10",
+  "close": 4.975,
+  "previous_close": 4.937,
+  "change_pct": 0.77,
+  "streak_days": 1,
+  "largest_move_since": "2026-12-01",
+  "year_high": {
+    "day": "2026-10-05",
+    "close": 5.311,
+    "from_it_pct": -6.33
+  },
+  "year_low": {
+    "day": "2026-02-27",
+    "close": 3.962,
+    "from_it_pct": 25.57
+  },
+  "week_pct": -1.99,
+  "month_pct": -0.16,
+  "ytd_pct": 19.51,
+  "session": {
+    "bars": 16,
+    "from": "14:20",
+    "to": "15:32",
+    "open_pct": 0.36,
+    "high": {
+      "at": "15:32",
+      "price": 4.975,
+      "pct": 0.77
+    },
+    "low": {
+      "at": "14:45",
+      "price": 4.939,
+      "pct": 0.04
+    }
+  }
+}
+2026-12-10-open/data/series.js

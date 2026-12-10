@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="candles">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Apertura</header>
+<main class="reel">
+<p class="kicker in">Broadcom · resultados</p>
+<h1 class="small in"><span class="logo big"><img src="../../../theme/logos/broadcom.svg" alt="Broadcom"></span> Más del triple <span class="y">en IA</span></h1>
+<div class="card chartcard in">
+  <div class="chart-head"><span class="name">Broadcom, hoy<small>Cada 5 minutos · hora de España · en %</small></span></div>
+  <canvas class="chart low"></canvas>
+  <p class="note">Frente al cierre del miércoles · Yahoo Finance, 15:47</p>
+</div>
+<div class="card in" data-say="vendió">
+  <div class="line" data-say="vendió"><span class="name">Chips de IA<small>último trimestre · ▲ 245 % en un año</small></span><span class="fig g">22.300 M$</span></div>
+  <div class="line in" data-say="ciento"><span class="name">IA, año fiscal 2027<small>previsión · antes: 115.000 M$</small></span><span class="fig y">125.000 M$</span></div>
+</div>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>reelLine("canvas.chart", { series: [{ symbol: "AVGO", color: "green" }], span: "day", day: "2026-12-10", unit: "pct", base: "Cierre del miércoles", whole: true,
+  draw: [{ at: 0.2, for: 1.5 }] });</script>
+</body>
+</html>

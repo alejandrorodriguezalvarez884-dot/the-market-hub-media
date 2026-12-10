@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="candles">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Apertura</header>
+<main class="reel center">
+<p class="kicker in">El Dow Jones</p>
+<h1 class="small in">Su mayor caída <span class="r">en tres semanas</span></h1>
+<div id="bars"></div>
+<p class="lead dim fade" data-say="dos" style="font-size:30px">En %, frente al cierre del miércoles · Yahoo Finance, 15:47</p>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>reelBars("#bars", { decimals: 1, hl: ["Caterpillar"], say: "Caterpillar", step: 0.5, rows: [["Caterpillar", -4.7], ["Sherwin-Williams", -2.4], ["Home Depot", -1.8], ["UnitedHealth", -1.6], ["Dow Jones", -1.0]] });</script>
+</body>
+</html>
