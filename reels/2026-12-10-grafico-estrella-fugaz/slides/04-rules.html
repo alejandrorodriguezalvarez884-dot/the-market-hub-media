@@ -1,0 +1,34 @@
+<!doctype html>
+<!-- What makes it, each rule shown on the chart as it is said -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+<link rel="stylesheet" href="../../../theme/chart.css">
+</head>
+<body class="light chart-reel" data-bg="plain">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Lee el gráfico</header>
+<main class="reel">
+<p class="kicker in">Lo que se mira</p>
+<div class="checks">
+  <p class="in" data-say="subida">Subida antes: +66,4 %</p>
+  <p class="in" data-say="doble">Mecha: 5,1 veces el cuerpo</p>
+  <p class="in" data-say="confirme">Confirmación: una caída después</p>
+</div>
+<div class="plot short"><canvas class="chart"></canvas></div>
+<p class="source">Velas diarias reales · Yahoo Finance</p>
+</main>
+<script src="../data/candles.js"></script>
+<script src="../data/episode.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/chart.js"></script>
+<script>
+reelChart("canvas.chart", chartOf({
+  show: [{ to: EPISODE.ask }],
+  marks: [{ type: "move", from: [EPISODE.low, EPISODE.floor], to: [EPISODE.ask, EPISODE.starClose], label: "+66,4 %", color: "up", say: "subida" },
+          { type: "note", day: EPISODE.ask, price: "high", side: "above", text: "Mecha x5", color: "ink", say: "doble" }],
+}));
+</script>
+</body>
+</html>
