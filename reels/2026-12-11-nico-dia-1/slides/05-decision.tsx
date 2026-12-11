@@ -1,5 +1,5 @@
 // The day's trade, for the comments: four answers. How far each is from its highest close of the last twelve months, at the close
-// of 10 Dec 2026 (Yahoo Finance, data/series.js): Nvidia -47.5 % (6 Oct), CoreWeave -68.2 % (137.98 on 6 May to 43.93), the
+// of 10 Dec 2026 (Yahoo Finance, data/series.js): Nvidia -47.5 % (6 Oct), Nebius -68.5 % (286.69 on 18 Jun to 90.23), the
 // VanEck Semiconductor ETF -38.2 % (668.91 on 22 Jun to 413.49), the Nasdaq 100 -16.8 % (6 Oct).
 import React from "react";
 import { Frame, In, Logo } from "../../../remotion/src/series/nico/nico";
@@ -15,9 +15,9 @@ export default () => (
     </In>
     <In say="Opción B" className="opt sm b" style={{ left: 512, top: 590 }}>
       <span className="letter">B</span>
-      <h2>CoreWeave <Logo name="coreweave" size={44} /></h2>
-      <p>Alquila chips de IA. La que más ha caído.</p>
-      <div className="fig"><b>−68,2 %</b><small>Desde su máximo de 12 meses</small></div>
+      <h2>Nebius <Logo name="nebius" size={44} /></h2>
+      <p>Una nube para IA. La que más ha caído.</p>
+      <div className="fig"><b>−68,5 %</b><small>Desde su máximo de 12 meses</small></div>
     </In>
     <In say="Opción C" className="opt sm c" style={{ left: 72, top: 906 }}>
       <span className="letter">C</span>

@@ -8,7 +8,7 @@ Nico sabe de bolsa lo justo: que existe. Su cuñado le ha escrito que Wall Stree
 
 Operación 1. Comenta A, B, C o D:
 A · Nvidia, como dice el cuñado (−47,5 % desde su máximo de 12 meses)
-B · CoreWeave, que alquila chips de IA (−68,2 %)
+B · Nebius, una nube para IA (−68,5 %)
 C · Un fondo con las empresas de chips (−38,2 %)
 D · Un fondo con las cien empresas del Nasdaq (−16,8 %)
 
