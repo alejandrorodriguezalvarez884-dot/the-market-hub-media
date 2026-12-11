@@ -1,21 +1,33 @@
 {
   "series": "Nico y la caída",
   "started": "2026-12-11",
-  "currency": "USD",
-  "start_cash": 1000.0,
+  "currency": "EUR",
+  "salary_month": 2000.0,
+  "saves_month": "about 1,000 euros; it varies with his month (said in the episode, with its everyday reason)",
+  "put_in": 1000.0,
   "cash": 1000.0,
   "positions": [],
+  "cast": {
+    "Nico": "knows nothing about the stock market; earns 2,000 euros a month and saves about 1,000; bought three air fryers in the sales",
+    "el cuñado": "his brother-in-law, sure of everything; told him Nvidia was at half price; votes twice"
+  },
   "episodes": [
     {
       "day": 1,
       "date": "2026-12-11",
       "folder": "2026-12-11-nico-dia-1",
-      "told": "Nico reads that Wall Street fell and that Nvidia is worth about half what it was in October, and thinks half price is a bargain. He has 1,000 paper dollars.",
+      "told": "His brother-in-law writes that the market has sunk and Nvidia is at half price. Nico, who owns three air fryers bought in the sales, sees a bargain. He has the 1,000 euros he saved in December.",
       "learned": "A fall of 47.5 % needs a rise of 90.5 % to be undone; half price does not say whether something is cheap.",
       "decision": {
         "question": "Where do the 1,000 dollars go first?",
-        "A": {"says": "Los 1.000 dólares a Nvidia", "does": "buy NVDA with all the cash"},
-        "B": {"says": "Un fondo que copia el Nasdaq 100", "does": "buy QQQ with all the cash"}
+        "A": {
+          "says": "Los 1.000 euros a Nvidia, como dice el cuñado",
+          "does": "buy NVDA with all the cash"
+        },
+        "B": {
+          "says": "Un fondo con las cien empresas del Nasdaq",
+          "does": "buy QQQ with all the cash"
+        }
       },
       "votes": null,
       "done": null

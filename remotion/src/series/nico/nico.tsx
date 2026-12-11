@@ -1,5 +1,5 @@
 // "Nico y la caída": the look of the daily series in the open reel's slot (the owner, 2026-12-11). Nico knows nothing about
-// the stock market, has heard that it fell a lot - AI above all - and wants to make the most of it, with a paper portfolio;
+// the stock market, has heard that it fell a lot - AI above all - and wants to make the most of it, with his own savings (he earns 2,000 euros a month and saves about 1,000);
 // every day brings one decision, voted in the comments. Shared by every episode (reels/<date>-nico-dia-<n>/slides/*.tsx):
 // the room, Nico and his moods, the scoreboard (the day and the portfolio), the narration word by word, the phone, the
 // chart of falls, the two answers. Everything is drawn here and moves from the frame; figures come from each episode's data/.
@@ -23,7 +23,7 @@ export const es = (n: number, decimals = 0) =>
 
 // ---------------------------------------------------------------- the frame
 
-/** What the scoreboard says of the paper portfolio: its worth, and how far from where it started (none before he buys). */
+/** What the scoreboard says of Nico's savings: what they are worth, and how far from what he has put in (none before he buys). */
 export type Purse = { worth: string; note?: string; tone?: "g" | "r" | "" };
 
 export const Frame: React.FC<{ day: number; purse: Purse; lamp?: number; captions?: boolean; children?: React.ReactNode }> = ({
@@ -50,7 +50,7 @@ export const Frame: React.FC<{ day: number; purse: Purse; lamp?: number; caption
       <div className="over">
         <header className="hud">
           <div className="day"><small>DÍA</small><b>{day}</b></div>
-          <div className="purse"><small>Cartera de Nico · en papel</small><b>{purse.worth}{purse.note && <i className={purse.tone || ""}>{purse.note}</i>}</b></div>
+          <div className="purse"><small>Los ahorros de Nico</small><b>{purse.worth}{purse.note && <i className={purse.tone || ""}>{purse.note}</i>}</b></div>
         </header>
         <p className="brandline">The Market Hub · <b>Nico y la caída</b></p>
         {children}

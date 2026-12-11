@@ -5,8 +5,8 @@ import { AMBER, CREAM, Falls, Frame, SKY } from "../../../remotion/src/series/ni
 import falls from "../data/falls.json";
 
 export default () => (
-  <Frame day={1} purse={{ worth: "1.000 $", note: "sin invertir" }} lamp={860}>
-    <h1 className="mid">Lo que ha caído <span className="y">desde octubre</span></h1>
+  <Frame day={1} purse={{ worth: "1.000 €", note: "sin invertir" }} lamp={860}>
+    <h1 className="mid">El cuñado <span className="y">no mentía</span></h1>
     <Falls
       style={{ left: 72, top: 636 }} height={580} floor={-50} from="6 oct." to="10 dic."
       series={[

@@ -28,8 +28,7 @@ reel de cierre y que sea de todo el día.»
   sesión entera, de campana a campana (skill `daily-reel`). Semana y futuros, como estaban.
 - **La serie** sale cada día que abre Wall Street, hacia las 16:00, con la skill
   [`nico-reel`](../.claude/skills/nico-reel/SKILL.md): Nico, un personaje dibujado aquí, no sabe
-  nada de bolsa y tiene **1.000 dólares que no existen**; su cartera es un archivo
-  (`series/nico/state.json`), nunca una orden ni un bróker. Sin fecha final: el marcador dice el
+  nada de bolsa y gana 2.000 euros al mes y ahorra unos 1.000 (lo que ahorra varía, y entra el primer día de mercado de cada mes); su cartera es un archivo (`series/nico/state.json`), nunca una orden ni un bróker. **En pantalla no se dice que el dinero es de mentira** y el tono es cotidiano y con humor (el cuñado, las freidoras de aire): el usuario, 2026-12-11, «No pongas lo del dinero de papel. Quiero que sea más mundano. Hazlo más gracioso… dale más realismo. Nico ahorra 1000€ al mes y gana 2000€. Aunque lo que ahorra puede ir variando». Sin fecha final: el marcador dice el
   día y lo que vale la cartera.
 - **Cada capítulo**: lo que se votó ayer y lo que hizo Nico (al precio leído al hacer el capítulo),
   qué ha pasado y por qué, una gráfica de datos reales, «lo que Nico aún no sabe» (un concepto), la
@@ -42,7 +41,7 @@ reel de cierre y que sea de todo el día.»
   capítulos (`remotion/src/series/nico/`: la habitación de noche, Nico y sus gestos, el marcador,
   la narración escrita palabra a palabra, el móvil, la gráfica de caídas, las dos respuestas).
   Voz de Dani, de 60 a 85 segundos. Carpeta `reels/<fecha>-nico-dia-<n>/`.
-- El primero: `reels/2026-12-11-nico-dia-1/` (1:11; todo a Nvidia o un fondo del Nasdaq 100).
+- El primero: `reels/2026-12-11-nico-dia-1/` (1:15; el cuñado, las tres freidoras, todo a Nvidia o un fondo del Nasdaq 100).
 
 **Los programados de Aprende, Lee el gráfico y A fondo** (el usuario, 2026-11-12: «Quiero
 automatizar un reel de aprende los lunes, miércoles y viernes. Ve buscando temas sin repetir… de

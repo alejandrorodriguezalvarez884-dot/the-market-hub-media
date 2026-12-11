@@ -1,6 +1,6 @@
 ---
 title: Nico y la caída, día 1: no sabe nada de bolsa y quiere aprovechar la caída de la IA
-description: Primer capítulo de la serie diaria de Nico, viernes 11 de diciembre de 2026. Nico no sabe nada de bolsa, ha leído que Wall Street ha caído y que Nvidia vale casi la mitad que en octubre, y tiene 1.000 dólares ficticios. Primera decisión, a votar en comentarios: todo a Nvidia o un fondo del Nasdaq 100.
+description: Primer capítulo de la serie diaria de Nico, viernes 11 de diciembre de 2026. Nico no sabe nada de bolsa, su cuñado le dice que Wall Street se ha hundido y que Nvidia está a mitad de precio, y tiene los 1.000 euros que ahorra al mes. Primera decisión, a votar en comentarios: todo a Nvidia o un fondo del Nasdaq 100.
 kind: reel
 tags: nico y la caída, bolsa, nvidia, nasdaq, inteligencia artificial, invertir desde cero
 sources:
@@ -10,24 +10,24 @@ sources:
 
 ## 01-hook
 
-Este es Nico. No sabe nada de bolsa. Ayer leyó un titular: Wall Street, su peor día desde el veinte de noviembre. Nvidia vale casi la mitad que en octubre.
+Este es Nico. De bolsa sabe lo justo: que existe. Anoche le escribió su cuñado: la bolsa se ha hundido, y Nvidia está a mitad de precio.
 
 ## 02-idea
 
-Nico ha pensado lo que piensa mucha gente: si está a mitad de precio, es una oferta. Tiene mil dólares. De mentira: aquí todo va en papel.
+Nico no tiene muy claro qué hace Nvidia. Lo que sí reconoce es una oferta: en rebajas se compró tres freidoras de aire. Gana dos mil euros al mes y ahorra mil. Los de diciembre ya tienen plan.
 
 ## 03-caida
 
-Los datos, al cierre de ayer. Desde su máximo del seis de octubre, el S&P quinientos cae un diez por ciento. El Nasdaq cien, un diecisiete. Nvidia, un cuarenta y siete.
+Su cuñado no mentía. Desde el máximo del seis de octubre, el S&P quinientos cae un diez por ciento. El Nasdaq cien, un diecisiete. Nvidia, un cuarenta y siete.
 
 ## 04-trampa
 
-Lo que Nico aún no sabe: que algo caiga a la mitad no dice si es barato. Para volver a su máximo, Nvidia no tiene que subir un cuarenta y siete por ciento. Tiene que subir un noventa.
+Lo que Nico aún no sabe: una freidora rebajada fríe igual. Una acción a mitad de precio puede seguir bajando. Para volver a su máximo, Nvidia no tiene que subir un cuarenta y siete por ciento. Tiene que subir un noventa.
 
 ## 05-decision
 
-Primera decisión. Opción A: los mil dólares a Nvidia, la que más ha caído de las dos. Opción B: un fondo que copia el Nasdaq cien. Cien empresas en vez de una: lo que le pase a una sola pesa menos.
+Primera decisión. Opción A: los mil euros a Nvidia, como dice el cuñado. Opción B: un fondo con las cien empresas del Nasdaq. Menos emoción: lo que le pase a una sola pesa menos.
 
 ## 06-vote
 
-Decides tú. Comenta A o B. Lo más votado es lo que hace Nico el lunes, al precio de la apertura. El lunes, día dos.
+Decides tú. Comenta A o B. Lo más votado es lo que hace Nico el lunes, al precio de la apertura. Su cuñado ya ha votado. Dos veces.

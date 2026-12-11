@@ -9,7 +9,7 @@ export default () => {
   const second = ease(useProgress("mitad", 0.7));
   const H = 430, low = H * (125.57 / 239.24);
   return (
-    <Frame day={1} purse={{ worth: "1.000 $", note: "sin invertir" }} lamp={540}>
+    <Frame day={1} purse={{ worth: "1.000 €", note: "sin invertir" }} lamp={540}>
       <h1 className="mid">Lo que Nico <span className="y">aún no sabe</span></h1>
       <div className="card dark" style={{ left: 72, top: 640, width: 560, height: 570 }}>
         <svg viewBox="0 0 508 526" width="508" height="526">
