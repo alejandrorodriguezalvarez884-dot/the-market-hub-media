@@ -381,6 +381,17 @@ make remotion                            # instalar Remotion en un ordenador nue
 make candles REEL=<carpeta> SYMBOL=TSLA FROM=2024-12-02 TO=2025-07-15   # las velas de un reel de Lee el gráfico (Yahoo Finance)
 ```
 
+## El registro de Nico
+
+`series/nico/ledger.md` es el registro de la serie, para leerlo una persona: cada día, la pregunta,
+cada respuesta con sus votos (encuesta, comentarios y total), qué ganó y qué hizo Nico. Lo escribe
+el código a partir de `state.json` (`src/marketmedia/nico.py`): `make reelvotes` apunta el
+recuento y `make reelpost` la dirección del reel. `make reelcheck` no deja publicar un capítulo si
+uno anterior no tiene su recuento o lo que se hizo con él, o si lo hecho no es lo que ganó (el
+usuario, 2026-12-11: «es esencial eso… Se tiene que llevar un registro claro»). Quien vota en la
+encuesta y además escribe la letra cuenta dos veces; Instagram da el reparto en porcentajes y el
+total, así que el número por respuesta es un redondeo.
+
 ## Polls: la encuesta bajo el pie de un reel
 
 Instagram deja adjuntar una encuesta de 2 a 4 respuestas al publicar un reel por la API

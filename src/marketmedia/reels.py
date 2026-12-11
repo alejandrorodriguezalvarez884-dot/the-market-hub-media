@@ -199,6 +199,11 @@ def problems(reel: Reel, channel: Channel) -> list[str]:
         found.append(f"'voice: {script.voice}' is not one of [reel.voices] in channel.toml")
     if script.kind != "reel":
         found.append("a reel's script says 'kind: reel'")
+    from . import nico
+    if nico.MARK in reel.name and nico.state_file(reel.path.parent.parent).is_file():
+        found += nico.problems(nico.load(reel.path.parent.parent), reel.name)
+        if not (reel.path / "poll.json").is_file():
+            found.append("an episode of Nico has its poll.json: the answers people vote on")
     asked = reel.path / "poll.json"
     if asked.is_file():
         import json

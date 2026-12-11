@@ -60,19 +60,32 @@
           "does": "buy QQQ with all the cash"
         }
       },
-      "votes": null,
+      "votes": {
+        "poll": {
+          "A": 46,
+          "B": 18,
+          "C": 12,
+          "D": 35
+        },
+        "comments": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0
+        },
+        "total": {
+          "A": 46,
+          "B": 18,
+          "C": 12,
+          "D": 35
+        },
+        "poll_voters": 111,
+        "comments_read": 1,
+        "winner": "A",
+        "read_utc": "2026-12-11T18:58:28+00:00"
+      },
       "done": null,
       "status": "published 2026-12-11 by the API with Facebook Login, with a poll under its caption",
-      "poll": {
-        "question": "¿Qué compra Nico hoy?",
-        "options": {
-          "A": "Nvidia",
-          "B": "Nebius",
-          "C": "Fondo de chips",
-          "D": "Fondo del Nasdaq 100"
-        },
-        "result": null
-      },
       "published": "https://www.instagram.com/reel/Dgz2YijChAf/"
     }
   ]

@@ -42,6 +42,7 @@ import sys
 from pathlib import Path
 
 from . import channel as channels
+from . import nico
 from . import candles, check, frames, instagram, posts, reels, remotion, render, videos, voice, xapi, xposts, youtube
 from . import script as scripts
 
@@ -509,6 +510,13 @@ def _reelvotes(args, channel) -> int:
         top = sorted(instagram.LETTERS, key=lambda letter: -count[letter])
         count["winner"] = top[0] if count[top[0]] and count[top[0]] > count[top[1]] else ""
         print(f"  the poll: {asked['total']} votes, " + ", ".join(f"{letter} {asked[letter]}" for letter in asked["options"]))
+    if nico.MARK in reel.name:
+        # The series' record: the count goes in state.json and in the ledger, written by the code.
+        state = nico.load()
+        if nico.episode(state, reel.name):
+            nico.record(state, reel.name, count)
+            nico.save(state)
+            print(f"  written in series/nico/state.json and series/nico/ledger.md")
     (reel.path / "votes.json").write_text(json.dumps(count, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(f"{reel.name}: " + ", ".join(f"{letter} {count[letter]}" for letter in instagram.LETTERS) + f", of {count['comments']} comments; "
           + (f"{count['winner']} wins" if count["winner"] else "no winner (a tie, or no votes)"))
@@ -645,6 +653,12 @@ def _reelpost(args, channel) -> int:
     staged = reel.path / "staged.json"
     before = json.loads(staged.read_text(encoding="utf-8")) if staged.is_file() else {}
     reels.remember(reel, {**part, "title": script.title, **({"x": before["x"]} if before.get("x") else {})})
+    if nico.MARK in reel.name:
+        state = nico.load()
+        told = nico.episode(state, reel.name)
+        if told is not None:
+            told["published"] = part.get("url") or part["id"]
+            nico.save(state)
     staged.unlink(missing_ok=True)
     print(f"Reel: {part['url'] or part['id']}")
     if part.get("url_error"):

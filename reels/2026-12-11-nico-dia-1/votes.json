@@ -1,22 +1,22 @@
 {
-  "A": 0,
-  "B": 0,
-  "C": 0,
-  "D": 0,
-  "comments": 0,
-  "winner": "",
-  "read_utc": "2026-12-11T13:37:18+00:00",
+  "A": 46,
+  "B": 18,
+  "C": 12,
+  "D": 35,
+  "comments": 1,
+  "winner": "A",
+  "read_utc": "2026-12-11T18:58:28+00:00",
   "poll": {
-    "total": 0,
+    "total": 111,
     "options": {
       "A": "Nvidia",
       "B": "Nebius",
       "C": "Fondo de chips",
       "D": "Fondo del Nasdaq 100"
     },
-    "A": 0,
-    "B": 0,
-    "C": 0,
-    "D": 0
+    "A": 46,
+    "B": 18,
+    "C": 12,
+    "D": 35
   }
 }

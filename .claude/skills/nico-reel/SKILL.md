@@ -143,7 +143,18 @@ in the report how many you added. Never reply, like or message anyone.
   dollars, at what euro-dollar rate (`EURUSD=X` on Yahoo Finance, read now), read at what time.
   No fees. `cash` and `positions` change; nothing else does.
 - **A tie, or no votes**: Nico does not trade that day, and the episode says so plainly ("empate: Nico no toca nada"). The same question may be asked again once; never invent a result.
-- Write the count in the last episode's `votes` (the numbers, no names) and what was done in `done`.
+- **The record is the series' ground** (the owner, 2026-12-11: «es esencial eso para decir lo que
+  compra… Se tiene que llevar un registro claro de eso»). `make reelvotes` writes the count itself
+  in the last episode's `votes` in `state.json` (the poll, the comments and their sum, apart; the
+  winner; when it was read; no names) and in `series/nico/ledger.md`, the same record for a person.
+  Do not write those numbers by hand. If you add comments by judgement, add them to `comments` and
+  `total`, say how many in `votes.added_by_judgement`, and set `winner` again.
+- Then write what was done in the last episode's `done`: `{"answer": "<the winning letter>",
+  "what": ..., "units": ..., "price_usd": ..., "eurusd": ..., "read_at": ...}`, or
+  `"no trade: a tie"` / `"no trade: no votes"`. **Nico does what won and nothing else**: the
+  episode never tells a trade the vote did not decide.
+- `make reelcheck` refuses today's episode while an earlier one lacks its count or its `done`, or
+  when `done.answer` is not the winner; and an episode without its `poll.json`.
 
 What Nico may hold: shares and funds (ETFs) that trade in the US and that Yahoo Finance quotes, and
 cash. No leverage, no shorts, no options, no crypto, nothing that cannot be told to a beginner in
@@ -234,7 +245,7 @@ make film PIECE=reels/<folder> STILLS=1     # look at every still before paying 
 make reel REEL=<folder>                     # the voice (about 950 characters of ElevenLabs) and the film
 make reelcheck REEL=<folder>
 make reelpost REEL=<folder>                 # with poll.json in the folder: the reel and its poll
-git add reels/<folder> series/nico/state.json
+git add reels/<folder> reels/<the last episode's folder>/votes.json series/nico
 git commit -m "Nico y la caída, day <n>: <what he did and what is asked>"
 git push
 ```
