@@ -518,6 +518,15 @@ def _reelvotes(args, channel) -> int:
     return 0
 
 
+def _fbtoken(args, channel) -> int:
+    """Settle the Facebook token that polls need (docs/reels.md, 'Polls') and say what it reaches."""
+    found = instagram.facebook_settle()
+    lasts = "does not run out" if not found["expires_at"] else f"runs out at {found['expires_at']} (epoch): it came from a short-lived token"
+    print(f"Page {found['page']!r}, Instagram @{found['instagram']} (id {found['id']}); the token {lasts}")
+    print("  it can: " + ", ".join(found["scopes"]))
+    return 0
+
+
 def _reelstage(args, channel) -> int:
     """Leave a finished reel where the owner can fetch it, without publishing it: the film in the
     bucket, and its address in the reel's staged.json. For the reels he publishes by hand."""
@@ -737,6 +746,7 @@ def main(argv: list[str] | None = None) -> int:
     xing.add_argument("reel")
     xing.add_argument("--again", action="store_true")
     commands.add_parser("reelvotes").add_argument("reel")
+    commands.add_parser("fbtoken")
     commands.add_parser("reelstage").add_argument("reel")
     done = commands.add_parser("reelpublished")
     done.add_argument("reel")
@@ -757,7 +767,7 @@ def main(argv: list[str] | None = None) -> int:
     run = {"new": _new, "status": _status, "check": _check, "frames": _frames, "voice": _voice, "render": _render,
            "kit": _kit, "published": _published, "auth": _auth, "upload": _upload, "instagram": _instagram,
            "story": _story, "carousel": _carousel, "posts": _posts, "xcheck": _xcheck, "xpost": _xpost, "xwho": _xwho, "xposted": _xposted, "xfront": _xfront,
-           "reelnew": _reelnew, "longnew": _longnew, "reelcheck": _reelcheck, "reel": _reel, "reelpost": _reelpost, "reelx": _reelx, "candles": _candles, "reeldata": _reeldata, "reelvotes": _reelvotes, "reelstage": _reelstage, "reelpublished": _reelpublished, "film": _film}[args.command]
+           "reelnew": _reelnew, "longnew": _longnew, "reelcheck": _reelcheck, "reel": _reel, "reelpost": _reelpost, "reelx": _reelx, "candles": _candles, "reeldata": _reeldata, "reelvotes": _reelvotes, "fbtoken": _fbtoken, "reelstage": _reelstage, "reelpublished": _reelpublished, "film": _film}[args.command]
     try:
         return run(args, channels.load())
     except (LookupError, ValueError, FileNotFoundError, PermissionError, RuntimeError, scripts.Invalid, xposts.Invalid) as exc:

@@ -136,6 +136,28 @@ def facebook_token() -> str:
     return key
 
 
+def facebook_settle(call: Call | None = None) -> dict:
+    """Swap the owner's long-lived token in .secrets/facebook-token.txt for the token of the Page
+    linked to the Instagram account, which does not run out, and say what it reaches. Nothing
+    secret is returned. A Page's token already there is only checked."""
+    call = call or _facebook_call
+    file = Path(os.environ.get("FACEBOOK_TOKEN") or ROOT / ".secrets" / "facebook-token.txt")
+    key = facebook_token()
+    for page in call("GET", "me/accounts", key, fields="name,access_token,instagram_business_account{username}").get("data", []):
+        if page.get("instagram_business_account") and page.get("access_token"):
+            file.write_text(page["access_token"] + "\n", encoding="utf-8", newline="\n")
+            file.chmod(0o600)
+            key = page["access_token"]
+            break
+    own = call("GET", "me", key, fields="name,instagram_business_account{username}")
+    if not own.get("instagram_business_account"):
+        raise LookupError("the Facebook token reaches no Page with an Instagram account linked to it")
+    about = call("GET", "debug_token", key, input_token=key).get("data", {})
+    return {"page": own.get("name", ""), "instagram": own["instagram_business_account"].get("username", ""),
+            "id": own["instagram_business_account"]["id"], "expires_at": about.get("expires_at", 0),
+            "scopes": sorted(about.get("scopes", []))}
+
+
 def facebook_account(key: str, call: Call = _facebook_call) -> str:
     """The Instagram account's id as the Facebook Login API knows it (not the one `account` gives),
     from a Page's token or from its owner's."""

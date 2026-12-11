@@ -42,7 +42,7 @@
 
 SHELL := /bin/bash
 .DEFAULT_GOAL := help
-.PHONY: help install test new status check frames voice render kit published auth upload instagram story carousel posts xcheck xpost xwho xkeys xposted xfront elevenkey reelnew longnew reelcheck reel reelpost reelx reeldata reelvotes reelstage reelpublished candles remotion film
+.PHONY: help install test new status check frames voice render kit published auth upload instagram story carousel posts xcheck xpost xwho xkeys xposted xfront elevenkey reelnew longnew reelcheck reel reelpost reelx reeldata reelvotes fbtoken reelstage reelpublished candles remotion film
 
 # The Google Cloud project that pays for the narration.
 GCP_PROJECT ?= $(or $(GOOGLE_CLOUD_PROJECT),$(shell gcloud config get-value project 2>/dev/null))
@@ -158,6 +158,9 @@ reelpost: ## Publish REEL=... on Instagram, write it down and tell the portal (A
 reelx: ## Post the thread of REEL=... on X with its film (paid: about $0.015 a post), when reelpost could not
 	@[ -n "$(REEL)" ] || { echo 'Which one? make reelx REEL=2026-11-02-open'; exit 1; }
 	GOOGLE_CLOUD_PROJECT=$(GCP_PROJECT) $(RUN) reelx $(REEL)
+
+fbtoken: ## Settle the Facebook token polls need (.secrets/facebook-token.txt): swap the owner's for the Page's, and say what it reaches
+	$(RUN) fbtoken
 
 reelstage: ## Leave REEL=... in the bucket, unpublished, with its address in staged.json: for the reels the owner publishes by hand
 	@[ -n "$(REEL)" ] || { echo 'Which one? make reelstage REEL=2026-12-14-nico-dia-2'; exit 1; }
