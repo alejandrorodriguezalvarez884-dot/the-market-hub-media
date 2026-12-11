@@ -16,6 +16,23 @@
     "Nico": "knows nothing about the stock market; earns 2,000 euros a month and saves about 1,000; bought three air fryers in the sales; a day trader since 2026-12-11, by his own decision: a trade every day",
     "el cuñado": "his brother-in-law, sure of everything; told him Nvidia was at half price; votes twice"
   },
+  "learned": [
+    "A fall of 47.5 % needs a rise of 90.5 % to be undone (day 1, Nvidia)"
+  ],
+  "thread": {
+    "where": "Day 1 (Fri 11 Dec 2026): Nico has 1,000 euros and owns nothing. He has declared himself a day trader. The first trade was put to the vote: Nvidia, Nebius, a chip fund (SMH) or a Nasdaq 100 fund (QQQ), to be bought at the open of 11 Dec. Day 2 (Mon 14 Dec) counts the vote, tells what he bought and how it has gone since, and brings his first 100 euros of the day.",
+    "open_ends": [
+      "What won the first vote and how it has done since Friday's open",
+      "Whether his brother-in-law was right about Nvidia at half price",
+      "His first daily 100 euros arrive on Monday"
+    ],
+    "jokes": {
+      "el cuñado": "sure of everything; wrote 'Tú hazme caso, que yo de esto sé'; voted twice",
+      "las freidoras": "three, bought in the sales, still in their boxes on the shelf: his idea of a bargain",
+      "el diploma": "a two-hour trading course on video, framed on the wall",
+      "la mesa": "two energy drinks and a third on its side, cold noodles, a lava lamp, a waving cat, a rubber duck, a note that says 'comprar pan' (he has not bought it)"
+    }
+  },
   "episodes": [
     {
       "day": 1,
@@ -44,7 +61,9 @@
         }
       },
       "votes": null,
-      "done": null
+      "done": null,
+      "published": "https://www.instagram.com/reel/Dgzy-Vvh1I4/",
+      "published_at": "2026-12-11 14:06 Madrid"
     }
   ]
 }

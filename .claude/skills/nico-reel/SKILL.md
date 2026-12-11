@@ -1,6 +1,6 @@
 ---
 name: nico-reel
-description: An episode of "Nico y la caída", the daily series of Market Hub's Instagram account, in Spanish, that took the open reel's slot on 2026-12-11 - Nico knows nothing about the stock market, has heard it fell a lot, AI above all, and wants to make the most of it with his savings (he earns 2,000 euros a month and saves about 1,000); every weekday he takes one decision, voted A or B in the comments. Count yesterday's vote, write down what won, tell what happened and what he learns, ask today's decision, make the film and publish it. Use it for the scheduled run at the open of Wall Street, and when the user asks for an episode ("haz el capítulo de Nico de hoy").
+description: An episode of "Nico y la caída", the daily series of Market Hub's Instagram account, in Spanish, that took the open reel's slot on 2026-12-11 - Nico knows nothing about the stock market, has heard it fell a lot, AI above all, and wants to make the most of it with his savings (he earns 2,000 euros a month and saves about 1,000); every weekday he takes one decision, voted A to D in the comments. Count yesterday's vote, write down what won, tell what happened and what he learns, ask today's decision, make the film and publish it. Use it for the scheduled run at the open of Wall Street, and when the user asks for an episode ("haz el capítulo de Nico de hoy").
 ---
 
 # An episode of "Nico y la caída"
@@ -62,9 +62,25 @@ do, and say what you decided. Everything in `CLAUDE.md` holds. Work from the roo
   said as his ("Nico cree que es una oferta") and then put next to a fact. The narrator never says
   what anybody should do with their money, never predicts, never gives a target. Neither answer is
   presented as the right one, and what happens after is told as it is: when Nico loses, he loses.
-- **He learns one thing an episode**, the concept today's facts bring up (why -50 % needs +100 %,
-  what a fund is, what concentration does, what results day is, what a limit order is...). It is
-  the "Lo que Nico aún no sabe" scene. Write it in `state.json` so it is not taught twice.
+- **He learns one thing an episode, and it comes from today's news or today's market** (the owner,
+  2026-12-11: "que cuentes cosas de Nico que va aprendiendo en función de las noticias o del
+  mercado"): the concept the day itself brings up, never one from a list. Results day teaches what
+  guidance is; a Fed day, why rates move shares; a day his share falls with good news, what "ya
+  estaba en el precio" means; a fund that falls less than its worst share, what a fund is; the euro
+  moving, why his dollars are worth less. It is the "Lo que Nico aún no sabe" scene, told through
+  what happened to him ("Nico creía que... hoy ha visto que..."). Write it in `state.json`
+  (`learned`) so it is not taught twice, and let him use it later: a thing he learned on day 3 is a
+  thing he says, half right, on day 9.
+- **One story, not loose episodes** (the owner, 2026-12-11: "que los nuevos vídeos sigan el hilo
+  conductor y que actualicen sobre cómo va la cartera... que mantengan un toque de humor"). Every
+  episode picks up where the last one ended: what was voted, what he bought and at what price, and
+  **how his savings are doing** - what they are worth now, against what he has put in, and what
+  each thing he holds has done since he bought it and since yesterday. The scoreboard carries it
+  in every scene and scene 2 tells it. `state.json` keeps the thread (`thread`): the open ends (what
+  he is waiting for, what he said he would do), the running jokes and how far each has gone (the
+  brother-in-law and his certainties, the air fryers, the diploma, the cans piling up), and one
+  line of where the story stands. Read it before writing; write it again after. A joke comes back
+  changed, not repeated: the brother-in-law has a new theory, or goes quiet on a red day.
 - **Every figure from a source read in this run**, with its time; the made-up part is only Nico
   and his money, and the film and the caption say so.
 
@@ -125,11 +141,15 @@ now (the day's market coverage, the company's release or filing, the agency of a
 `script.md`, `kind: reel`, no `voice:` (Dani, the voice of the market updates), every source.
 **60 to 85 seconds** (90 at most; `make reelcheck`), six scenes, in this order:
 
-1. **`01-hook`**: what you voted and what Nico did, or how his portfolio woke up. Something on
-   screen from frame 0 that reads without sound: the result of the vote, or the scoreboard moving.
-2. **What happened** to what he holds, and why, with the cause from its source.
+1. **`01-hook`**: what you voted and what Nico bought, at what price. Something on screen from
+   frame 0 that reads without sound: the result of the vote (the bars of A to D), or the scoreboard
+   moving. With its joke.
+2. **How his savings are doing**: what they are worth against what he has put in, each thing he
+   holds with what it has done since he bought it and since yesterday, and today's 100 euros
+   waiting. Then **what happened** to it and why, with the cause from its source (the news, the
+   market).
 3. **The chart**: real data, drawn as the voice says it.
-4. **Lo que Nico aún no sabe**: today's concept, in one picture.
+4. **Lo que Nico aún no sabe**: what today's news or market teaches him, in one picture.
 5. **The trade**: "Opción A: ... Opción B: ... Opción C: ..." (three or four, the last one to hold or sell everything). Things a real beginner would weigh today,
    each with the fact behind it, neither favoured. Say them so each can be done tomorrow
    in one trade (or none: "esperar" is an answer).
@@ -190,11 +210,9 @@ git commit -m "Nico y la caída, day <n>: <what he did and what is asked>"
 git push
 ```
 
-In the cloud the film takes about ten minutes: run `make reel` in the background with a long
+In the cloud the film takes ten minutes or more (the room has blurs and gradients in every frame): run `make reel` in the background with a long
 timeout and wait for it. Look at every `build/short-frames/<scene>.png`: nothing cut, nothing over
-another thing, the figures right, the scoreboard the same in every scene. Add today's episode to
-`state.json` (its day, date, folder, what it told, what Nico learned, the decision with what each
-answer does) before the commit.
+another thing, the figures right, the scoreboard the same in every scene. Add today's episode to `state.json` (its day, date, folder, what it told, what Nico learned, the decision with what each answer does) and rewrite `thread` before the commit.
 
 It goes up as soon as it is made (about 16:05), unless another reel went up less than two hours
 ago: then wait. If Instagram refuses, do not try again: commit, push and say what it answered.
