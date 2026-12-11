@@ -30,7 +30,8 @@ reel de cierre y que sea de todo el día.»
   [`nico-reel`](../.claude/skills/nico-reel/SKILL.md): Nico, un personaje dibujado aquí, no sabe
   nada de bolsa y gana 2.000 euros al mes y ahorra unos 1.000 (lo que ahorra varía, y entra el primer día de mercado de cada mes); su cartera es un archivo (`series/nico/state.json`), nunca una orden ni un bróker. **En pantalla no se dice que el dinero es de mentira** y el tono es cotidiano y con humor (el cuñado, las freidoras de aire): el usuario, 2026-12-11, «No pongas lo del dinero de papel. Quiero que sea más mundano. Hazlo más gracioso… dale más realismo. Nico ahorra 1000€ al mes y gana 2000€. Aunque lo que ahorra puede ir variando». Sin fecha final: el marcador dice el
   día y lo que vale la cartera.
-- **Cada capítulo**: lo que se votó ayer y lo que hizo Nico (al precio leído al hacer el capítulo),
+- **Nico es trader diario** (el usuario, 2026-12-11: «Para darle más emoción Nico es un trader diario y cada día hace movimientos. Hoy se decide lo que compra hoy en la apertura»): cada capítulo pide una operación, y lo más votado se hace **al precio de la apertura del día en que se preguntó**; el capítulo siguiente cuenta el voto y cómo le ha ido desde entonces.
+- **Cada capítulo**: lo que se votó ayer y lo que hizo Nico,
   qué ha pasado y por qué, una gráfica de datos reales, «lo que Nico aún no sabe» (un concepto), la
   decisión de hoy con dos respuestas y «comenta A o B». El narrador describe y explica; quien
   opina es Nico. Ninguna respuesta se da por buena, y si pierde, se cuenta.

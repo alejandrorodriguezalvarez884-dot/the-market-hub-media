@@ -1,4 +1,4 @@
-// The vote: the most voted answer in the comments is what Nico does in the next episode (Monday 14 Dec), at the open's price.
+// The vote: the most voted answer in the comments is what Nico buys today, 11 Dec, at the price of Wall Street's open; the next episode (Monday 14 Dec) tells it.
 import React from "react";
 import { useSeconds } from "@mh/kit";
 import { AMBER, Frame, In, Me, Nico, SKY } from "../../../remotion/src/series/nico/nico";
@@ -15,7 +15,7 @@ export default () => {
       <Nico x={600} y={650} size={310} mood="doubt" look={[-0.9, 0.2]} />
       <In say="votado" how="rise" className="card" style={{ left: 72, top: 1000, width: 858, padding: "20px 26px" }}>
         <span className="lab">Lo más votado</span>
-        <span style={{ display: "block", fontWeight: 800, fontSize: 40, lineHeight: 1.1, letterSpacing: "-0.02em" }}>Es lo que hace Nico el lunes, al precio de la apertura</span>
+        <span style={{ display: "block", fontWeight: 800, fontSize: 40, lineHeight: 1.1, letterSpacing: "-0.02em" }}>Es lo que Nico compra hoy, al precio de la apertura de Wall Street</span>
       </In>
       <In say="cuñado" tilt={-5} className="tag amber" style={{ left: 560, top: 1186, fontSize: 26 }}>Votos del cuñado: 2</In>
       <Me small="Día 2 · el lunes" style={{ left: 72, top: 1180 }}>Nico y la caída</Me>

@@ -5,7 +5,7 @@ import { Frame, In, Logo, Nico } from "../../../remotion/src/series/nico/nico";
 
 export default () => (
   <Frame day={1} purse={{ worth: "1.000 €", note: "sin invertir" }} lamp={540}>
-    <h1 className="mid">Decisión 1: <span className="y">¿A o B?</span></h1>
+    <h1 className="mid">Operación 1: <span className="y">¿A o B?</span></h1>
     <In say="Opción A" className="opt" style={{ left: 72, top: 610 }}>
       <span className="letter">A</span>
       <h2>Todo a Nvidia <Logo name="nvidia" size={48} /></h2>

@@ -8,7 +8,7 @@
   "cash": 1000.0,
   "positions": [],
   "cast": {
-    "Nico": "knows nothing about the stock market; earns 2,000 euros a month and saves about 1,000; bought three air fryers in the sales",
+    "Nico": "knows nothing about the stock market; earns 2,000 euros a month and saves about 1,000; bought three air fryers in the sales; a day trader since 2026-12-11, by his own decision: a trade every day",
     "el cuñado": "his brother-in-law, sure of everything; told him Nvidia was at half price; votes twice"
   },
   "episodes": [
@@ -19,7 +19,7 @@
       "told": "His brother-in-law writes that the market has sunk and Nvidia is at half price. Nico, who owns three air fryers bought in the sales, sees a bargain. He has the 1,000 euros he saved in December.",
       "learned": "A fall of 47.5 % needs a rise of 90.5 % to be undone; half price does not say whether something is cheap.",
       "decision": {
-        "question": "Where do the 1,000 dollars go first?",
+        "question": "His first trade: what does he buy today?",
         "A": {
           "says": "Los 1.000 euros a Nvidia, como dice el cuñado",
           "does": "buy NVDA with all the cash"
@@ -27,7 +27,8 @@
         "B": {
           "says": "Un fondo con las cien empresas del Nasdaq",
           "does": "buy QQQ with all the cash"
-        }
+        },
+        "price": "the open of 2026-12-11 (the first bar of that session, Yahoo Finance)"
       },
       "votes": null,
       "done": null

@@ -40,8 +40,16 @@ do, and say what you decided. Everything in `CLAUDE.md` holds. Work from the roo
   the running jokes are in `state.json` (`cast`); a new one is added there, so it can come back.
 - **No end date.** The scoreboard says the day ("Día 7") and what the portfolio is worth; never
   "de 30".
-- **One decision a day, voted in the comments**: two answers, A and B. The most voted is what Nico
-  does in the next episode, at the price read when that episode is made.
+- **Nico is a day trader, and trades every day** (the owner, 2026-12-11: "Para darle más emoción
+  Nico es un trader diario y cada día hace movimientos. Hoy se decide lo que compra hoy en la
+  apertura"). He decided it himself on day 1. Every episode asks for **one trade, voted in the
+  comments**, two answers, A and B: buy this or that, sell or hold on, swap one thing for another,
+  take the gain or let it run. **The most voted is done at the price of the open of the day it was
+  asked**: Wall Street opens at 15:30 in Madrid, the episode goes up half an hour later, and the
+  next episode counts the vote, writes the trade at that open (the first 5-minute bar of that
+  session in `make reeldata`, Yahoo Finance) and tells how it has gone since. So every episode has
+  a result to show: what the last trade is worth now. That he trades daily is his way, told as it
+  goes, costs included when a source gives them; the narrator neither praises nor mocks it.
 - **The narrator describes and explains; Nico is the one with opinions.** What Nico believes is
   said as his ("Nico cree que es una oferta") and then put next to a fact. The narrator never says
   what anybody should do with their money, never predicts, never gives a target. Neither answer is
@@ -78,12 +86,11 @@ latest comment that clearly says A or B, and the comments it did not count. Read
 that plainly votes in other words ("la primera", "todo a Nvidia") counts, by your judgement; say
 in the report how many you added. Never reply, like or message anyone.
 
-- **A winner**: Nico does it now. Read the price now (step 3) and write the trade in
+- **A winner**: it is done at the open of the day the question was asked (above). Read that price (step 3) and write the trade in
   `state.json`: what, how many units (fractions are fine, four decimals), at what price in
   dollars, at what euro-dollar rate (`EURUSD=X` on Yahoo Finance, read now), read at what time.
   No fees. `cash` and `positions` change; nothing else does.
-- **A tie, or no votes**: Nico does not decide, and the episode says so plainly ("empate: Nico
-  espera"). The same question may be asked again once; never invent a result.
+- **A tie, or no votes**: Nico does not trade that day, and the episode says so plainly ("empate: Nico no toca nada"). The same question may be asked again once; never invent a result.
 - Write the count in the last episode's `votes` (the numbers, no names) and what was done in `done`.
 
 What Nico may hold: shares and funds (ETFs) that trade in the US and that Yahoo Finance quotes, and
@@ -116,11 +123,10 @@ now (the day's market coverage, the company's release or filing, the agency of a
 2. **What happened** to what he holds, and why, with the cause from its source.
 3. **The chart**: real data, drawn as the voice says it.
 4. **Lo que Nico aún no sabe**: today's concept, in one picture.
-5. **The decision**: "Opción A: ... Opción B: ...". Two things a real beginner would weigh today,
+5. **The trade**: "Opción A: ... Opción B: ...". Two things a real beginner would weigh today,
    each with the fact behind it, neither favoured. Say them so each can be done tomorrow
    in one trade (or none: "esperar" is an answer).
-6. **The vote**: "Comenta A o B", that the most voted is what Nico does in the next episode, and
-   when that is ("mañana", "el lunes").
+6. **The vote**: "Comenta A o B", that the most voted is what Nico does today, at the price of the open, and when the next episode tells it ("mañana", "el lunes").
 
 Spanish from Spain, spoken, short sentences, numbers as they are said. No stock phrases, no
 questions that answer themselves (`daily-reel`, step 3, "No AI slop"). Say "Opción A" and "Opción

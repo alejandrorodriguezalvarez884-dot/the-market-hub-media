@@ -33,7 +33,7 @@ export default () => (
       <span><span className="lab">Gana al mes</span><span className="num sm" style={{ fontSize: 50 }}>2.000 €</span></span>
       <span><span className="lab">Ahorra</span><span className="num sm y" style={{ fontSize: 50 }}>1.000 €</span></span>
     </In>
-    <In say="plan" tilt={4} className="tag amber" style={{ left: 600, top: 1140 }}>Los de diciembre</In>
+    <In say="trader" tilt={4} className="tag amber" style={{ left: 560, top: 1140 }}>Trader desde hoy</In>
     <p className="src" style={{ top: 1244 }}>Precios de cierre de Nvidia. Yahoo Finance.</p>
   </Frame>
 );

@@ -1,6 +1,6 @@
 ---
 title: Nico y la caída, día 1: no sabe nada de bolsa y quiere aprovechar la caída de la IA
-description: Primer capítulo de la serie diaria de Nico, viernes 11 de diciembre de 2026. Nico no sabe nada de bolsa, su cuñado le dice que Wall Street se ha hundido y que Nvidia está a mitad de precio, y tiene los 1.000 euros que ahorra al mes. Primera decisión, a votar en comentarios: todo a Nvidia o un fondo del Nasdaq 100.
+description: Primer capítulo de la serie diaria de Nico, viernes 11 de diciembre de 2026. Nico no sabe nada de bolsa, su cuñado le dice que Wall Street se ha hundido y que Nvidia está a mitad de precio, tiene los 1.000 euros que ahorra al mes y desde hoy es trader: cada día, una operación. La primera, a votar en comentarios, se compra al precio de la apertura de hoy: todo a Nvidia o un fondo del Nasdaq 100.
 kind: reel
 tags: nico y la caída, bolsa, nvidia, nasdaq, inteligencia artificial, invertir desde cero
 sources:
@@ -14,7 +14,7 @@ Este es Nico. De bolsa sabe lo justo: que existe. Anoche le escribió su cuñado
 
 ## 02-idea
 
-Nico no tiene muy claro qué hace Nvidia. Lo que sí reconoce es una oferta: en rebajas se compró tres freidoras de aire. Gana dos mil euros al mes y ahorra mil. Los de diciembre ya tienen plan.
+Nico no tiene muy claro qué hace Nvidia. Lo que sí reconoce es una oferta: en rebajas se compró tres freidoras de aire. Gana dos mil euros al mes, ahorra mil, y desde hoy es trader. Lo ha decidido él solo.
 
 ## 03-caida
 
@@ -26,8 +26,8 @@ Lo que Nico aún no sabe: una freidora rebajada fríe igual. Una acción a mitad
 
 ## 05-decision
 
-Primera decisión. Opción A: los mil euros a Nvidia, como dice el cuñado. Opción B: un fondo con las cien empresas del Nasdaq. Menos emoción: lo que le pase a una sola pesa menos.
+Primera operación. Opción A: los mil euros a Nvidia, como dice el cuñado. Opción B: un fondo con las cien empresas del Nasdaq. Menos emoción: lo que le pase a una sola pesa menos.
 
 ## 06-vote
 
-Decides tú. Comenta A o B. Lo más votado es lo que hace Nico el lunes, al precio de la apertura. Su cuñado ya ha votado. Dos veces.
+Decides tú. Comenta A o B. Lo más votado es lo que Nico compra hoy, al precio de la apertura. Su cuñado ya ha votado. Dos veces.
