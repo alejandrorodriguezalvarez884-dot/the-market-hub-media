@@ -13,6 +13,13 @@ They replace the two daily carousels. Usually nobody is watching: a scheduled ta
 session, and the user reads your last message when they next look. So decide, do, and say what
 you decided.
 
+**Since 2026-12-11 there is no open reel** (the owner: "quiero que ocupe el rol del reel de la
+apertura. Y que a partir de ahora solo haya reel de cierre y que sea de todo el día"): the open's
+slot belongs to the series "Nico y la caída" (skill `nico-reel`), and **the close is the only daily
+market update and tells the whole day**, from the bell to the bell. The argument `open` is
+retired: asked for it, make nothing and say why. What this skill says about the open is kept for
+the history of the format.
+
 Everything in `CLAUDE.md` holds, above all: **describe and explain, never advise** (no buy, sell
 or hold, no targets, no predictions of our own); **every figure comes from a source read in this
 run**, with its time; **nothing made by others** on the slides (no photos, stock footage or faces: the
@@ -71,8 +78,9 @@ deal, a war, a central bank); one or two large movers and why; what comes later 
 
 **The close** (started a few minutes after 22:00 in Spain, the user's time): the closing figures
 must be in. If the overview still says `intraday: true`, or its `as_of` is before the bell, wait
-five minutes and read it again, for up to twenty minutes; then say which time the figures are from. how the indices closed and how the day went from the
-open; the best and worst sector; the large movers of the day and why; results released after the
+five minutes and read it again, for up to twenty minutes; then say which time the figures are from. **It is the day's only market update,
+so it tells the whole session** (the owner, 2026-12-11): how Wall Street opened and against what, what was known before the bell
+(results, data, a deal), when and why the day turned if it did (the hour, in Spain, on the chart), and how the indices closed; the best and worst sector; the large movers of the day and why; results released after the
 close, if out; what comes tomorrow, with its time.
 
 **The week** (`week`, Saturday 18:00 in Spain): how the three indices did over the five days
@@ -201,7 +209,7 @@ Then the scenes, `## 01-hook` to the closing question (six to eight), each with 
   por debajo de su máximo de octubre" (from `make reeldata`). One such comparison per scene at
   most; three figures in a row is a table read aloud.
 - **The last scene** asks the viewer a question about what is coming, to answer in the comments,
-  and says when the next reel is (the close at 22:00, or tomorrow's open). Asking what they think
+  and says when the next one is (tomorrow's close; on a Friday, the week's reel on Saturday). Asking what they think
   is fine; saying what we think the market will do is not.
 - A full stop after each thing said: the slides bring things in on the words (`data-say`).
 

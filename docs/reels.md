@@ -15,6 +15,35 @@ automático, qué se pide a mano y cómo dejarlo todo listo.
 
 En época de resultados, los resultados van primero en los cuatro (el usuario, 2026-11-02).
 
+## Nico y la caída, en el hueco de la apertura (desde el 2026-12-11)
+
+El usuario, 2026-12-11, tras ver un reel de una serie animada por capítulos («Día 1 de 31», un
+personaje, un marcador y el público votando A o B): «Quiero una serie que no tenga fecha límite y
+que sea una persona que no sabe nada pero que se ha enterado de que la bolsa ha caído mucho y que
+la IA en concreto y quiere aprovechar eso. Cada día una decisión con una encuesta en los
+comentarios. Quiero que ocupe el rol del reel de la apertura. Y que a partir de ahora solo haya
+reel de cierre y que sea de todo el día.»
+
+- **Ya no hay reel de apertura.** El cierre (22:05) es el único diario del mercado y cuenta la
+  sesión entera, de campana a campana (skill `daily-reel`). Semana y futuros, como estaban.
+- **La serie** sale cada día que abre Wall Street, hacia las 16:00, con la skill
+  [`nico-reel`](../.claude/skills/nico-reel/SKILL.md): Nico, un personaje dibujado aquí, no sabe
+  nada de bolsa y tiene **1.000 dólares que no existen**; su cartera es un archivo
+  (`series/nico/state.json`), nunca una orden ni un bróker. Sin fecha final: el marcador dice el
+  día y lo que vale la cartera.
+- **Cada capítulo**: lo que se votó ayer y lo que hizo Nico (al precio leído al hacer el capítulo),
+  qué ha pasado y por qué, una gráfica de datos reales, «lo que Nico aún no sabe» (un concepto), la
+  decisión de hoy con dos respuestas y «comenta A o B». El narrador describe y explica; quien
+  opina es Nico. Ninguna respuesta se da por buena, y si pierde, se cuenta.
+- **Los votos**: `make reelvotes REEL=<carpeta>` lee los comentarios del reel por la API (solo
+  lee), cuenta un voto por cuenta y deja el recuento, sin nombres, en `votes.json`. Con empate o
+  sin votos, Nico no decide y se dice.
+- **Cómo se dibuja**: Remotion, con un aspecto propio de la serie compartido por todos los
+  capítulos (`remotion/src/series/nico/`: la habitación de noche, Nico y sus gestos, el marcador,
+  la narración escrita palabra a palabra, el móvil, la gráfica de caídas, las dos respuestas).
+  Voz de Dani, de 60 a 85 segundos. Carpeta `reels/<fecha>-nico-dia-<n>/`.
+- El primero: `reels/2026-12-11-nico-dia-1/` (1:11; todo a Nvidia o un fondo del Nasdaq 100).
+
 **Los programados de Aprende, Lee el gráfico y A fondo** (el usuario, 2026-11-12: «Quiero
 automatizar un reel de aprende los lunes, miércoles y viernes. Ve buscando temas sin repetir… de
 análisis técnico martes, miércoles y jueves. Y uno de reflexión martes y jueves. Elige tú los
@@ -200,7 +229,7 @@ del canal ni con la voz de Google) y con el aspecto del reel (no el del canal co
 
 | Rutina | Cron | Id |
 |---|---|---|
-| Market Hub · reel de la apertura de Wall Street | `CRON_TZ=Europe/Madrid 45 15 * * 1-5` | `trig_01HJz9NnNtepWjiiTcUFoC8o` |
+| Market Hub · Nico y la caída (hasta el 2026-12-10, el reel de la apertura) (`nico-reel`) | `CRON_TZ=Europe/Madrid 45 15 * * 1-5` | `trig_01HJz9NnNtepWjiiTcUFoC8o` |
 | Market Hub · reel del cierre de Wall Street | `CRON_TZ=Europe/Madrid 5 22 * * 1-5` | `trig_01MgSgfpR5a8YPi6FHN7h7gv` |
 | Market Hub · reel de la semana (sábado, `week`) | `CRON_TZ=Europe/Madrid 0 18 * * 6` | `trig_01YM4JwMLEvqA7Fp8dkMPcz9` |
 | Market Hub · reel de la semana que viene (noche del domingo, `ahead`) | `CRON_TZ=Europe/Madrid 5 1 * * 1` | `trig_016A6VKPeVAbJV1sjtqweDTU` |
@@ -333,6 +362,7 @@ dentro de `the-market-hub-media/`:
 ```bash
 make reelnew MOMENT=open                 # o close, o unas-palabras para uno a demanda
 make reeldata REEL=<carpeta> SYMBOLS="^GSPC ^NDX NVDA"   # las series de las gráficas de un diario (Yahoo Finance) y sus hechos
+make reelvotes REEL=<carpeta>            # el recuento de A y B en los comentarios de un capítulo de Nico (solo lee)
 make reelcheck REEL=<carpeta>            # lo que impide publicarlo
 make reel REEL=<carpeta> [DRY=1]         # voz, fotogramas y build/reel.mp4
 make reelpost REEL=<carpeta> [AGAIN=1]   # publicarlo (AGAIN=1: otra vez, si el usuario borró el primero)

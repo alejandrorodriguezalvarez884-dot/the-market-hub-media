@@ -34,6 +34,20 @@ Nunca usan el navegador para X.
 
 **Todo lo de los reels, para seguir en otro ordenador: [docs/reels.md](docs/reels.md).**
 
+**Desde el 2026-12-11 no hay reel de apertura: su hueco es de la serie «Nico y la caída»**, con su
+skill, [`nico-reel`](.claude/skills/nico-reel/SKILL.md) (el usuario: «una serie que no tenga fecha
+límite y que sea una persona que no sabe nada pero que se ha enterado de que la bolsa ha caído
+mucho y que la IA en concreto y quiere aprovechar eso. Cada día una decisión con una encuesta en
+los comentarios. Quiero que ocupe el rol del reel de la apertura. Y que a partir de ahora solo haya
+reel de cierre y que sea de todo el día»). Nico es un personaje dibujado aquí, con 1.000 dólares
+que no existen (`series/nico/state.json`: un archivo, nunca una orden ni un bróker); cada día que
+abre Wall Street sale un capítulo hacia las 16:00, con lo que se votó ayer en los comentarios (A o
+B, `make reelvotes`), lo que hizo Nico, lo que aún no sabe y la decisión de hoy. El narrador
+describe y explica y quien opina es Nico: ninguna respuesta se da por buena y lo que pierde se
+cuenta. Se dibuja con Remotion en un aspecto propio (`remotion/src/series/nico/`), con la voz de
+Dani. **El cierre es el único diario del mercado y cuenta el día entero.** Lo que abajo se dice de
+la apertura queda como historia.
+
 Y [`daily-reel`](.claude/skills/daily-reel/SKILL.md): **los dos reels diarios de Instagram**
 (decisión del usuario, 2026-11-02, que reenfoca la cuenta): de lunes a viernes, uno con la
 **apertura de Wall Street** y otro con su **cierre**, **en español**, hechos y publicados sin

@@ -265,3 +265,33 @@ def test_a_reel_may_bring_its_own_cover_picture(short, tmp_path):
     assert api.asked[1][2]["cover_url"] == "https://storage.example/a-bucket/x.mp4"
     assert bucket.parked == [("short.mp4", "a-bucket"), ("cover.jpg", "a-bucket")] and bucket.removed == 2
     assert record["cover"] == "cover.jpg"
+
+
+def test_a_comment_votes_only_when_it_clearly_says_a_or_b():
+    assert [instagram.vote(text) for text in ("A", "b!!", "Opción B", "la a, sin duda", "Yo creo que B", "A.")] == ["A", "B", "B", "A", "B", "A"]
+    assert [instagram.vote(text) for text in ("A mí me parece arriesgado", "Buen vídeo", "", "abc")] == ["", "", "", ""]
+
+
+def test_a_vote_counts_once_an_account_its_latest_and_keeps_no_names():
+    found = [
+        {"username": "ana", "text": "B", "timestamp": "2026-12-11T18:00:00+0000"},
+        {"username": "ana", "text": "A", "timestamp": "2026-12-11T16:00:00+0000"},
+        {"username": "luis", "text": "Opción A", "timestamp": "2026-12-11T16:05:00+0000"},
+        {"username": "eva", "text": "b", "timestamp": "2026-12-11T16:06:00+0000"},
+        {"username": "max", "text": "Qué buena serie", "timestamp": "2026-12-11T16:07:00+0000"},
+    ]
+    assert instagram.votes(found) == {"A": 1, "B": 2, "comments": 5, "winner": "B"}
+    assert instagram.votes(found[1:3])["winner"] == "A"
+    assert instagram.votes([])["winner"] == "" and instagram.votes(found[2:4])["winner"] == ""
+
+
+def test_the_comments_of_a_post_are_read_page_by_page():
+    pages = [{"data": [{"id": "1", "text": "A"}], "paging": {"cursors": {"after": "x"}, "next": "more"}}, {"data": [{"id": "2", "text": "B"}], "paging": {"cursors": {"after": "y"}}}]
+    asked = []
+
+    def call(method, path, key, **params):
+        asked.append((path, params.get("after")))
+        return pages[len(asked) - 1]
+
+    assert [c["id"] for c in instagram.comments("180", key="k", call=call)] == ["1", "2"]
+    assert asked == [("180/comments", None), ("180/comments", "x")]

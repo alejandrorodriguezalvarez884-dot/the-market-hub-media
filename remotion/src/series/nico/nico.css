@@ -1,0 +1,75 @@
+/* "Nico y la caída": the look of the daily series that took the open reel's slot (the owner, 2026-12-11). A flat night
+   room, Nico, a scoreboard that never leaves (the day and his paper portfolio), and the narration written word by word.
+   Upright, 1080 x 1920. Everything inside .nk; nothing moves by CSS. */
+
+.nk {
+  --wall: #221f4a; --wall-2: #2e2a66; --floor: #141230; --ink: #15132b; --cream: #fff6e5; --dim: #b9b4dc;
+  --amber: #ffb020; --up: #2fd08a; --down: #ff5a4d; --sky: #6fb7ff; --teal: #2fb7a3;
+  --sans: Inter, "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  position: absolute; inset: 0; overflow: hidden; background: var(--wall);
+  color: var(--cream); font-family: var(--sans); font-size: 34px; line-height: 1.2; -webkit-font-smoothing: antialiased;
+}
+.nk * { box-sizing: border-box; margin: 0; padding: 0; }
+.nk .room { position: absolute; inset: 0; }
+.nk .over { position: absolute; inset: 0; }
+
+/* The scoreboard: the day, and what the paper portfolio is worth. */
+.nk .hud { position: absolute; left: 72px; top: 250px; display: flex; gap: 14px; align-items: stretch; }
+.nk .hud .day { background: var(--amber); color: var(--ink); border-radius: 18px; padding: 10px 22px 12px; text-align: center; }
+.nk .hud .day small { display: block; font-family: var(--mono); font-weight: 700; font-size: 20px; letter-spacing: 0.18em; }
+.nk .hud .day b { display: block; font-weight: 900; font-size: 58px; line-height: 0.95; letter-spacing: -0.03em; }
+.nk .hud .purse { background: rgba(12, 10, 32, 0.82); border: 3px solid rgba(255, 246, 229, 0.16); border-radius: 18px; padding: 12px 24px 12px; min-width: 330px; }
+.nk .hud .purse small { display: block; font-family: var(--mono); font-weight: 700; font-size: 20px; letter-spacing: 0.16em; color: var(--dim); text-transform: uppercase; }
+.nk .hud .purse b { display: block; font-weight: 900; font-size: 46px; line-height: 1.05; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.nk .hud .purse b i { font-style: normal; font-size: 26px; font-weight: 700; color: var(--dim); margin-left: 10px; letter-spacing: 0; }
+.nk .hud .purse b i.g { color: var(--up); } .nk .hud .purse b i.r { color: var(--down); }
+.nk .brandline { position: absolute; left: 76px; top: 388px; font-family: var(--mono); font-size: 20px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim); }
+.nk .brandline b { color: var(--cream); }
+
+.nk h1 { position: absolute; left: 72px; right: 150px; top: 440px; font-weight: 900; font-size: 92px; line-height: 0.98; letter-spacing: -0.035em; }
+.nk h1.mid { font-size: 78px; }
+.nk .y { color: var(--amber); } .nk .g { color: var(--up); } .nk .r { color: var(--down); }
+
+.nk .card { position: absolute; background: var(--cream); color: var(--ink); border-radius: 26px; padding: 22px 26px; box-shadow: 0 12px 0 rgba(8, 6, 24, 0.45); }
+.nk .card.dark { background: #0f0d26; color: var(--cream); border: 3px solid rgba(255, 246, 229, 0.14); }
+.nk .lab { display: block; font-family: var(--mono); font-weight: 700; font-size: 21px; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.62; }
+.nk .num { display: block; font-weight: 900; font-size: 84px; line-height: 1; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.nk .num.sm { font-size: 60px; }
+.nk .tag { position: absolute; font-family: var(--mono); font-weight: 700; font-size: 24px; letter-spacing: 0.1em; text-transform: uppercase; background: var(--ink); color: var(--cream); border-radius: 10px; padding: 8px 14px; white-space: nowrap; }
+.nk .tag.amber { background: var(--amber); color: var(--ink); }
+.nk .src { position: absolute; left: 72px; right: 150px; top: 1228px; font-size: 22px; line-height: 1.25; color: var(--dim); }
+.nk .logo { display: inline-flex; align-items: center; justify-content: center; background: #fff; border-radius: 14px; width: 74px; height: 74px; vertical-align: middle; }
+.nk .logo img { width: 52px; height: 52px; object-fit: contain; }
+
+/* The narration, a few words at a time, the one being said in amber. */
+.nk .cap { position: absolute; left: 60px; right: 60px; top: 1300px; text-align: center; font-weight: 900; font-size: 68px; line-height: 1.05; letter-spacing: -0.02em;
+  color: #fff; -webkit-text-stroke: 12px #0b0920; paint-order: stroke fill; }
+.nk .cap span { display: inline-block; margin: 0 0.12em; }
+.nk .cap .on { color: var(--amber); }
+
+/* The phone Nico reads the news on. */
+.nk .phone { position: absolute; background: #0b0920; border-radius: 54px; padding: 18px; box-shadow: 0 0 90px rgba(111, 183, 255, 0.35); }
+.nk .phone .screen { background: #f4f1fb; border-radius: 38px; width: 100%; height: 100%; padding: 26px 22px; color: var(--ink); overflow: hidden; }
+.nk .phone .bar { font-family: var(--mono); font-weight: 700; font-size: 20px; letter-spacing: 0.12em; text-transform: uppercase; color: #6b668f; margin-bottom: 16px; }
+.nk .phone .news { background: #fff; border-radius: 22px; padding: 18px 20px; margin-bottom: 16px; border-left: 10px solid var(--down); }
+.nk .phone .news small { display: block; font-family: var(--mono); font-weight: 700; font-size: 18px; letter-spacing: 0.1em; text-transform: uppercase; color: #6b668f; margin-bottom: 6px; }
+.nk .phone .news p { font-weight: 800; font-size: 36px; line-height: 1.08; letter-spacing: -0.02em; }
+.nk .phone .news p b { color: #d6402f; }
+
+/* The two answers of the day. */
+.nk .opt { position: absolute; width: 418px; background: var(--cream); color: var(--ink); border-radius: 30px; padding: 26px 24px 24px; box-shadow: 0 12px 0 rgba(8, 6, 24, 0.45); }
+.nk .opt .letter { position: absolute; left: 22px; top: -40px; width: 92px; height: 92px; border-radius: 50%; background: var(--amber); color: var(--ink);
+  font-weight: 900; font-size: 60px; line-height: 92px; text-align: center; border: 6px solid var(--ink); }
+.nk .opt.b .letter { background: var(--sky); }
+.nk .opt h2 { margin-top: 46px; font-weight: 900; font-size: 46px; line-height: 1; letter-spacing: -0.03em; min-height: 92px; }
+.nk .opt p { margin-top: 12px; font-size: 27px; line-height: 1.2; color: #4a4566; min-height: 64px; }
+.nk .opt .fig { margin-top: 16px; padding-top: 14px; border-top: 3px solid rgba(21, 19, 43, 0.12); }
+.nk .opt .fig b { display: block; font-weight: 900; font-size: 58px; letter-spacing: -0.03em; color: #d6402f; white-space: nowrap; }
+.nk .opt .fig small { display: block; font-family: var(--mono); font-weight: 700; font-size: 18px; letter-spacing: 0.08em; text-transform: uppercase; color: #6b668f; }
+
+.nk .vote { position: absolute; width: 250px; height: 250px; border-radius: 50%; border: 10px solid var(--ink); color: var(--ink); font-weight: 900; font-size: 170px; line-height: 228px; text-align: center;
+  box-shadow: 0 14px 0 rgba(8, 6, 24, 0.5); }
+.nk .me { position: absolute; display: flex; align-items: center; gap: 18px; font-weight: 800; font-size: 34px; }
+.nk .me img { width: 84px; height: 84px; border-radius: 50%; border: 4px solid var(--cream); }
+.nk .me small { display: block; font-family: var(--mono); font-weight: 700; font-size: 20px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); }

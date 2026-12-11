@@ -26,6 +26,7 @@
     python -m marketmedia reel <reel> [--dry-run]        speak it, draw it and make the film (build/reel.mp4)
     python -m marketmedia reelpost <reel>                publish it on Instagram, write it down, tell the portal, then on X
     python -m marketmedia reelx <reel>                   post its thread on X with the film (when reelpost could not)
+    python -m marketmedia reelvotes <reel>               count the A/B vote in the comments of an episode of "Nico y la caída"
     python -m marketmedia reeldata <reel> <symbol>...     the series a daily reel's charts draw (5-minute bars and a year of closes), into its data/
     python -m marketmedia candles <reel> <symbol> <from> <to>   a chart-reading reel's daily candles, from Yahoo Finance, into its data/
 
@@ -481,6 +482,26 @@ def _reeldata(args, channel) -> int:
     return 0
 
 
+def _reelvotes(args, channel) -> int:
+    """Count the vote in the comments of an episode of "Nico y la caída" that is up (it only reads),
+    and keep the count, with no names, in its votes.json."""
+    import json
+    from datetime import datetime, timezone
+
+    reel = reels.find(args.reel)
+    if not reel.published.is_file():
+        raise SystemExit(f"{reel.name} is not on Instagram yet: no instagram.json")
+    found = instagram.comments(json.loads(reel.published.read_text(encoding="utf-8"))["id"])
+    count = instagram.votes(found) | {"read_utc": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    (reel.path / "votes.json").write_text(json.dumps(count, indent=2) + "\n", encoding="utf-8", newline="\n")
+    print(f"{reel.name}: A {count['A']}, B {count['B']}, of {count['comments']} comments; "
+          + (f"{count['winner']} wins" if count["winner"] else "no winner (a tie, or no votes)"))
+    for comment in found:
+        if not instagram.vote(comment.get("text", "")):
+            print(f"  not counted: {comment.get('text', '')[:120]!r}")
+    return 0
+
+
 def _candles(args, channel) -> int:
     """Read a stock's or an index's daily candles from Yahoo Finance into a reel's data/."""
     reel = reels.find(args.reel)
@@ -620,6 +641,7 @@ def main(argv: list[str] | None = None) -> int:
     xing = commands.add_parser("reelx")
     xing.add_argument("reel")
     xing.add_argument("--again", action="store_true")
+    commands.add_parser("reelvotes").add_argument("reel")
     series_of = commands.add_parser("reeldata")
     series_of.add_argument("reel")
     series_of.add_argument("symbols", nargs="+", help="as Yahoo Finance writes them: ^GSPC ^NDX NVDA CL=F")
@@ -636,7 +658,7 @@ def main(argv: list[str] | None = None) -> int:
     run = {"new": _new, "status": _status, "check": _check, "frames": _frames, "voice": _voice, "render": _render,
            "kit": _kit, "published": _published, "auth": _auth, "upload": _upload, "instagram": _instagram,
            "story": _story, "carousel": _carousel, "posts": _posts, "xcheck": _xcheck, "xpost": _xpost, "xwho": _xwho, "xposted": _xposted, "xfront": _xfront,
-           "reelnew": _reelnew, "longnew": _longnew, "reelcheck": _reelcheck, "reel": _reel, "reelpost": _reelpost, "reelx": _reelx, "candles": _candles, "reeldata": _reeldata, "film": _film}[args.command]
+           "reelnew": _reelnew, "longnew": _longnew, "reelcheck": _reelcheck, "reel": _reel, "reelpost": _reelpost, "reelx": _reelx, "candles": _candles, "reeldata": _reeldata, "reelvotes": _reelvotes, "film": _film}[args.command]
     try:
         return run(args, channels.load())
     except (LookupError, ValueError, FileNotFoundError, PermissionError, RuntimeError, scripts.Invalid, xposts.Invalid) as exc:

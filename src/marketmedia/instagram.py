@@ -110,6 +110,53 @@ def account(key: str, call: Call = _call) -> dict:
     return call("GET", "me", key, fields="user_id,username,account_type")
 
 
+def comments(media: str, key: str | None = None, call: Call = _call) -> list[dict]:
+    """Every top-level comment on a post of the account (its id from instagram.json): who wrote it,
+    what and when. It only reads."""
+    key = key or token(call)
+    found: list[dict] = []
+    after = ""
+    while True:
+        page = call("GET", f"{media}/comments", key, fields="id,text,username,timestamp", limit=50, **({"after": after} if after else {}))
+        found += page.get("data", [])
+        paging = page.get("paging", {})
+        after = paging.get("cursors", {}).get("after", "")
+        if not page.get("data") or not after or "next" not in paging:
+            return found
+
+
+# A vote in the comments of an episode of "Nico y la caída" (skill nico-reel): "A", "b!", "Opción B",
+# "la A", or a B standing alone anywhere ("yo creo que B"). An "a" inside a sentence is the Spanish
+# preposition, not a vote.
+_SAID = re.compile(r"\b(?:opci[oó]n|la|voto|letra|team)\s+([ab])\b", re.I)
+_ALONE = re.compile(r"^\W*([ab])(?:\W*$|\s*[^\w\s])", re.I)
+_B = re.compile(r"\bb\b", re.I)
+
+
+def vote(text: str) -> str:
+    """The answer a comment votes for, "A" or "B"; "" when it does not clearly vote."""
+    text = (text or "").strip()
+    for found in (_SAID.search(text), _ALONE.match(text)):
+        if found:
+            return found.group(1).upper()
+    return "B" if _B.search(text) else ""
+
+
+def votes(found: list[dict]) -> dict:
+    """The count of an episode's vote: one vote an account, its latest comment that votes (Instagram
+    lists the newest first). No names are kept."""
+    cast: dict[str, str] = {}
+    for comment in sorted(found, key=lambda c: c.get("timestamp", ""), reverse=True):
+        choice = vote(comment.get("text", ""))
+        who = comment.get("username") or comment.get("id", "")
+        if choice and who not in cast:
+            cast[who] = choice
+    count = {letter: sum(1 for c in cast.values() if c == letter) for letter in "AB"}
+    lead = max(count.values())
+    winners = [letter for letter, n in count.items() if n == lead]
+    return {"A": count["A"], "B": count["B"], "comments": len(found), "winner": winners[0] if lead and len(winners) == 1 else ""}
+
+
 def hashtags(tags: list[str]) -> str:
     """A script's first tags as Instagram writes them: "earnings per share" is #earningspershare."""
     words = [re.sub(r"[^a-z0-9]", "", tag.lower()) for tag in tags]
