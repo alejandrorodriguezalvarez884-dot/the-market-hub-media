@@ -34,6 +34,13 @@ from .channel import ROOT, Channel
 from .script import Script
 
 API = "https://graph.instagram.com/v25.0"
+# A poll under a reel's caption ("caption add-ons") is only taken by the Instagram API with Facebook
+# Login: graph.instagram.com answers 2207109, "poll_attachment is not a supported parameter" (asked
+# 2026-12-11). https://developers.facebook.com/documentation/instagram-platform/content-publishing/caption-add-ons
+FACEBOOK = "https://graph.facebook.com/v25.0"
+POLL_OPTIONS = (2, 4)  # how few and how many answers a poll takes
+POLL_OPTION = 25       # characters in one answer
+POLL_JSON = 200        # characters of the whole poll, as it is sent
 CAPTION_MAX = 2200     # Instagram's own limit
 HASHTAGS = 5           # of a script's tags: Instagram reads a few, and takes thirty at most
 RENEW_DAYS = 7         # a token older than this is renewed before it is used
@@ -55,7 +62,16 @@ def _token_file() -> Path:
 def _call(method: str, path: str, key: str, **params) -> dict:
     """One request to Instagram's API. What it answers when it refuses is said in a line, with
     nothing secret in it."""
-    url, data = f"{API}/{path}", None
+    return _ask(API, method, path, key, **params)
+
+
+def _facebook_call(method: str, path: str, key: str, **params) -> dict:
+    """One request to the Instagram API with Facebook Login, which is the one that takes polls."""
+    return _ask(FACEBOOK, method, path, key, **params)
+
+
+def _ask(base: str, method: str, path: str, key: str, **params) -> dict:
+    url, data = f"{base}/{path}", None
     if method == "GET":
         url += "?" + urllib.parse.urlencode(params)
     else:
@@ -103,6 +119,63 @@ def token(call: Call = _call, now: Callable[[], float] = time.time) -> str:
         except (RuntimeError, KeyError):
             pass
     return key
+
+
+def facebook_token() -> str:
+    """The token of the Facebook Page the account is linked to (or of its owner), which the owner
+    makes once and saves in .secrets/facebook-token.txt; in a cloud session, FACEBOOK_TOKEN_SECRET
+    names it in Secret Manager. A Page's token made from a long-lived one does not run out."""
+    name = os.environ.get("FACEBOOK_TOKEN_SECRET", "").strip()
+    if name:
+        from . import cloud
+        return cloud.secret(name)[0]
+    file = Path(os.environ.get("FACEBOOK_TOKEN") or ROOT / ".secrets" / "facebook-token.txt")
+    key = file.read_text(encoding="utf-8").strip() if file.is_file() else ""
+    if not key:
+        raise FileNotFoundError(f"no Facebook token at {file}: see 'Polls' in docs/reels.md")
+    return key
+
+
+def facebook_account(key: str, call: Call = _facebook_call) -> str:
+    """The Instagram account's id as the Facebook Login API knows it (not the one `account` gives),
+    from a Page's token or from its owner's."""
+    own = call("GET", "me", key, fields="instagram_business_account")
+    if own.get("instagram_business_account"):
+        return own["instagram_business_account"]["id"]
+    for page in call("GET", "me/accounts", key, fields="instagram_business_account").get("data", []):
+        if page.get("instagram_business_account"):
+            return page["instagram_business_account"]["id"]
+    raise LookupError("the Facebook token reaches no Page with an Instagram account linked to it")
+
+
+def poll_problems(options: list) -> list[str]:
+    """What stops these answers from being a poll under a reel; empty when nothing does."""
+    found = []
+    if not isinstance(options, list) or not POLL_OPTIONS[0] <= len(options) <= POLL_OPTIONS[1]:
+        return [f"a poll takes {POLL_OPTIONS[0]} to {POLL_OPTIONS[1]} answers"]
+    for option in options:
+        if not isinstance(option, str) or not 1 <= len(option.strip()) <= POLL_OPTION:
+            found.append(f"a poll's answer is 1 to {POLL_OPTION} characters: {option!r}")
+    if not found and len(json.dumps(_poll(options), ensure_ascii=False)) > POLL_JSON:
+        found.append(f"the poll's answers are too long together (over {POLL_JSON} characters as sent)")
+    return found
+
+
+def _poll(options: list[str]) -> dict:
+    return {f"option_{letter}": option.strip() for letter, option in zip("abcd", options)}
+
+
+def poll(media: str, key: str | None = None, call: Call = _facebook_call) -> dict:
+    """A reel's poll as it stands: its answers, the votes of each (A to D) and how many voted.
+    Instagram gives each answer's share, so a count is that share of the total, rounded. It only reads."""
+    got = call("GET", f"{media}/poll_attachment", key or facebook_token()).get("poll_attachment") or {}
+    total = int(got.get("total_votes") or 0)
+    count = {"total": total, "options": {}}
+    for letter in "abcd":
+        if f"option_{letter}" in got:
+            count["options"][letter.upper()] = got[f"option_{letter}"]
+            count[letter.upper()] = round(total * float(got.get(f"option_{letter}_votes_percentage") or 0))
+    return count
 
 
 def account(key: str, call: Call = _call) -> dict:
@@ -283,16 +356,29 @@ def _clear(remove: Callable[[], None], bucket: str, log: Callable[[str], None]) 
 
 
 def publish(film: Path, words: str, bucket: str, *, cover_ms: int = 0, cover: Path | None = None, key: str | None = None,
-            call: Call = _call, park: Park = park, wait: Callable[[float], None] = time.sleep,
+            poll: list[str] | None = None, call: Call | None = None, park: Park = park, wait: Callable[[float], None] = time.sleep,
             log: Callable[[str], None] = print) -> dict:
     """Publish a film as a reel, with ``words`` under it and the frame at ``cover_ms`` as its
     cover, or the JPEG ``cover`` when one is given (Instagram then shows that picture, whatever
     the film's frames). Returns what to remember of it. Nothing is published unless Instagram has
-    read the whole film; the film and the cover leave the bucket either way."""
+    read the whole film; the film and the cover leave the bucket either way. With ``poll`` (two to
+    four answers) the reel carries a poll under its caption, which is the poll's question: that
+    goes through the API with Facebook Login, the only one that takes it, and cannot be added later."""
     if not bucket:
         raise ValueError("channel.toml names no bucket ([instagram] bucket), and Instagram has to fetch the film from one")
-    key = key or token(call)
-    me = account(key, call)["user_id"]
+    extra = {}
+    if poll:
+        found = poll_problems(poll)
+        if found:
+            raise ValueError("; ".join(found))
+        call = call or _facebook_call
+        key = key or facebook_token()
+        me = facebook_account(key, call)
+        extra = {"poll_attachment": json.dumps(_poll(poll), ensure_ascii=False)}
+    else:
+        call = call or _call
+        key = key or token(call)
+        me = account(key, call)["user_id"]
     address, remove = park(film, bucket)
     removals = [remove]
     try:
@@ -301,8 +387,10 @@ def publish(film: Path, words: str, bucket: str, *, cover_ms: int = 0, cover: Pa
             cover_address, cover_remove = park(cover, bucket)
             removals.append(cover_remove)
             picture = {"cover_url": cover_address}
-        media = _post(me, key, call, wait, media_type="REELS", video_url=address, caption=words,
-                      share_to_feed=True, thumb_offset=cover_ms, **picture)
+        done = call("POST", f"{me}/media_publish", key, creation_id=_container(
+            me, key, call, wait, media_type="REELS", video_url=address, caption=words,
+            share_to_feed=True, thumb_offset=cover_ms, **picture, **extra))
+        media = done["id"]
     finally:
         for gone in removals:
             _clear(gone, bucket, log)
@@ -310,6 +398,11 @@ def publish(film: Path, words: str, bucket: str, *, cover_ms: int = 0, cover: Pa
     record = {"id": media, "url": "", "uploaded_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"), "cover_ms": cover_ms}
     if cover:
         record["cover"] = cover.name
+    if poll:
+        # The id is the Facebook Login API's: its comments and its poll are read through it.
+        record.update(api="facebook", poll=list(poll))
+        if done.get("caption_add_on_attachment_status"):
+            record["poll_error"] = done["caption_add_on_attachment_status"]
     try:
         where = call("GET", media, key, fields="permalink,shortcode")
         record.update(url=where.get("permalink", ""), code=where.get("shortcode", ""))

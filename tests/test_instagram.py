@@ -318,3 +318,48 @@ def test_a_post_published_by_hand_is_found_by_its_code():
     assert asked == ["", "n"]
     with pytest.raises(LookupError):
         instagram.media("zzz", key="k", call=lambda *a, **k: {"data": []})
+
+
+def test_a_polls_answers_are_checked():
+    assert instagram.poll_problems(["Nvidia", "Nebius", "Fondo de chips", "Fondo del Nasdaq 100"]) == []
+    assert instagram.poll_problems(["one"])
+    assert instagram.poll_problems(["a", "b", "c", "d", "e"])
+    assert instagram.poll_problems(["ok", "x" * 26])
+    assert instagram.poll_problems(["ok", " "])
+
+
+def test_a_reel_with_a_poll_goes_through_facebook_login(tmp_path):
+    film = tmp_path / "reel.mp4"
+    film.write_bytes(b"film")
+    asked = []
+
+    def call(method, path, key, **params):
+        asked.append((method, path, params))
+        if path == "me":
+            return {"instagram_business_account": {"id": "IG"}}
+        if path == "IG/media":
+            return {"id": "C"}
+        if path == "C":
+            return {"status_code": "FINISHED"}
+        if path == "IG/media_publish":
+            return {"id": "M"}
+        return {"permalink": "https://www.instagram.com/reel/abc/", "shortcode": "abc"}
+
+    record = instagram.publish(film, "¿Qué compra Nico hoy?", "bucket", key="k", poll=["Nvidia", "Nebius"], call=call,
+                               park=lambda f, b: ("https://x/film.mp4", lambda: None), wait=lambda s: None, log=lambda m: None)
+    sent = next(params for method, path, params in asked if path == "IG/media")
+    assert sent["poll_attachment"] == '{"option_a": "Nvidia", "option_b": "Nebius"}'
+    assert record["api"] == "facebook" and record["poll"] == ["Nvidia", "Nebius"] and "poll_error" not in record
+    with pytest.raises(ValueError):
+        instagram.publish(film, "q", "bucket", key="k", poll=["only one"], call=call,
+                          park=lambda f, b: ("u", lambda: None), wait=lambda s: None)
+
+
+def test_a_polls_votes_are_counted_from_its_shares():
+    answer = {"poll_attachment": {"option_a": "Nvidia", "option_b": "Nebius", "option_c": "Chips",
+                                  "option_a_votes_percentage": 0.5, "option_b_votes_percentage": 0.3,
+                                  "option_c_votes_percentage": 0.2, "total_votes": 10}}
+    count = instagram.poll("M", key="k", call=lambda *a, **k: answer)
+    assert (count["A"], count["B"], count["C"], count["total"]) == (5, 3, 2, 10)
+    assert count["options"] == {"A": "Nvidia", "B": "Nebius", "C": "Chips"}
+    assert instagram.poll("M", key="k", call=lambda *a, **k: {"poll_attachment": None}) == {"total": 0, "options": {}}

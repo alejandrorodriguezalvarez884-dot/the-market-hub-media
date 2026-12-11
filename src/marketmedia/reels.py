@@ -199,6 +199,15 @@ def problems(reel: Reel, channel: Channel) -> list[str]:
         found.append(f"'voice: {script.voice}' is not one of [reel.voices] in channel.toml")
     if script.kind != "reel":
         found.append("a reel's script says 'kind: reel'")
+    asked = reel.path / "poll.json"
+    if asked.is_file():
+        import json
+
+        from . import instagram
+        try:
+            found += [f"poll.json: {problem}" for problem in instagram.poll_problems(json.loads(asked.read_text(encoding="utf-8"))["options"])]
+        except (ValueError, KeyError, TypeError):
+            found.append('poll.json is not {"options": ["...", "..."]}')
     scenes = {s.name for s in script.scenes}
     for scene in script.scenes:
         drawing = reel.drawing(scene.name)

@@ -493,8 +493,22 @@ def _reelvotes(args, channel) -> int:
     reel = reels.find(args.reel)
     if not reel.published.is_file():
         raise SystemExit(f"{reel.name} is not on Instagram yet: no instagram.json")
-    found = instagram.comments(json.loads(reel.published.read_text(encoding="utf-8"))["id"])
+    record = json.loads(reel.published.read_text(encoding="utf-8"))
+    if record.get("api") == "facebook":
+        key = instagram.facebook_token()
+        found = instagram.comments(record["id"], key, instagram._facebook_call)
+    else:
+        found = instagram.comments(record["id"])
     count = instagram.votes(found) | {"read_utc": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    if record.get("poll"):
+        # The poll under the caption counts with the letters written in the comments.
+        asked = instagram.poll(record["id"], key)
+        count["poll"] = asked
+        for letter in instagram.LETTERS:
+            count[letter] += asked.get(letter, 0)
+        top = sorted(instagram.LETTERS, key=lambda letter: -count[letter])
+        count["winner"] = top[0] if count[top[0]] and count[top[0]] > count[top[1]] else ""
+        print(f"  the poll: {asked['total']} votes, " + ", ".join(f"{letter} {asked[letter]}" for letter in asked["options"]))
     (reel.path / "votes.json").write_text(json.dumps(count, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(f"{reel.name}: " + ", ".join(f"{letter} {count[letter]}" for letter in instagram.LETTERS) + f", of {count['comments']} comments; "
           + (f"{count['winner']} wins" if count["winner"] else "no winner (a tie, or no votes)"))
@@ -609,8 +623,15 @@ def _reelpost(args, channel) -> int:
     # as a picture of its own (a reel's slides start half empty, and frame 0 is what Instagram
     # would otherwise show in places).
     cover = reels.cover(reel, cuts[0].scene.name) if cuts else None
+    # poll.json ({"options": [...]}) puts a poll under the caption, which is its question.
+    import json
+
+    asked = reel.path / "poll.json"
+    poll = json.loads(asked.read_text(encoding="utf-8"))["options"] if asked.is_file() else None
     part = instagram.publish(reel.film(), reel.caption.read_text(encoding="utf-8").strip(), channel.instagram_bucket,
-                             cover_ms=int(cuts[0].spoken * 1000) if cuts else 0, cover=cover)
+                             cover_ms=int(cuts[0].spoken * 1000) if cuts else 0, cover=cover, poll=poll)
+    if part.get("poll_error"):
+        print(f"  it is published WITHOUT its poll: Instagram answered {part['poll_error']}")
     reels.remember(reel, {**part, "title": script.title})
     print(f"Reel: {part['url'] or part['id']}")
     if part.get("url_error"):

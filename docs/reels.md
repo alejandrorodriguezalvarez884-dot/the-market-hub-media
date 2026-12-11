@@ -380,3 +380,26 @@ make film PIECE=reels/<carpeta> STILLS=1   # con Remotion: solo la imagen de cad
 make remotion                            # instalar Remotion en un ordenador nuevo (npm ci en remotion/; necesita Node)
 make candles REEL=<carpeta> SYMBOL=TSLA FROM=2024-12-02 TO=2025-07-15   # las velas de un reel de Lee el gráfico (Yahoo Finance)
 ```
+
+## Polls: la encuesta bajo el pie de un reel
+
+Instagram deja adjuntar una encuesta de 2 a 4 respuestas al publicar un reel por la API
+(«caption add-ons»: https://developers.facebook.com/documentation/instagram-platform/content-publishing/caption-add-ons).
+La pregunta es el pie; cada respuesta, 25 caracteres como mucho; no se puede añadir ni cambiar
+después de publicar. **Solo la acepta la API con Facebook Login** (`graph.facebook.com`): con
+Instagram Login, que es la que usa el resto del repo, responde 2207109, «poll_attachment no es un
+parámetro admitido» (preguntado el 2026-12-11). La encuesta en los comentarios, que es otra cosa, no
+la ofrece ni la API ni la web, y al usuario no le aparece en la app.
+
+- Un reel con `poll.json` en su carpeta (`{"options": ["Nvidia", "Nebius", "..."]}`) se publica con
+  su encuesta: `make reelpost` va entonces por Facebook Login (`instagram.publish(poll=...)`), y
+  `make reelcheck` comprueba las respuestas.
+- `make reelvotes` suma los votos de la encuesta (`GET <media>/poll_attachment`: Instagram da el
+  reparto y el total) a las letras escritas en los comentarios.
+- Hace falta, una vez: una página de Facebook enlazada a la cuenta de Instagram, los permisos
+  `instagram_basic`, `instagram_content_publish`, `instagram_manage_comments`, `pages_show_list` y
+  `pages_read_engagement` en la app de Meta, y el token de la página en
+  `.secrets/facebook-token.txt` (en la nube, `FACEBOOK_TOKEN_SECRET` nombra el secreto). Lo genera
+  y lo guarda el usuario; no se le pide en el chat.
+- **Sin probar contra Instagram** (2026-12-11): escrito a partir de la documentación, con tests de
+  una API de mentira. Hasta que se pruebe, «Nico y la caída» sigue como está (skill `nico-reel`).
