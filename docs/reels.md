@@ -401,5 +401,4 @@ la ofrece ni la API ni la web, y al usuario no le aparece en la app.
   `pages_read_engagement` en la app de Meta, y el token de la página en
   `.secrets/facebook-token.txt` (en la nube, `FACEBOOK_TOKEN_SECRET` nombra el secreto). Lo genera
   y lo guarda el usuario; no se le pide en el chat.
-- **Sin probar contra Instagram** (2026-12-11): escrito a partir de la documentación, con tests de
-  una API de mentira. Hasta que se pruebe, «Nico y la caída» sigue como está (skill `nico-reel`).
+- **Probado contra Instagram el 2026-12-11** con el capítulo 1 de Nico (https://www.instagram.com/reel/Dgz2YijChAf/): se publicó sin error y `make reelvotes` lee la encuesta con sus cuatro respuestas. La web de Instagram no la dibuja (en los comentarios no sale nada); falta que el usuario diga cómo se ve en la app. `make fbtoken` cambia el token largo del usuario por el de la página, que no caduca. Hecho ese día: página de Facebook «The Market Hub» creada y enlazada a la cuenta, permisos añadidos en la app de Meta. La rutina de Nico sigue sin publicar hasta que él vea la encuesta (skill `nico-reel`).

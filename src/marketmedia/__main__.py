@@ -641,7 +641,11 @@ def _reelpost(args, channel) -> int:
                              cover_ms=int(cuts[0].spoken * 1000) if cuts else 0, cover=cover, poll=poll)
     if part.get("poll_error"):
         print(f"  it is published WITHOUT its poll: Instagram answered {part['poll_error']}")
-    reels.remember(reel, {**part, "title": script.title})
+    # A reel staged or taken down before keeps its thread on X: it is not posted twice.
+    staged = reel.path / "staged.json"
+    before = json.loads(staged.read_text(encoding="utf-8")) if staged.is_file() else {}
+    reels.remember(reel, {**part, "title": script.title, **({"x": before["x"]} if before.get("x") else {})})
+    staged.unlink(missing_ok=True)
     print(f"Reel: {part['url'] or part['id']}")
     if part.get("url_error"):
         print(f"  it is published, but its address could not be read: {part['url_error']}")
