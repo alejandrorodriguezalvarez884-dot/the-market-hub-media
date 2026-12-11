@@ -5,16 +5,14 @@ import { AMBER, CREAM, Falls, Frame, SKY } from "../../../remotion/src/series/ni
 import falls from "../data/falls.json";
 
 export default () => (
-  <Frame day={1} purse={{ worth: "1.000 €", note: "sin invertir" }} lamp={860}>
-    <h1 className="mid">El cuñado <span className="y">no mentía</span></h1>
+  <Frame day={1} purse={{ worth: "1.000 €", note: "sin invertir" }} mood="wow" title={<>El cuñado <span className="y">no mentía</span></>} src="Cierres diarios desde el máximo del 6 de octubre de 2026. Yahoo Finance.">
     <Falls
-      style={{ left: 72, top: 636 }} height={580} floor={-50} from="6 oct." to="10 dic."
+      style={{ left: 0, top: 0 }} width={850} height={362} floor={-50} from="6 oct." to="10 dic."
       series={[
         { name: "S&P 500", pct: falls.GSPC.pct, color: CREAM, say: "quinientos-0.5" },
         { name: "Nasdaq 100", pct: falls.NDX.pct, color: SKY, say: "Nasdaq" },
         { name: "Nvidia", pct: falls.NVDA.pct, color: AMBER, say: "Nvidia" },
       ]}
     />
-    <p className="src" style={{ top: 1232 }}>Cierres diarios desde el máximo del 6 de octubre de 2026. Yahoo Finance.</p>
   </Frame>
 );

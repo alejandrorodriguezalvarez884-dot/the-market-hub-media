@@ -5,32 +5,30 @@ import React from "react";
 import { Frame, In, Logo } from "../../../remotion/src/series/nico/nico";
 
 export default () => (
-  <Frame day={1} purse={{ worth: "1.000 €", note: "sin invertir" }} lamp={540}>
-    <h1 className="mid">Operación 1: <span className="y">¿qué compra?</span></h1>
-    <In say="Opción A" className="opt sm" style={{ left: 72, top: 590 }}>
+  <Frame day={1} purse={{ worth: "1.000 €", note: "sin invertir" }} mood="doubt" title={<>Operación 1: <span className="y">¿qué compra?</span></>} src="Al cierre del jueves 10 de diciembre de 2026. Yahoo Finance.">
+    <In say="Opción A" className="opt xs" style={{ left: 0, top: 0 }}>
       <span className="letter">A</span>
-      <h2>Nvidia <Logo name="nvidia" size={44} /></h2>
-      <p>Lo que dice el cuñado. Una sola empresa.</p>
-      <div className="fig"><b>−47,5 %</b><small>Desde su máximo de 12 meses</small></div>
+      <h2>Nvidia <Logo name="nvidia" size={40} /></h2>
+      <p>Lo que dice el cuñado</p>
+      <div className="fig"><b>−47,5 %</b><small>Desde máx. 12 meses</small></div>
     </In>
-    <In say="Opción B" className="opt sm b" style={{ left: 512, top: 590 }}>
+    <In say="Opción B" className="opt xs b" style={{ left: 433, top: 0 }}>
       <span className="letter">B</span>
-      <h2>Nebius <Logo name="nebius" size={44} /></h2>
-      <p>Una nube para IA. La que más ha caído.</p>
-      <div className="fig"><b>−68,5 %</b><small>Desde su máximo de 12 meses</small></div>
+      <h2>Nebius <Logo name="nebius" size={40} /></h2>
+      <p>Una nube para IA</p>
+      <div className="fig"><b>−68,5 %</b><small>Desde máx. 12 meses</small></div>
     </In>
-    <In say="Opción C" className="opt sm c" style={{ left: 72, top: 906 }}>
+    <In say="Opción C" className="opt xs c" style={{ left: 0, top: 186 }}>
       <span className="letter">C</span>
       <h2>Fondo de chips</h2>
-      <p>Un ETF con las empresas de semiconductores.</p>
-      <div className="fig"><b>−38,2 %</b><small>Desde su máximo de 12 meses</small></div>
+      <p>Un ETF de semiconductores</p>
+      <div className="fig"><b>−38,2 %</b><small>Desde máx. 12 meses</small></div>
     </In>
-    <In say="Opción D" className="opt sm d" style={{ left: 512, top: 906 }}>
+    <In say="Opción D" className="opt xs d" style={{ left: 433, top: 186 }}>
       <span className="letter">D</span>
-      <h2>Fondo del Nasdaq 100</h2>
-      <p>Cien empresas: cada una pesa menos.</p>
-      <div className="fig"><b>−16,8 %</b><small>Desde su máximo de 12 meses</small></div>
+      <h2>Fondo Nasdaq 100</h2>
+      <p>Cien empresas a la vez</p>
+      <div className="fig"><b>−16,8 %</b><small>Desde máx. 12 meses</small></div>
     </In>
-    <p className="src" style={{ top: 1232 }}>Al cierre del jueves 10 de diciembre de 2026. Yahoo Finance.</p>
   </Frame>
 );

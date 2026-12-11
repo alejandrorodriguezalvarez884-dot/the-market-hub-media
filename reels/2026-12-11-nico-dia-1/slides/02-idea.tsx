@@ -2,7 +2,7 @@
 // the close of 6 Oct 2026 and 125.57 $ at the close of 10 Dec (Yahoo Finance, data/series.js). He earns 2,000 euros a month and
 // saves about 1,000 (the series' premise).
 import React from "react";
-import { Frame, In, Logo, Nico } from "../../../remotion/src/series/nico/nico";
+import { Frame, In, Logo } from "../../../remotion/src/series/nico/nico";
 
 const Fryer: React.FC<{ x: number }> = ({ x }) => (
   <g transform={`translate(${x} 0)`}>
@@ -14,26 +14,23 @@ const Fryer: React.FC<{ x: number }> = ({ x }) => (
 );
 
 export default () => (
-  <Frame day={1} purse={{ worth: "1.000 €", note: "sin invertir" }} lamp={300}>
-    <h1 className="mid">«¿A mitad de precio? <span className="y">Chollazo</span>»</h1>
-    <In say="freidoras" how="rise" style={{ position: "absolute", left: 72, top: 636 }}>
-      <svg viewBox="0 0 290 104" width="290" height="104"><Fryer x={0} /><Fryer x={98} /><Fryer x={196} /></svg>
-    </In>
-    <In say="freidoras+0.3" tilt={-4} className="tag amber" style={{ left: 150, top: 740, fontSize: 20 }}>3 freidoras · rebajas</In>
-    <Nico x={66} y={776} size={340} mood="happy" look={[0.8, -0.2]} />
-    <In say="Nvidia" how="rise" className="card" style={{ left: 480, top: 680, width: 450 }}>
-      <span className="lab"><Logo name="nvidia" size={56} /> &nbsp;Nvidia</span>
-      <span className="num sm" style={{ marginTop: 14, opacity: 0.45, textDecoration: "line-through" }}>239,24 $</span>
+  <Frame day={1} purse={{ worth: "1.000 €", note: "sin invertir" }} mood="happy" title={<>«¿A mitad de precio? <span className="y">Chollazo</span>»</>} src="Precios de cierre de Nvidia. Yahoo Finance.">
+    <In say="Nvidia" how="rise" className="card" style={{ left: 0, top: 6, width: 390, padding: "16px 22px" }}>
+      <span className="lab"><Logo name="nvidia" size={50} /> &nbsp;Nvidia</span>
+      <span className="num sm" style={{ marginTop: 10, fontSize: 50, opacity: 0.45, textDecoration: "line-through" }}>239,24 $</span>
       <span className="lab">6 de octubre</span>
-      <span className="num" style={{ marginTop: 10 }}>125,57 $</span>
+      <span className="num" style={{ marginTop: 8, fontSize: 76 }}>125,57 $</span>
       <span className="lab">Cierre de ayer</span>
     </In>
-    <In say="oferta" tilt={-6} className="tag amber" style={{ left: 716, top: 648, fontSize: 30 }}>−47,5 %</In>
-    <In say="Gana" how="rise" className="card dark" style={{ left: 480, top: 1012, width: 450, padding: "16px 26px", display: "flex", gap: 30 }}>
-      <span><span className="lab">Gana al mes</span><span className="num sm" style={{ fontSize: 50 }}>2.000 €</span></span>
-      <span><span className="lab">Ahorra</span><span className="num sm y" style={{ fontSize: 50 }}>1.000 €</span></span>
+    <In say="oferta" tilt={-6} className="tag amber" style={{ left: 250, top: -22, fontSize: 28 }}>−47,5 %</In>
+    <In say="freidoras" how="rise" style={{ position: "absolute", left: 424, top: 0 }}>
+      <svg viewBox="0 0 290 104" width="250" height="90"><Fryer x={0} /><Fryer x={98} /><Fryer x={196} /></svg>
     </In>
-    <In say="trader" tilt={4} className="tag amber" style={{ left: 560, top: 1140 }}>Trader desde hoy</In>
-    <p className="src" style={{ top: 1244 }}>Precios de cierre de Nvidia. Yahoo Finance.</p>
+    <In say="freidoras+0.3" tilt={-4} className="tag amber" style={{ left: 560, top: 84, fontSize: 19 }}>3 freidoras · rebajas</In>
+    <In say="Gana" how="rise" className="card dark" style={{ left: 424, top: 150, width: 426, padding: "12px 22px", display: "flex", gap: 26 }}>
+      <span><span className="lab">Gana al mes</span><span className="num sm" style={{ fontSize: 46 }}>2.000 €</span></span>
+      <span><span className="lab">Ahorra</span><span className="num sm y" style={{ fontSize: 46 }}>1.000 €</span></span>
+    </In>
+    <In say="trader" tilt={4} className="tag amber" style={{ left: 520, top: 286 }}>Trader desde hoy</In>
   </Frame>
 );

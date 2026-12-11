@@ -1,8 +1,8 @@
 // "Nico y la caída": the look of the daily series in the open reel's slot (the owner, 2026-12-11). Nico knows nothing about
 // the stock market, has heard that it fell a lot - AI above all - and wants to make the most of it, with his own savings (he earns 2,000 euros a month and saves about 1,000);
 // every day brings one decision, voted in the comments. Shared by every episode (reels/<date>-nico-dia-<n>/slides/*.tsx):
-// the room, Nico and his moods, the scoreboard (the day and the portfolio), the narration word by word, the phone, the
-// chart of falls, the two answers. Everything is drawn here and moves from the frame; figures come from each episode's data/.
+// his bedroom and his desk seen from behind him, the monitor every scene is shown on, his webcam and his moods, the scoreboard
+// (the day and his savings), the narration word by word, the chart of falls, the answers. Everything is drawn here and moves from the frame; figures come from each episode's data/.
 import React from "react";
 import { AbsoluteFill, Easing, Img } from "remotion";
 import { logoUrl, useFilmSeconds, useProgress, useScene, useSeconds, when } from "@mh/kit";
@@ -26,34 +26,123 @@ export const es = (n: number, decimals = 0) =>
 /** What the scoreboard says of Nico's savings: what they are worth, and how far from what he has put in (none before he buys). */
 export type Purse = { worth: string; note?: string; tone?: "g" | "r" | "" };
 
-export const Frame: React.FC<{ day: number; purse: Purse; lamp?: number; captions?: boolean; children?: React.ReactNode }> = ({
-  day, purse, lamp = 800, captions = true, children,
+/** The scene. Nico's bedroom at night, seen from behind him: his monitor (the scene's content goes on it, in a box of
+ * 850 x 360 px whose corner is the monitor's; `src` is its status bar), his webcam with his face (`mood`, `look`), and the
+ * desk of somebody who has decided to be a day trader: energy drinks, a lava lamp, a waving cat, a duck, cold noodles. */
+export const Frame: React.FC<{ day: number; purse: Purse; title?: React.ReactNode; src?: React.ReactNode; mood?: Mood; look?: [number, number]; captions?: boolean; children?: React.ReactNode }> = ({
+  day, purse, title, src, mood = "flat", look = [0, 0.4], captions = true, children,
 }) => {
   const film = useFilmSeconds();
-  const glow = 0.42 + Math.sin(film * 1.3) * 0.03;
+  const hue = (film * 14) % 360;
+  const led = `hsl(${hue} 90% 62%)`;
+  const bob = Math.sin(film * 2.2) * 4;
+  const sway = Math.sin(film * 0.9) * 2.5;
+  const wave = Math.sin(film * 6) * 18;
+  const blob = Math.sin(film * 0.8);
+  const steam = (film * 0.5) % 1;
+  const candles = [38, 30, 44, 26, 36, 22, 30, 16 + Math.sin(film * 3) * 8];
+  const HAIR = "#3b2a25", SKIN2 = "#e3b088";
+  const can = (x: number, color: string, k: number) => (
+    <g key={k} transform={`translate(${x} 1062)`}>
+      <rect width="40" height="82" rx="8" fill={color} /><rect width="40" height="10" rx="5" fill="#d9d6ee" />
+      <path d="M23 22 L12 46 h9 l-5 20 l14 -28 h-9 z" fill="#15132b" />
+    </g>
+  );
   return (
     <AbsoluteFill className="nk">
       <svg className="room" viewBox="0 0 1080 1920">
         <defs>
-          <linearGradient id="nk-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2e2a66" /><stop offset="1" stopColor="#1d1a42" /></linearGradient>
-          <radialGradient id="nk-glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#ffd98a" stopOpacity={glow} /><stop offset="1" stopColor="#ffd98a" stopOpacity="0" /></radialGradient>
+          <linearGradient id="nk-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2a2660" /><stop offset="1" stopColor="#191638" /></linearGradient>
+          <linearGradient id="nk-led" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={led} stopOpacity="0.4" /><stop offset="1" stopColor={led} stopOpacity="0" /></linearGradient>
+          <radialGradient id="nk-glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#8fb8ff" stopOpacity="0.34" /><stop offset="1" stopColor="#8fb8ff" stopOpacity="0" /></radialGradient>
         </defs>
         <rect width="1080" height="1920" fill="url(#nk-wall)" />
-        {Array.from({ length: 13 }, (_, i) => <rect key={i} x={i * 90 - 6} y="0" width="12" height="1500" fill="#ffffff" opacity="0.025" />)}
-        <ellipse cx={lamp} cy="230" rx="900" ry="1250" fill="url(#nk-glow)" />
-        <rect x={lamp - 4} y="0" width="8" height="150" fill="#0f0d26" />
-        <path d={`M${lamp - 70} 215 Q${lamp} 110 ${lamp + 70} 215 Z`} fill="#0f0d26" />
-        <ellipse cx={lamp} cy="218" rx="42" ry="16" fill="#ffe2a3" />
-        <rect y="1500" width="1080" height="420" fill="#141230" />
-        <rect y="1500" width="1080" height="14" fill="#0c0a22" />
+        {Array.from({ length: 13 }, (_, i) => <rect key={i} x={i * 90 - 6} y="0" width="12" height="1100" fill="#ffffff" opacity="0.02" />)}
+        {/* the LED strip along the ceiling */}
+        <rect width="1080" height="330" fill="url(#nk-led)" /><rect width="1080" height="10" fill={led} />
+        {/* his diploma */}
+        <g transform="rotate(-3 205 135)">
+          <rect x="80" y="56" width="250" height="160" rx="6" fill="#3a2a22" /><rect x="92" y="68" width="226" height="136" fill="#fff6e5" />
+          <text x="205" y="104" textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight="900" fontSize="24" fill="#15132b">DIPLOMA</text>
+          <text x="205" y="134" textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight="700" fontSize="18" fill="#15132b">Curso de trading</text>
+          <text x="205" y="158" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontWeight="700" fontSize="14" fill="#6b668f">2 HORAS · EN VÍDEO</text>
+          <circle cx="290" cy="182" r="13" fill="#ffb020" /><path d="M120 184 q20 -14 40 0 t40 0" fill="none" stroke="#15132b" strokeWidth="3" />
+        </g>
+        {/* the shelf: the three air fryers, still in their boxes, and a cactus dressed for December */}
+        <rect x="560" y="200" width="470" height="12" rx="4" fill="#0f0d26" />
+        {[580, 678, 776].map((x) => (
+          <g key={x}><rect x={x} y="112" width="88" height="88" rx="6" fill="#c9a26b" /><rect x={x} y="112" width="88" height="20" fill="#a8824f" />
+            <rect x={x + 24} y="146" width="40" height="42" rx="10" fill="#15132b" /><circle cx={x + 44} cy="158" r="6" fill="#ffb020" />
+            <text x={x + 44} y="127" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontWeight="700" fontSize="11" fill="#15132b">FREIDORA</text></g>
+        ))}
+        <g transform="translate(905 110)">
+          <path d="M14 90 h44 l-6 -26 h-32 z" fill="#b5563c" /><rect x="22" y="14" width="28" height="52" rx="14" fill="#3f9d6b" />
+          <rect x="4" y="34" width="14" height="24" rx="7" fill="#3f9d6b" /><rect x="54" y="28" width="14" height="26" rx="7" fill="#3f9d6b" />
+          <path d="M20 18 Q36 -22 56 14 Z" fill="#e0433a" /><rect x="18" y="12" width="38" height="9" rx="4" fill="#fff" /><circle cx="58" cy="12" r="7" fill="#fff" />
+        </g>
+        {/* the monitor and its light */}
+        <ellipse cx="500" cy="830" rx="760" ry="560" fill="url(#nk-glow)" />
+        <rect x="470" y="1040" width="140" height="50" fill="#0b0920" /><rect x="400" y="1078" width="280" height="14" rx="7" fill="#0b0920" />
+        <rect x="52" y="598" width="898" height="452" rx="26" fill="#0b0920" /><rect x="64" y="610" width="874" height="424" rx="14" fill="#14122f" />
+        <circle cx="501" cy="1042" r="4" fill={led} />
+        <g transform="rotate(6 1004 640)"><rect x="960" y="600" width="92" height="80" fill="#ffe66b" />
+          <text x="1006" y="634" textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight="800" fontSize="17" fill="#15132b">comprar</text>
+          <text x="1006" y="658" textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight="800" fontSize="17" fill="#15132b">pan</text></g>
+        {/* the desk */}
+        <rect y="1090" width="1080" height="66" fill="#5a4034" /><rect y="1150" width="1080" height="26" fill="#3d2a22" /><rect y="1176" width="1080" height="744" fill="#100e28" />
+        {/* an old laptop with candles on it */}
+        <rect x="84" y="1050" width="170" height="92" rx="8" fill="#0b0920" /><rect x="92" y="1058" width="154" height="76" rx="4" fill="#0f1c1a" />
+        {candles.map((h, i) => <rect key={i} x={100 + i * 18} y={1126 - h - (i % 3) * 6} width="10" height={h} rx="2" fill={i % 3 === 1 ? DOWN : UP} />)}
+        <path d="M70 1142 h198 l10 12 h-218 z" fill="#1d1a3c" />
+        {can(276, "#a4f03a", 1)}{can(322, "#c08bff", 2)}
+        <g transform="rotate(90 190 1160)"><rect x="176" y="1118" width="34" height="70" rx="7" fill="#a4f03a" /><rect x="176" y="1118" width="34" height="9" rx="4" fill="#d9d6ee" /></g>
+        {/* cold noodles */}
+        <g transform="translate(672 1068)">
+          <path d="M0 0 h64 l-8 76 h-48 z" fill="#fff6e5" /><path d="M2 20 h60 l-3 24 h-54 z" fill="#e0433a" />
+          <path d="M22 4 L44 -46 M34 4 L62 -40" stroke="#c9a26b" strokeWidth="5" strokeLinecap="round" />
+          <path d={`M14 ${-10 - steam * 30} q10 -12 0 -24 q-10 -12 0 -24`} fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" opacity={0.35 * (1 - steam)} />
+        </g>
+        {/* the lava lamp, the waving cat, the duck */}
+        <g transform="translate(770 1010)">
+          <path d="M8 134 h52 l-8 -24 h-36 z" fill="#2a2660" /><path d="M16 110 L24 16 h20 l8 94 z" fill="#ff5fa2" opacity="0.5" />
+          <circle cx="34" cy={66 + blob * 26} r="11" fill="#ffd0e6" /><circle cx="36" cy={78 - blob * 22} r="7" fill="#ffd0e6" /><path d="M24 16 h20 l-4 -14 h-12 z" fill="#2a2660" />
+        </g>
+        <g transform="translate(846 1040)">
+          <ellipse cx="42" cy="78" rx="34" ry="30" fill="#fff" /><circle cx="42" cy="34" r="27" fill="#fff" />
+          <path d="M20 18 l4 -20 l14 12 z M64 18 l-4 -20 l-14 12 z" fill="#fff" /><path d="M24 14 l3 -9 l6 6 z M60 14 l-3 -9 l-6 6 z" fill="#ff8fa0" />
+          <path d="M30 32 q4 -5 8 0 M46 32 q4 -5 8 0" fill="none" stroke="#15132b" strokeWidth="3" strokeLinecap="round" /><path d="M38 42 q4 4 8 0" fill="none" stroke="#e0433a" strokeWidth="3" strokeLinecap="round" />
+          <rect x="26" y="56" width="32" height="8" rx="4" fill="#e0433a" /><circle cx="42" cy="68" r="6" fill="#ffb020" />
+          <g transform={`rotate(${wave} 68 62)`}><rect x="60" y="20" width="17" height="46" rx="8" fill="#fff" /><circle cx="68" cy="22" r="11" fill="#fff" /></g>
+        </g>
+        <g transform="translate(948 1096)">
+          <ellipse cx="34" cy="38" rx="32" ry="20" fill="#ffd23f" /><circle cx="50" cy="16" r="17" fill="#ffd23f" /><path d="M64 14 l18 6 l-18 6 z" fill="#ff8a3d" /><circle cx="54" cy="12" r="3.5" fill="#15132b" />
+        </g>
+        {/* Nico, from behind, in his chair */}
+        <g transform={`translate(0 ${bob})`}>
+          <path d="M318 1920 V1470 C318 1330 410 1276 540 1276 C670 1276 762 1330 762 1470 V1920 Z" fill={TEAL} />
+          <rect x="492" y="1236" width="96" height="70" rx="30" fill={SKIN2} />
+          <g transform={`rotate(${sway} 540 1290)`}>
+            <circle cx="436" cy="1188" r="19" fill={SKIN2} /><circle cx="644" cy="1188" r="19" fill={SKIN2} />
+            <ellipse cx="540" cy="1172" rx="102" ry="108" fill={HAIR} />
+            <path d="M528 1070 C534 1036 566 1028 586 1042 C568 1048 560 1060 558 1076 Z" fill={HAIR} />
+            <path d="M462 1104 Q540 1060 618 1104" fill="none" stroke="#8fb8ff" strokeWidth="5" strokeLinecap="round" opacity="0.4" />
+            <path d="M430 1176 C430 1030 650 1030 650 1176" fill="none" stroke="#0b0920" strokeWidth="16" strokeLinecap="round" />
+            <rect x="410" y="1140" width="38" height="92" rx="16" fill="#0b0920" /><rect x="632" y="1140" width="38" height="92" rx="16" fill="#0b0920" />
+            <circle cx="429" cy="1186" r="6" fill={led} /><circle cx="651" cy="1186" r="6" fill={led} />
+          </g>
+        </g>
+        <rect x="372" y="1330" width="336" height="590" rx="70" fill="#1b1838" /><rect x="372" y="1330" width="336" height="590" rx="70" fill="none" stroke="#0b0920" strokeWidth="8" />
+        <rect x="430" y="1330" width="18" height="590" fill="#e0433a" /><rect x="632" y="1330" width="18" height="590" fill="#e0433a" />
       </svg>
       <div className="over">
         <header className="hud">
           <div className="day"><small>DÍA</small><b>{day}</b></div>
           <div className="purse"><small>Los ahorros de Nico</small><b>{purse.worth}{purse.note && <i className={purse.tone || ""}>{purse.note}</i>}</b></div>
         </header>
+        <div className="cam"><Nico x={12} y={8} size={170} mood={mood} look={look} /><small><i style={{ opacity: film % 1.2 < 0.7 ? 1 : 0.25 }} />Cam</small></div>
         <p className="brandline">The Market Hub · <b>Nico y la caída</b></p>
-        {children}
+        {title && <h1>{title}</h1>}
+        <div className="mon">{children}{src && <p className="src">{src}</p>}</div>
         {captions && <Captions />}
       </div>
     </AbsoluteFill>
@@ -205,8 +294,10 @@ export const Falls: React.FC<{ series: Fall[]; floor: number; from: string; to: 
           <g key={s.name}>
             <polyline points={pts.join(" ")} fill="none" stroke={s.color} strokeWidth="7" strokeLinejoin="round" strokeLinecap="round" />
             <circle cx={hx} cy={hy} r="11" fill={s.color} stroke="#0f0d26" strokeWidth="4" />
-            <text x={hx + 20} y={hy - 4} fontFamily="Inter, sans-serif" fontWeight="800" fontSize="25" fill={s.color}>{s.name}</text>
-            <text x={hx + 20} y={hy + 30} fontFamily="Inter, sans-serif" fontWeight="900" fontSize="36" fill="#fff6e5">{es(headV, 1)} %</text>
+            {height < 450
+              ? <text x={hx + 18} y={hy + 9} fontFamily="Inter, sans-serif" fontWeight="800" fontSize="21" fill={s.color}>{s.name} <tspan fontWeight="900" fontSize="24" fill="#fff6e5">{es(headV, 1)} %</tspan></text>
+              : <><text x={hx + 20} y={hy - 4} fontFamily="Inter, sans-serif" fontWeight="800" fontSize="25" fill={s.color}>{s.name}</text>
+                <text x={hx + 20} y={hy + 30} fontFamily="Inter, sans-serif" fontWeight="900" fontSize="36" fill="#fff6e5">{es(headV, 1)} %</text></>}
           </g>
         );
       })}

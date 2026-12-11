@@ -143,16 +143,26 @@ questions that answer themselves (`daily-reel`, step 3, "No AI slop"). Say "Opci
 Remotion, `slides/<scene>.tsx`, with the series' own look: `remotion/src/series/nico/nico.tsx` and
 `nico.css` (read both first, and copy the scenes of `reels/2026-12-11-nico-dia-1/`):
 
-- `Frame day={n} purse={{ worth: "1.043 €", note: "+4,3 %", tone: "g" }}`: the night room, the
-  scoreboard, the brand line and **the narration written word by word** at the bottom. Before he
-  owns anything the note is "sin invertir".
-- `Nico` with his mood (`flat`, `wow`, `happy`, `think`, `doubt`), where he looks, his phone. He is
-  in at least four scenes. A new mood or pose is added to `nico.tsx`, for every later episode.
+- **The scene is always the same room** (the owner, 2026-12-11: "que Nico parezca más real. Tipo
+  un personaje delante de un ordenador viendo gráficas en una habitación. Ponle detalles como
+  bebidas energéticas en la mesa y cosas así raras"): Nico's bedroom at night seen from behind him,
+  in his chair with his headphones, in front of **his monitor, where every scene is shown**; his
+  face is in a webcam window beside the scoreboard. On the desk and the wall, the life of somebody
+  who has decided to be a day trader: energy drinks, an old laptop with candles, cold noodles, a
+  lava lamp, a waving cat, a rubber duck, a note that says "comprar pan", a diploma of a two-hour
+  trading course, the three air fryers still in their boxes. **The room changes with the story**:
+  an odd detail a day is welcome (one more can, a new thing bought in the sales, something his
+  brother-in-law left), drawn in `Frame` so it stays in later episodes.
+- `Frame day={n} purse={{ worth: "1.043 €", note: "+4,3 %", tone: "g" }} mood="wow" title={...}
+  src="..."`: the room, the scoreboard, the webcam (`mood`: `flat`, `wow`, `happy`, `doubt`), the
+  headline (two lines at most), and **the narration written word by word** over his chair. The
+  scene's content is the children, placed inside the monitor: a box of **850 x 360 px** with its
+  corner at the screen's (`left`, `top` from there); `src` is the source line, the monitor's status
+  bar. Before he owns anything the note is "sin invertir".
 - `In say=...` (things that come in on a word), `Falls` (lines in % from a date, real closes),
-  `.phone` with `.news`, `.card`, `.tag`, `.opt` (two answers side by side; `.opt.sm` for three or four in a grid, with `.b`, `.c`, `.d`), `.vote`,
+  `.chat` with `.who` and `.msg` (a chat window), `.card`, `.tag`, `.opt.xs` (four answers in a grid of 417 x 172, with `.b`, `.c`, `.d`), `.vote`,
   `Logo`, `Me`.
-- Everything between 250 and 1450 px from the top and left of x = 930; the captions own 1300 to
-  1440. A source line (`.src`) on every scene with a figure. 
+- Nothing of the scene outside the monitor except a sticker that pops over its edge; the captions own 1300 to 1440. A source line (`src`) on every scene with a figure. 
 - Company logos only from `theme/logos/`; nothing from the network; no emojis.
 
 ## 6. Caption and X

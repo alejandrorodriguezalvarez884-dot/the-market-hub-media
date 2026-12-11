@@ -3,24 +3,20 @@
 // -47.5 % (Yahoo Finance, data/series.js). The first message is on screen from frame 0.
 import React from "react";
 import { useSay, useSeconds } from "@mh/kit";
-import { Frame, In, Nico } from "../../../remotion/src/series/nico/nico";
+import { Frame, In } from "../../../remotion/src/series/nico/nico";
 
 export default () => {
   const t = useSeconds();
   const nvidia = useSay("Nvidia");
   return (
-    <Frame day={1} purse={{ worth: "1.000 €", note: "sin invertir" }} lamp={250}>
-      <h1>Nico sabe de bolsa <span className="y">lo justo</span></h1>
-      <div className="phone" style={{ left: 440, top: 660, width: 490, height: 550 }}>
-        <div className="screen">
-          <div className="who"><i>C</i><span>Cuñado<small>Anoche</small></span></div>
-          <div className="msg"><p>La bolsa se ha HUNDIDO</p><small>S&amp;P 500: −2,9 % el jueves</small></div>
-          <In say="Nvidia" how="rise" className="msg"><p>Nvidia a MITAD de precio</p><small>−47,5 % desde octubre</small></In>
-          <In say="precio" how="rise" className="msg"><p>Tú hazme caso, que yo de esto sé</p></In>
-        </div>
+    <Frame day={1} purse={{ worth: "1.000 €", note: "sin invertir" }} mood={t > nvidia + 0.3 ? "wow" : "flat"}
+      title={<>Nico sabe de bolsa <span className="y">lo justo</span></>} src="Cierres del jueves 10 de diciembre de 2026. Yahoo Finance.">
+      <div className="chat">
+        <div className="who"><i>C</i><span>Cuñado<small>Anoche</small></span></div>
+        <div className="msg"><p>La bolsa se ha HUNDIDO</p><small>S&amp;P 500: −2,9 % el jueves</small></div>
+        <In say="Nvidia" how="rise" className="msg"><p>Nvidia a MITAD de precio</p><small>−47,5 % desde octubre</small></In>
+        <In say="precio" how="rise" className="msg"><p>Tú hazme caso, que yo de esto sé</p></In>
       </div>
-      <Nico x={50} y={722} size={380} phone mood={t > nvidia + 0.3 ? "wow" : "flat"} look={[0.9, 0.5]} />
-      <p className="src" style={{ top: 1244 }}>Cierres del jueves 10 de diciembre de 2026. Yahoo Finance.</p>
     </Frame>
   );
 };
