@@ -42,98 +42,167 @@ export const Frame: React.FC<{ day: number; purse: Purse; title?: React.ReactNod
   const steam = (film * 0.5) % 1;
   const candles = [38, 30, 44, 26, 36, 22, 30, 16 + Math.sin(film * 3) * 8];
   const HAIR = "#3b2a25", SKIN2 = "#e3b088";
-  const can = (x: number, color: string, k: number) => (
-    <g key={k} transform={`translate(${x} 1062)`}>
-      <rect width="40" height="82" rx="8" fill={color} /><rect width="40" height="10" rx="5" fill="#d9d6ee" />
-      <path d="M23 22 L12 46 h9 l-5 20 l14 -28 h-9 z" fill="#15132b" />
+  const shade = (cx: number, cy: number, rx: number, ry = 9, o = 0.55) => <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill="#000" opacity={o} filter="url(#nk-b6)" />;
+  const can = (x: number, base: number, color: string, k: number) => (
+    <g key={k}>
+      {shade(x + 30, base + 2, 30)}
+      <g transform={`translate(${x} ${base - 88})`}>
+        <rect y="4" width="44" height="84" rx="7" fill={color} /><path d="M25 26 L13 50 h10 l-5 22 l15 -30 h-10 z" fill="#101018" opacity="0.9" />
+        <rect y="4" width="44" height="84" rx="7" fill="url(#nk-cyl)" />
+        <ellipse cx="22" cy="6" rx="21" ry="6" fill="#aeb4c6" /><ellipse cx="22" cy="6" rx="16" ry="4" fill="#6f7488" /><ellipse cx="25" cy="6" rx="5" ry="2" fill="#23242e" />
+        <rect x="1" y="80" width="42" height="3" fill="#000" opacity="0.25" />
+      </g>
     </g>
   );
   return (
     <AbsoluteFill className="nk">
       <svg className="room" viewBox="0 0 1080 1920">
         <defs>
-          <linearGradient id="nk-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2a2660" /><stop offset="1" stopColor="#191638" /></linearGradient>
-          <linearGradient id="nk-led" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={led} stopOpacity="0.4" /><stop offset="1" stopColor={led} stopOpacity="0" /></linearGradient>
-          <radialGradient id="nk-glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#8fb8ff" stopOpacity="0.34" /><stop offset="1" stopColor="#8fb8ff" stopOpacity="0" /></radialGradient>
+          <linearGradient id="nk-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#23223c" /><stop offset="0.6" stopColor="#1a1930" /><stop offset="1" stopColor="#0c0b1a" /></linearGradient>
+          <linearGradient id="nk-led" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={led} stopOpacity="0.5" /><stop offset="0.35" stopColor={led} stopOpacity="0.12" /><stop offset="1" stopColor={led} stopOpacity="0" /></linearGradient>
+          <radialGradient id="nk-glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#9fc4ff" stopOpacity="0.5" /><stop offset="0.5" stopColor="#7f9fe0" stopOpacity="0.16" /><stop offset="1" stopColor="#7f9fe0" stopOpacity="0" /></radialGradient>
+          <radialGradient id="nk-vig" cx="0.5" cy="0.44" r="0.75"><stop offset="0.45" stopColor="#000" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.72" /></radialGradient>
+          <linearGradient id="nk-cyl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#000" stopOpacity="0.6" /><stop offset="0.2" stopColor="#000" stopOpacity="0.08" /><stop offset="0.33" stopColor="#fff" stopOpacity="0.45" /><stop offset="0.46" stopColor="#fff" stopOpacity="0" /><stop offset="0.8" stopColor="#000" stopOpacity="0.2" /><stop offset="1" stopColor="#000" stopOpacity="0.65" /></linearGradient>
+          <linearGradient id="nk-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3b2a22" /><stop offset="0.5" stopColor="#6a4a37" /><stop offset="1" stopColor="#4d3427" /></linearGradient>
+          <linearGradient id="nk-metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#0c0c14" /><stop offset="0.4" stopColor="#3a3b4c" /><stop offset="0.55" stopColor="#5a5c70" /><stop offset="1" stopColor="#0c0c14" /></linearGradient>
+          <linearGradient id="nk-bezel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2a2a36" /><stop offset="0.06" stopColor="#101018" /><stop offset="1" stopColor="#050509" /></linearGradient>
+          <radialGradient id="nk-hood" cx="0.5" cy="0" r="1"><stop offset="0" stopColor="#58d4c0" /><stop offset="0.35" stopColor="#2a9c8b" /><stop offset="1" stopColor="#0c3f3a" /></radialGradient>
+          <radialGradient id="nk-hair" cx="0.5" cy="0.18" r="0.9"><stop offset="0" stopColor="#6b5046" /><stop offset="0.4" stopColor="#3a2924" /><stop offset="1" stopColor="#140d0c" /></radialGradient>
+          <linearGradient id="nk-chair" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#07070d" /><stop offset="0.3" stopColor="#262535" /><stop offset="0.5" stopColor="#32314a" /><stop offset="0.7" stopColor="#262535" /><stop offset="1" stopColor="#07070d" /></linearGradient>
+          <linearGradient id="nk-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#000" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.8" /></linearGradient>
+          <radialGradient id="nk-ball" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stopColor="#fff" stopOpacity="0.7" /><stop offset="0.4" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.45" /></radialGradient>
+          <filter id="nk-b2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.6" /></filter>
+          <filter id="nk-b6" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="6" /></filter>
+          <filter id="nk-b20" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22" /></filter>
         </defs>
         <rect width="1080" height="1920" fill="url(#nk-wall)" />
-        {Array.from({ length: 13 }, (_, i) => <rect key={i} x={i * 90 - 6} y="0" width="12" height="1100" fill="#ffffff" opacity="0.02" />)}
-        {/* the LED strip along the ceiling */}
-        <rect width="1080" height="330" fill="url(#nk-led)" /><rect width="1080" height="10" fill={led} />
-        {/* his diploma */}
-        <g transform="rotate(-3 205 135)">
-          <rect x="80" y="56" width="250" height="160" rx="6" fill="#3a2a22" /><rect x="92" y="68" width="226" height="136" fill="#fff6e5" />
-          <text x="205" y="104" textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight="900" fontSize="24" fill="#15132b">DIPLOMA</text>
-          <text x="205" y="134" textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight="700" fontSize="18" fill="#15132b">Curso de trading</text>
-          <text x="205" y="158" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontWeight="700" fontSize="14" fill="#6b668f">2 HORAS · EN VÍDEO</text>
-          <circle cx="290" cy="182" r="13" fill="#ffb020" /><path d="M120 184 q20 -14 40 0 t40 0" fill="none" stroke="#15132b" strokeWidth="3" />
+        {/* light: the LED strip on the ceiling, the street through the blinds, the monitor on the wall */}
+        <rect width="1080" height="420" fill="url(#nk-led)" /><rect width="1080" height="7" fill={led} /><rect width="1080" height="16" fill={led} opacity="0.5" filter="url(#nk-b6)" />
+        <g opacity="0.07" filter="url(#nk-b2)">{Array.from({ length: 9 }, (_, i) => <path key={i} d={`M620 ${300 + i * 30} L1080 ${250 + i * 30} v14 L620 ${312 + i * 30} z`} fill="#ffd9a0" />)}</g>
+        <ellipse cx="500" cy="820" rx="780" ry="520" fill="url(#nk-glow)" />
+        {/* far things, a little out of focus: the diploma, the shelf with the three air fryers, the cactus */}
+        <g filter="url(#nk-b2)">
+          <g transform="rotate(-3 205 135)">
+            <rect x="88" y="66" width="250" height="160" fill="#000" opacity="0.5" filter="url(#nk-b6)" />
+            <rect x="80" y="56" width="250" height="160" rx="3" fill="#2a1c15" /><rect x="84" y="60" width="242" height="152" rx="2" fill="none" stroke="#5a3d2c" strokeWidth="3" />
+            <rect x="94" y="70" width="222" height="132" fill="#e9dfc8" />
+            <text x="205" y="106" textAnchor="middle" fontFamily="Georgia, serif" fontWeight="700" fontSize="24" fill="#2a2433">DIPLOMA</text>
+            <text x="205" y="134" textAnchor="middle" fontFamily="Georgia, serif" fontStyle="italic" fontSize="18" fill="#2a2433">Curso de trading</text>
+            <text x="205" y="156" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontWeight="700" fontSize="13" fill="#6b668f">2 HORAS · EN VÍDEO</text>
+            <circle cx="286" cy="180" r="13" fill="#c9972c" /><circle cx="286" cy="180" r="8" fill="#e8bd55" /><path d="M120 184 q20 -14 40 0 t40 0" fill="none" stroke="#2a2433" strokeWidth="2.5" />
+            <path d="M94 70 h222 v132 z" fill="#fff" opacity="0.08" />
+          </g>
+          <rect x="566" y="214" width="470" height="26" fill="#000" opacity="0.5" filter="url(#nk-b6)" />
+          <rect x="560" y="198" width="476" height="14" fill="#3a2a22" /><rect x="560" y="198" width="476" height="3" fill="#7a5a44" /><rect x="560" y="210" width="476" height="5" fill="#1d130f" />
+          {[580, 682, 784].map((x) => (
+            <g key={x}>
+              <path d={`M${x + 88} 112 l10 -8 v86 l-10 8 z`} fill="#7d5e38" /><path d={`M${x} 112 l10 -8 h88 l-10 8 z`} fill="#d9b684" />
+              <rect x={x} y="112" width="88" height="86" fill="#b8925d" /><rect x={x} y="112" width="88" height="86" fill="url(#nk-fade)" opacity="0.35" />
+              <rect x={x + 38} y="112" width="12" height="86" fill="#d8c79c" opacity="0.5" />
+              <rect x={x + 8} y="142" width="72" height="46" fill="#efe9dc" /><rect x={x + 16} y="148" width="26" height="34" rx="8" fill="#1a1a22" /><circle cx={x + 29} cy="158" r="4" fill="#ffb020" />
+              <text x={x + 60} y="162" textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight="900" fontSize="8" fill="#1a1a22">FREI</text>
+              <text x={x + 60} y="173" textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight="900" fontSize="8" fill="#1a1a22">DORA</text>
+            </g>
+          ))}
+          <g transform="translate(915 108)">
+            <path d="M14 90 h44 l-6 -28 h-32 z" fill="#9a4a34" /><path d="M14 90 h44 l-6 -28 h-32 z" fill="url(#nk-cyl)" /><rect x="16" y="58" width="40" height="8" rx="3" fill="#b5593f" />
+            <rect x="22" y="12" width="28" height="50" rx="14" fill="#2f7d54" /><rect x="4" y="32" width="14" height="24" rx="7" fill="#2f7d54" /><rect x="54" y="26" width="14" height="26" rx="7" fill="#2f7d54" />
+            <rect x="22" y="12" width="28" height="50" rx="14" fill="url(#nk-cyl)" opacity="0.6" />
+            <path d="M20 16 Q36 -24 56 12 Z" fill="#c5362e" /><rect x="18" y="10" width="38" height="9" rx="4" fill="#f1efe9" /><circle cx="58" cy="10" r="7" fill="#f1efe9" />
+          </g>
         </g>
-        {/* the shelf: the three air fryers, still in their boxes, and a cactus dressed for December */}
-        <rect x="560" y="200" width="470" height="12" rx="4" fill="#0f0d26" />
-        {[580, 678, 776].map((x) => (
-          <g key={x}><rect x={x} y="112" width="88" height="88" rx="6" fill="#c9a26b" /><rect x={x} y="112" width="88" height="20" fill="#a8824f" />
-            <rect x={x + 24} y="146" width="40" height="42" rx="10" fill="#15132b" /><circle cx={x + 44} cy="158" r="6" fill="#ffb020" />
-            <text x={x + 44} y="127" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontWeight="700" fontSize="11" fill="#15132b">FREIDORA</text></g>
-        ))}
-        <g transform="translate(905 110)">
-          <path d="M14 90 h44 l-6 -26 h-32 z" fill="#b5563c" /><rect x="22" y="14" width="28" height="52" rx="14" fill="#3f9d6b" />
-          <rect x="4" y="34" width="14" height="24" rx="7" fill="#3f9d6b" /><rect x="54" y="28" width="14" height="26" rx="7" fill="#3f9d6b" />
-          <path d="M20 18 Q36 -22 56 14 Z" fill="#e0433a" /><rect x="18" y="12" width="38" height="9" rx="4" fill="#fff" /><circle cx="58" cy="12" r="7" fill="#fff" />
-        </g>
-        {/* the monitor and its light */}
-        <ellipse cx="500" cy="830" rx="760" ry="560" fill="url(#nk-glow)" />
-        <rect x="470" y="1040" width="140" height="50" fill="#0b0920" /><rect x="400" y="1078" width="280" height="14" rx="7" fill="#0b0920" />
-        <rect x="52" y="598" width="898" height="452" rx="26" fill="#0b0920" /><rect x="64" y="610" width="874" height="424" rx="14" fill="#14122f" />
-        <circle cx="501" cy="1042" r="4" fill={led} />
-        <g transform="rotate(6 1004 640)"><rect x="960" y="600" width="92" height="80" fill="#ffe66b" />
-          <text x="1006" y="634" textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight="800" fontSize="17" fill="#15132b">comprar</text>
-          <text x="1006" y="658" textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight="800" fontSize="17" fill="#15132b">pan</text></g>
-        {/* the desk */}
-        <rect y="1090" width="1080" height="66" fill="#5a4034" /><rect y="1150" width="1080" height="26" fill="#3d2a22" /><rect y="1176" width="1080" height="744" fill="#100e28" />
+        {/* the monitor */}
+        <rect x="40" y="620" width="930" height="470" rx="30" fill="#000" opacity="0.55" filter="url(#nk-b20)" />
+        <rect x="486" y="1040" width="108" height="62" fill="url(#nk-metal)" />
+        <rect x="52" y="598" width="898" height="452" rx="20" fill="url(#nk-bezel)" /><rect x="53" y="599" width="896" height="450" rx="19" fill="none" stroke="#4a4a5c" strokeWidth="1.5" opacity="0.7" />
+        <rect x="64" y="610" width="874" height="424" rx="6" fill="#0d0c22" />
+        <circle cx="501" cy="1042" r="3" fill={led} />
+        <g transform="rotate(5 1004 640)"><rect x="962" y="606" width="92" height="84" fill="#000" opacity="0.5" filter="url(#nk-b6)" /><rect x="958" y="598" width="92" height="84" fill="#e8d24f" /><path d="M958 598 h92 v84 z" fill="#fff" opacity="0.12" /><rect x="958" y="598" width="92" height="14" fill="#000" opacity="0.08" />
+          <text x="1004" y="640" textAnchor="middle" fontFamily="Bradley Hand, Comic Sans MS, cursive" fontWeight="700" fontSize="19" fill="#22203a">comprar</text>
+          <text x="1004" y="664" textAnchor="middle" fontFamily="Bradley Hand, Comic Sans MS, cursive" fontWeight="700" fontSize="19" fill="#22203a">pan</text></g>
+        {/* the desk: wood, the monitor's light on it, its front edge */}
+        <path d="M0 1082 H1080 V1166 H0 Z" fill="url(#nk-wood)" />
+        {Array.from({ length: 9 }, (_, i) => <path key={i} d={`M0 ${1090 + i * 9} C270 ${1086 + i * 9 + (i % 3) * 3} 700 ${1096 + i * 9 - (i % 2) * 4} 1080 ${1089 + i * 9}`} fill="none" stroke="#2a1c15" strokeWidth="1.5" opacity="0.35" />)}
+        <ellipse cx="500" cy="1104" rx="430" ry="26" fill="#a9c8ff" opacity="0.42" filter="url(#nk-b20)" />
+        <rect y="1082" width="1080" height="10" fill="#000" opacity="0.35" filter="url(#nk-b6)" />
+        <rect y="1166" width="1080" height="24" fill="#2c1e17" /><rect y="1166" width="1080" height="2.5" fill="#b89274" opacity="0.6" /><rect y="1190" width="1080" height="730" fill="#07060f" />
+        <rect y="1190" width="1080" height="60" fill="#000" opacity="0.6" filter="url(#nk-b6)" />
+        {shade(540, 1104, 150, 10, 0.6)}<ellipse cx="540" cy="1100" rx="140" ry="13" fill="#15151d" /><ellipse cx="540" cy="1098" rx="140" ry="12" fill="url(#nk-metal)" />
         {/* an old laptop with candles on it */}
-        <rect x="84" y="1050" width="170" height="92" rx="8" fill="#0b0920" /><rect x="92" y="1058" width="154" height="76" rx="4" fill="#0f1c1a" />
-        {candles.map((h, i) => <rect key={i} x={100 + i * 18} y={1126 - h - (i % 3) * 6} width="10" height={h} rx="2" fill={i % 3 === 1 ? DOWN : UP} />)}
-        <path d="M70 1142 h198 l10 12 h-218 z" fill="#1d1a3c" />
-        {can(276, "#a4f03a", 1)}{can(322, "#c08bff", 2)}
-        <g transform="rotate(90 190 1160)"><rect x="176" y="1118" width="34" height="70" rx="7" fill="#a4f03a" /><rect x="176" y="1118" width="34" height="9" rx="4" fill="#d9d6ee" /></g>
+        {shade(170, 1150, 120, 10)}
+        <path d="M84 1052 h172 a6 6 0 0 1 6 6 v84 h-184 v-84 a6 6 0 0 1 6 -6 z" fill="#17171f" /><rect x="88" y="1060" width="164" height="78" fill="#07100f" />
+        {candles.map((h, i) => <g key={i}><rect x={103 + i * 18} y={1128 - h - (i % 3) * 6 - 5} width="2" height={h + 10} fill={i % 3 === 1 ? "#ff5a4d" : "#2fd08a"} /><rect x={99 + i * 18} y={1128 - h - (i % 3) * 6} width="10" height={h} fill={i % 3 === 1 ? "#ff5a4d" : "#2fd08a"} /></g>)}
+        <path d="M88 1060 h164 v78 z" fill="#fff" opacity="0.05" />
+        <path d="M64 1142 h212 l14 14 h-240 z" fill="#2a2a36" /><path d="M50 1156 h240 v5 h-240 z" fill="#0d0d14" /><path d="M84 1145 h172 l6 7 h-184 z" fill="#111118" />
+        <ellipse cx="170" cy="1146" rx="90" ry="8" fill="#2fd08a" opacity="0.22" filter="url(#nk-b6)" />
+        {can(300, 1150, "#86d61f", 1)}{can(350, 1158, "#8a5be0", 2)}
+        {/* the third can, on its side */}
+        {shade(214, 1168, 46, 6)}
+        <g transform="translate(176 1140)"><rect width="78" height="30" rx="6" fill="#86d61f" /><rect width="78" height="30" rx="6" fill="url(#nk-fade)" opacity="0.7" /><rect y="4" width="78" height="5" fill="#fff" opacity="0.35" /><ellipse cx="77" cy="15" rx="5" ry="15" fill="#8e94a8" /><ellipse cx="78" cy="15" rx="2" ry="6" fill="#23242e" /></g>
+        {/* the keyboard, either side of him, and the mouse */}
+        {shade(540, 1164, 240, 8, 0.5)}
+        <path d="M330 1128 h420 l14 34 h-448 z" fill="#101018" /><path d="M316 1162 h448 v5 h-448 z" fill="#05050a" />
+        {[0, 1, 2].map((r) => Array.from({ length: 21 }, (_, i) => <rect key={`${r}-${i}`} x={340 + i * 19.4 - r * 3 + (r * i) * 0.3} y={1132 + r * 10} width={15 + r} height="6.5" rx="1.5" fill={`hsl(${(hue + i * 14 + r * 30) % 360} 85% ${52 - r * 4}%)`} opacity="0.85" />))}
+        <ellipse cx="540" cy="1146" rx="230" ry="14" fill={led} opacity="0.18" filter="url(#nk-b6)" />
         {/* cold noodles */}
-        <g transform="translate(672 1068)">
-          <path d="M0 0 h64 l-8 76 h-48 z" fill="#fff6e5" /><path d="M2 20 h60 l-3 24 h-54 z" fill="#e0433a" />
-          <path d="M22 4 L44 -46 M34 4 L62 -40" stroke="#c9a26b" strokeWidth="5" strokeLinecap="round" />
-          <path d={`M14 ${-10 - steam * 30} q10 -12 0 -24 q-10 -12 0 -24`} fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" opacity={0.35 * (1 - steam)} />
+        {shade(712, 1152, 34)}
+        <g transform="translate(676 1068)">
+          <path d="M26 6 L46 -48 M38 6 L66 -40" stroke="#b8925d" strokeWidth="5" strokeLinecap="round" />
+          <path d="M0 4 h68 l-9 78 h-50 z" fill="#ece6d8" /><path d="M2.4 24 h63 l-3 26 h-57 z" fill="#c5362e" /><path d="M0 4 h68 l-9 78 h-50 z" fill="url(#nk-cyl)" opacity="0.75" />
+          <ellipse cx="34" cy="4" rx="34" ry="6" fill="#d9d2c0" /><ellipse cx="34" cy="4" rx="29" ry="4" fill="#b08a3a" />
+          <path d={`M16 ${-12 - steam * 34} q12 -14 0 -28 q-12 -14 0 -28`} fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" opacity={0.3 * (1 - steam)} filter="url(#nk-b2)" />
         </g>
-        {/* the lava lamp, the waving cat, the duck */}
-        <g transform="translate(770 1010)">
-          <path d="M8 134 h52 l-8 -24 h-36 z" fill="#2a2660" /><path d="M16 110 L24 16 h20 l8 94 z" fill="#ff5fa2" opacity="0.5" />
-          <circle cx="34" cy={66 + blob * 26} r="11" fill="#ffd0e6" /><circle cx="36" cy={78 - blob * 22} r="7" fill="#ffd0e6" /><path d="M24 16 h20 l-4 -14 h-12 z" fill="#2a2660" />
+        {/* the lava lamp, and its light */}
+        <ellipse cx="804" cy="1090" rx="90" ry="90" fill="#ff4f9a" opacity="0.2" filter="url(#nk-b20)" />
+        {shade(804, 1150, 36)}
+        <g transform="translate(770 1012)">
+          <path d="M16 112 L24 16 h20 l8 96 z" fill="#ff4f9a" opacity="0.75" /><circle cx="34" cy={68 + blob * 26} r="11" fill="#ffd7ea" /><circle cx="36" cy={80 - blob * 22} r="7" fill="#ffd7ea" /><ellipse cx="34" cy="104" rx="14" ry="6" fill="#ffd7ea" />
+          <path d="M16 112 L24 16 h20 l8 96 z" fill="url(#nk-cyl)" opacity="0.6" />
+          <path d="M6 138 h56 l-10 -28 h-36 z" fill="#3a3b4c" /><path d="M6 138 h56 l-10 -28 h-36 z" fill="url(#nk-cyl)" /><path d="M24 16 h20 l-4 -16 h-12 z" fill="#3a3b4c" /><path d="M24 16 h20 l-4 -16 h-12 z" fill="url(#nk-cyl)" />
         </g>
-        <g transform="translate(846 1040)">
-          <ellipse cx="42" cy="78" rx="34" ry="30" fill="#fff" /><circle cx="42" cy="34" r="27" fill="#fff" />
-          <path d="M20 18 l4 -20 l14 12 z M64 18 l-4 -20 l-14 12 z" fill="#fff" /><path d="M24 14 l3 -9 l6 6 z M60 14 l-3 -9 l-6 6 z" fill="#ff8fa0" />
-          <path d="M30 32 q4 -5 8 0 M46 32 q4 -5 8 0" fill="none" stroke="#15132b" strokeWidth="3" strokeLinecap="round" /><path d="M38 42 q4 4 8 0" fill="none" stroke="#e0433a" strokeWidth="3" strokeLinecap="round" />
-          <rect x="26" y="56" width="32" height="8" rx="4" fill="#e0433a" /><circle cx="42" cy="68" r="6" fill="#ffb020" />
-          <g transform={`rotate(${wave} 68 62)`}><rect x="60" y="20" width="17" height="46" rx="8" fill="#fff" /><circle cx="68" cy="22" r="11" fill="#fff" /></g>
+        {/* the waving cat */}
+        {shade(888, 1152, 42)}
+        <g transform="translate(846 1042)">
+          <ellipse cx="42" cy="78" rx="34" ry="30" fill="#f1efe9" /><circle cx="42" cy="34" r="27" fill="#f1efe9" />
+          <path d="M20 18 l4 -20 l14 12 z M64 18 l-4 -20 l-14 12 z" fill="#f1efe9" /><path d="M24 14 l3 -9 l6 6 z M60 14 l-3 -9 l-6 6 z" fill="#e0707f" />
+          <ellipse cx="42" cy="78" rx="34" ry="30" fill="url(#nk-ball)" opacity="0.6" /><circle cx="42" cy="34" r="27" fill="url(#nk-ball)" opacity="0.6" />
+          <path d="M30 32 q4 -5 8 0 M46 32 q4 -5 8 0" fill="none" stroke="#15132b" strokeWidth="3" strokeLinecap="round" /><path d="M38 42 q4 4 8 0" fill="none" stroke="#c5362e" strokeWidth="3" strokeLinecap="round" />
+          <rect x="24" y="56" width="36" height="8" rx="4" fill="#c5362e" /><circle cx="42" cy="68" r="7" fill="#d9a520" /><circle cx="40" cy="66" r="2.5" fill="#fff2b0" />
+          <g transform={`rotate(${wave} 68 62)`}><rect x="60" y="20" width="17" height="46" rx="8" fill="#f1efe9" /><circle cx="68" cy="22" r="11" fill="#f1efe9" /><rect x="60" y="20" width="17" height="46" rx="8" fill="url(#nk-cyl)" opacity="0.35" /></g>
         </g>
-        <g transform="translate(948 1096)">
-          <ellipse cx="34" cy="38" rx="32" ry="20" fill="#ffd23f" /><circle cx="50" cy="16" r="17" fill="#ffd23f" /><path d="M64 14 l18 6 l-18 6 z" fill="#ff8a3d" /><circle cx="54" cy="12" r="3.5" fill="#15132b" />
+        {/* the duck */}
+        {shade(984, 1158, 36, 7)}
+        <g transform="translate(950 1102)">
+          <ellipse cx="34" cy="38" rx="32" ry="20" fill="#f2c21d" /><circle cx="50" cy="16" r="17" fill="#f2c21d" /><ellipse cx="34" cy="38" rx="32" ry="20" fill="url(#nk-ball)" opacity="0.7" /><circle cx="50" cy="16" r="17" fill="url(#nk-ball)" opacity="0.7" />
+          <path d="M64 13 q14 2 20 7 q-8 6 -20 5 z" fill="#e8742a" /><circle cx="55" cy="11" r="3.5" fill="#15132b" /><circle cx="56" cy="10" r="1.2" fill="#fff" />
         </g>
         {/* Nico, from behind, in his chair */}
         <g transform={`translate(0 ${bob})`}>
-          <path d="M318 1920 V1470 C318 1330 410 1276 540 1276 C670 1276 762 1330 762 1470 V1920 Z" fill={TEAL} />
-          <rect x="492" y="1236" width="96" height="70" rx="30" fill={SKIN2} />
+          <path d="M306 1920 V1480 C306 1340 404 1280 540 1280 C676 1280 774 1340 774 1480 V1920 Z" fill="url(#nk-hood)" />
+          <path d="M306 1920 V1480 C306 1340 404 1280 540 1280 C676 1280 774 1340 774 1480" fill="none" stroke="#bfe0ff" strokeWidth="5" opacity="0.35" filter="url(#nk-b2)" />
+          <path d="M420 1326 C450 1262 630 1262 660 1326 C640 1372 440 1372 420 1326 Z" fill="#1d7a6d" /><path d="M420 1326 C450 1262 630 1262 660 1326" fill="none" stroke="#8fe6d8" strokeWidth="4" opacity="0.5" />
+          <path d="M360 1420 q20 40 10 110 M720 1420 q-20 40 -10 110" fill="none" stroke="#0a2f2b" strokeWidth="6" opacity="0.5" strokeLinecap="round" />
+          <rect x="496" y="1240" width="88" height="66" rx="28" fill="#c79670" /><rect x="496" y="1262" width="88" height="44" rx="20" fill="#000" opacity="0.3" />
           <g transform={`rotate(${sway} 540 1290)`}>
-            <circle cx="436" cy="1188" r="19" fill={SKIN2} /><circle cx="644" cy="1188" r="19" fill={SKIN2} />
-            <ellipse cx="540" cy="1172" rx="102" ry="108" fill={HAIR} />
-            <path d="M528 1070 C534 1036 566 1028 586 1042 C568 1048 560 1060 558 1076 Z" fill={HAIR} />
-            <path d="M462 1104 Q540 1060 618 1104" fill="none" stroke="#8fb8ff" strokeWidth="5" strokeLinecap="round" opacity="0.4" />
-            <path d="M430 1176 C430 1030 650 1030 650 1176" fill="none" stroke="#0b0920" strokeWidth="16" strokeLinecap="round" />
-            <rect x="410" y="1140" width="38" height="92" rx="16" fill="#0b0920" /><rect x="632" y="1140" width="38" height="92" rx="16" fill="#0b0920" />
-            <circle cx="429" cy="1186" r="6" fill={led} /><circle cx="651" cy="1186" r="6" fill={led} />
+            <ellipse cx="437" cy="1190" rx="17" ry="22" fill="#d6a47c" /><ellipse cx="643" cy="1190" rx="17" ry="22" fill="#d6a47c" />
+            <ellipse cx="540" cy="1172" rx="102" ry="108" fill="url(#nk-hair)" />
+            <path d="M528 1070 C534 1036 566 1028 586 1042 C568 1048 560 1060 558 1076 Z" fill="#3a2924" />
+            {Array.from({ length: 13 }, (_, i) => <path key={i} d={`M${540 + (i - 6) * 4} 1078 Q${540 + (i - 6) * 19} 1170 ${540 + (i - 6) * 14} 1272`} fill="none" stroke={i % 2 ? "#0e0908" : "#7a5c50"} strokeWidth="2.5" opacity="0.4" />)}
+            <path d="M452 1124 Q540 1050 628 1124" fill="none" stroke="#b9d4ff" strokeWidth="7" strokeLinecap="round" opacity="0.55" filter="url(#nk-b2)" />
+            <path d="M430 1176 C430 1026 650 1026 650 1176" fill="none" stroke="#08080d" strokeWidth="20" strokeLinecap="round" /><path d="M434 1160 C440 1034 640 1034 646 1160" fill="none" stroke="#565869" strokeWidth="3" opacity="0.8" />
+            {[406, 630].map((x) => <g key={x}><rect x={x} y="1134" width="44" height="100" rx="20" fill="#0b0b12" /><rect x={x} y="1134" width="44" height="100" rx="20" fill="url(#nk-cyl)" opacity="0.7" /><rect x={x + 14} y="1150" width="16" height="68" rx="8" fill="#1c1c28" />
+              <circle cx={x + 22} cy="1184" r="5" fill={led} /><circle cx={x + 22} cy="1184" r="14" fill={led} opacity="0.35" filter="url(#nk-b6)" /></g>)}
           </g>
         </g>
-        <rect x="372" y="1330" width="336" height="590" rx="70" fill="#1b1838" /><rect x="372" y="1330" width="336" height="590" rx="70" fill="none" stroke="#0b0920" strokeWidth="8" />
-        <rect x="430" y="1330" width="18" height="590" fill="#e0433a" /><rect x="632" y="1330" width="18" height="590" fill="#e0433a" />
+        {/* the chair */}
+        <path d="M388 1920 V1420 C388 1350 440 1326 540 1326 C640 1326 692 1350 692 1420 V1920 Z" fill="url(#nk-chair)" />
+        <path d="M430 1340 V1920 M650 1340 V1920" stroke="#b4261f" strokeWidth="20" /><path d="M430 1340 V1920 M650 1340 V1920" stroke="#000" strokeWidth="20" opacity="0.25" />
+        <path d="M444 1344 V1920 M636 1344 V1920" stroke="#d8d8e6" strokeWidth="1.5" strokeDasharray="7 6" opacity="0.35" />
+        <path d="M392 1410 C392 1350 444 1330 540 1330 C636 1330 688 1350 688 1410" fill="none" stroke="#9fb6e6" strokeWidth="3" opacity="0.4" />
+        <rect y="1500" width="1080" height="420" fill="url(#nk-fade)" />
+        <rect width="1080" height="1920" fill="url(#nk-vig)" />
       </svg>
+      <div className="grain" />
       <div className="over">
         <header className="hud">
           <div className="day"><small>DÍA</small><b>{day}</b></div>
@@ -142,7 +211,7 @@ export const Frame: React.FC<{ day: number; purse: Purse; title?: React.ReactNod
         <div className="cam"><Nico x={12} y={8} size={170} mood={mood} look={look} /><small><i style={{ opacity: film % 1.2 < 0.7 ? 1 : 0.25 }} />Cam</small></div>
         <p className="brandline">The Market Hub · <b>Nico y la caída</b></p>
         {title && <h1>{title}</h1>}
-        <div className="mon">{children}{src && <p className="src">{src}</p>}</div>
+        <div className="mon">{children}{src && <p className="src">{src}</p>}<i className="glare" /></div>
         {captions && <Captions />}
       </div>
     </AbsoluteFill>

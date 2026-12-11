@@ -150,7 +150,11 @@ Remotion, `slides/<scene>.tsx`, with the series' own look: `remotion/src/series/
   face is in a webcam window beside the scoreboard. On the desk and the wall, the life of somebody
   who has decided to be a day trader: energy drinks, an old laptop with candles, cold noodles, a
   lava lamp, a waving cat, a rubber duck, a note that says "comprar pan", a diploma of a two-hour
-  trading course, the three air fryers still in their boxes. **The room changes with the story**:
+  trading course, the three air fryers still in their boxes. **It is drawn to look like a real place** (the owner, 2026-12-11: "Quiero que sea mucho más
+  realista el entorno"): light that comes from the monitor, the LED strip and the lava lamp, a
+  shadow under every object, materials (wood, metal, glass, cloth), far things a little out of
+  focus, grain and a dark edge. A new object is drawn the same way (`shade`, `nk-cyl`, `nk-ball` in
+  `Frame`), never flat. **The room changes with the story**:
   an odd detail a day is welcome (one more can, a new thing bought in the sales, something his
   brother-in-law left), drawn in `Frame` so it stays in later episodes.
 - `Frame day={n} purse={{ worth: "1.043 €", note: "+4,3 %", tone: "g" }} mood="wow" title={...}
