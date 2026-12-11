@@ -494,7 +494,7 @@ def _reelvotes(args, channel) -> int:
     found = instagram.comments(json.loads(reel.published.read_text(encoding="utf-8"))["id"])
     count = instagram.votes(found) | {"read_utc": datetime.now(timezone.utc).isoformat(timespec="seconds")}
     (reel.path / "votes.json").write_text(json.dumps(count, indent=2) + "\n", encoding="utf-8", newline="\n")
-    print(f"{reel.name}: A {count['A']}, B {count['B']}, of {count['comments']} comments; "
+    print(f"{reel.name}: " + ", ".join(f"{letter} {count[letter]}" for letter in instagram.LETTERS) + f", of {count['comments']} comments; "
           + (f"{count['winner']} wins" if count["winner"] else "no winner (a tie, or no votes)"))
     for comment in found:
         if not instagram.vote(comment.get("text", "")):

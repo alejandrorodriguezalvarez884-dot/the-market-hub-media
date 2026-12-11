@@ -81,3 +81,12 @@
 .nk .phone .msg { background: #dff7c8; border-radius: 6px 24px 24px 24px; padding: 14px 18px; margin-bottom: 14px; max-width: 96%; }
 .nk .phone .msg p { font-weight: 800; font-size: 34px; line-height: 1.08; letter-spacing: -0.02em; }
 .nk .phone .msg small { display: block; margin-top: 6px; font-family: var(--mono); font-weight: 700; font-size: 18px; letter-spacing: 0.04em; color: #b3372a; }
+
+/* Three or four answers, in a grid of small cards. */
+.nk .opt.sm { width: 418px; height: 286px; padding: 20px 22px; }
+.nk .opt.sm .letter { left: 18px; top: 18px; width: 70px; height: 70px; line-height: 62px; font-size: 44px; border-width: 5px; }
+.nk .opt.sm h2 { margin: 0 0 0 86px; min-height: 70px; font-size: 38px; display: flex; align-items: center; gap: 10px; }
+.nk .opt.sm p { margin-top: 10px; font-size: 25px; min-height: 60px; }
+.nk .opt.sm .fig { margin-top: 10px; padding-top: 10px; }
+.nk .opt.sm .fig b { font-size: 50px; }
+.nk .opt.c .letter { background: #7ee0a8; } .nk .opt.d .letter { background: #ff9fc0; }

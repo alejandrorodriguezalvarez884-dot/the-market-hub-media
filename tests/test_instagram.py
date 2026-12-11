@@ -268,8 +268,8 @@ def test_a_reel_may_bring_its_own_cover_picture(short, tmp_path):
 
 
 def test_a_comment_votes_only_when_it_clearly_says_a_or_b():
-    assert [instagram.vote(text) for text in ("A", "b!!", "Opción B", "la a, sin duda", "Yo creo que B", "A.")] == ["A", "B", "B", "A", "B", "A"]
-    assert [instagram.vote(text) for text in ("A mí me parece arriesgado", "Buen vídeo", "", "abc")] == ["", "", "", ""]
+    assert [instagram.vote(text) for text in ("A", "b!!", "Opción B", "la a, sin duda", "Yo creo que B", "A.", "c", "Voto D", "La C sin dudarlo")] == ["A", "B", "B", "A", "B", "A", "C", "D", "C"]
+    assert [instagram.vote(text) for text in ("A mí me parece arriesgado", "Buen vídeo", "", "abc", "de acuerdo contigo")] == ["", "", "", "", ""]
 
 
 def test_a_vote_counts_once_an_account_its_latest_and_keeps_no_names():
@@ -280,7 +280,7 @@ def test_a_vote_counts_once_an_account_its_latest_and_keeps_no_names():
         {"username": "eva", "text": "b", "timestamp": "2026-12-11T16:06:00+0000"},
         {"username": "max", "text": "Qué buena serie", "timestamp": "2026-12-11T16:07:00+0000"},
     ]
-    assert instagram.votes(found) == {"A": 1, "B": 2, "comments": 5, "winner": "B"}
+    assert instagram.votes(found) == {"A": 1, "B": 2, "C": 0, "D": 0, "comments": 5, "winner": "B"}
     assert instagram.votes(found[1:3])["winner"] == "A"
     assert instagram.votes([])["winner"] == "" and instagram.votes(found[2:4])["winner"] == ""
 

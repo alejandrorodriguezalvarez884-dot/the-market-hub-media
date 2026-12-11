@@ -4,6 +4,11 @@
   "currency": "EUR",
   "salary_month": 2000.0,
   "saves_month": "about 1,000 euros; it varies with his month (said in the episode, with its everyday reason)",
+  "daily_cash": {
+    "amount": 100.0,
+    "from": "2026-12-14",
+    "note": "every day Wall Street trades he has 100 euros more to buy with: into what he holds, split, or something new (the owner, 2026-12-11)"
+  },
   "put_in": 1000.0,
   "cash": 1000.0,
   "positions": [],
@@ -20,15 +25,23 @@
       "learned": "A fall of 47.5 % needs a rise of 90.5 % to be undone; half price does not say whether something is cheap.",
       "decision": {
         "question": "His first trade: what does he buy today?",
+        "price": "the open of 2026-12-11 (the first bar of that session, Yahoo Finance)",
         "A": {
-          "says": "Los 1.000 euros a Nvidia, como dice el cuñado",
+          "says": "Nvidia, como dice el cuñado",
           "does": "buy NVDA with all the cash"
         },
         "B": {
+          "says": "CoreWeave",
+          "does": "buy CRWV with all the cash"
+        },
+        "C": {
+          "says": "Un fondo con las empresas de chips",
+          "does": "buy SMH with all the cash"
+        },
+        "D": {
           "says": "Un fondo con las cien empresas del Nasdaq",
           "does": "buy QQQ with all the cash"
-        },
-        "price": "the open of 2026-12-11 (the first bar of that session, Yahoo Finance)"
+        }
       },
       "votes": null,
       "done": null

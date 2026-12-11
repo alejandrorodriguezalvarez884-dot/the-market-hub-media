@@ -6,11 +6,13 @@ Nico sabe de bolsa lo justo: que existe. Su cuñado le ha escrito que Wall Stree
 ▼ Nasdaq 100: −16,8 % desde su máximo del 6 de octubre
 ▼ Nvidia: −47,5 %, de 239,24 a 125,57 dólares. Para volver a su máximo tendría que subir un 90,5 %
 
-Operación 1. Comenta A o B:
-A · Los 1.000 euros a Nvidia, como dice el cuñado
-B · Un fondo con las cien empresas del Nasdaq
+Operación 1. Comenta A, B, C o D:
+A · Nvidia, como dice el cuñado (−47,5 % desde su máximo de 12 meses)
+B · CoreWeave, que alquila chips de IA (−68,2 %)
+C · Un fondo con las empresas de chips (−38,2 %)
+D · Un fondo con las cien empresas del Nasdaq (−16,8 %)
 
-Lo más votado es lo que Nico compra hoy, al precio de la apertura de Wall Street. El lunes, día 2: cómo le ha ido.
+Lo más votado es lo que Nico compra hoy, al precio de la apertura de Wall Street. Desde el lunes tendrá 100 euros más cada día. ¿Otra idea? Escríbela en comentarios. El lunes, día 2: cómo le ha ido.
 
 Fuentes: Yahoo Finance, cierres del jueves 10 de diciembre de 2026.
 

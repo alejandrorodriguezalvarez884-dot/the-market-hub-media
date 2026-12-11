@@ -125,36 +125,37 @@ def comments(media: str, key: str | None = None, call: Call = _call) -> list[dic
             return found
 
 
-# A vote in the comments of an episode of "Nico y la caída" (skill nico-reel): "A", "b!", "Opción B",
-# "la A", or a B standing alone anywhere ("yo creo que B"). An "a" inside a sentence is the Spanish
-# preposition, not a vote.
-_SAID = re.compile(r"\b(?:opci[oó]n|la|voto|letra|team)\s+([ab])\b", re.I)
-_ALONE = re.compile(r"^\W*([ab])(?:\W*$|\s*[^\w\s])", re.I)
-_B = re.compile(r"\bb\b", re.I)
+# A vote in the comments of an episode of "Nico y la caída" (skill nico-reel), which gives two to four
+# answers: "A", "b!", "Opción C", "la D", or a capital B, C or D standing alone anywhere ("yo creo que
+# B"). An "a" inside a sentence is the Spanish preposition, not a vote.
+_SAID = re.compile(r"\b(?:opci[oó]n|la|voto|letra|team)\s+([a-d])\b", re.I)
+_ALONE = re.compile(r"^\W*([a-d])(?:\W*$|\s*[^\w\s])", re.I)
+_CAPITAL = re.compile(r"(?<!\w)([BCD])(?!\w)")
+LETTERS = "ABCD"
 
 
 def vote(text: str) -> str:
-    """The answer a comment votes for, "A" or "B"; "" when it does not clearly vote."""
+    """The answer a comment votes for, "A" to "D"; "" when it does not clearly vote."""
     text = (text or "").strip()
-    for found in (_SAID.search(text), _ALONE.match(text)):
+    for found in (_SAID.search(text), _ALONE.match(text), _CAPITAL.search(text)):
         if found:
             return found.group(1).upper()
-    return "B" if _B.search(text) else ""
+    return ""
 
 
 def votes(found: list[dict]) -> dict:
-    """The count of an episode's vote: one vote an account, its latest comment that votes (Instagram
-    lists the newest first). No names are kept."""
+    """The count of an episode's vote: one vote an account, its latest comment that votes. No names
+    are kept."""
     cast: dict[str, str] = {}
     for comment in sorted(found, key=lambda c: c.get("timestamp", ""), reverse=True):
         choice = vote(comment.get("text", ""))
         who = comment.get("username") or comment.get("id", "")
         if choice and who not in cast:
             cast[who] = choice
-    count = {letter: sum(1 for c in cast.values() if c == letter) for letter in "AB"}
+    count = {letter: sum(1 for c in cast.values() if c == letter) for letter in LETTERS}
     lead = max(count.values())
     winners = [letter for letter, n in count.items() if n == lead]
-    return {"A": count["A"], "B": count["B"], "comments": len(found), "winner": winners[0] if lead and len(winners) == 1 else ""}
+    return count | {"comments": len(found), "winner": winners[0] if lead and len(winners) == 1 else ""}
 
 
 def hashtags(tags: list[str]) -> str:

@@ -23,10 +23,7 @@ do, and say what you decided. Everything in `CLAUDE.md` holds. Work from the roo
   he heard that Wall Street fell and that AI stocks fell most, and he wants to make the most of it.
 - **His money is an everyday person's** (the owner, 2026-12-11: "dale más realismo. Nico ahorra
   1000€ al mes y gana 2000€. Aunque lo que ahorra puede ir variando"): he earns **2,000 euros a
-  month** and saves **about 1,000**. He started on 2026-12-11 with December's 1,000. On the first
-  day Wall Street trades each month, that month's saving comes in: about 1,000, more or less by
-  what his month was like (the car, a wedding, a quiet month), with its reason said in a line;
-  between 400 and 1,300. Write it in `state.json` (`put_in` and `cash` go up).
+  month** and saves **about 1,000**. He started on 2026-12-11 with December's 1,000. What comes in after that is the 100 euros a day, below.
 - **Nothing is said about the money not being real** (the owner, 2026-12-11: "No pongas lo del
   dinero de papel. Quiero que sea más mundano"): no "en papel", "de mentira", "ficticia" or
   "simulada" on screen or in the narration. Nico is a character, like any in a series, and the
@@ -43,8 +40,19 @@ do, and say what you decided. Everything in `CLAUDE.md` holds. Work from the roo
 - **Nico is a day trader, and trades every day** (the owner, 2026-12-11: "Para darle más emoción
   Nico es un trader diario y cada día hace movimientos. Hoy se decide lo que compra hoy en la
   apertura"). He decided it himself on day 1. Every episode asks for **one trade, voted in the
-  comments**, two answers, A and B: buy this or that, sell or hold on, swap one thing for another,
-  take the gain or let it run. **The most voted is done at the price of the open of the day it was
+  comments**, with **three or four answers, A to D** (the owner, 2026-12-11: "que haya más opciones
+  como la etf de semis u otras acciones"): single stocks and funds, the wild one and the calm one.
+  **From day 2 on, the last answer is always to hold or to sell everything** ("una que siempre sea
+  mantener o vender todo"): "no tocar nada" (today's 100 euros stay in cash) or "venderlo todo",
+  whichever the day calls for; day 1 had neither, he owned nothing.
+- **Every day Wall Street trades he has 100 euros more to buy with**, from 2026-12-14 (the owner:
+  "cada día recibe 100€ para comprar, pueden ir a repartir entre lo que tiene o a otras"): the
+  answers say where today's 100 go (more of what he holds, split among it, something new), and
+  `put_in` and `cash` go up by 100 each day in `state.json`. The monthly saving of about 1,000 is
+  what he started with; it is not added again on top of the daily 100.
+- **Ask for comments, not only letters** ("pedir también en comentarios que comenten"): the vote
+  scene invites an idea ("¿otra idea? escríbela"). A sensible idea read in the comments may be one
+  of the next day's answers, said as "lo pedisteis en comentarios", never with a name. **The most voted is done at the price of the open of the day it was
   asked**: Wall Street opens at 15:30 in Madrid, the episode goes up half an hour later, and the
   next episode counts the vote, writes the trade at that open (the first 5-minute bar of that
   session in `make reeldata`, Yahoo Finance) and tells how it has gone since. So every episode has
@@ -81,8 +89,7 @@ uv sync
 make reelvotes REEL=<the last episode's folder>
 ```
 
-It reads the comments of that reel (it only reads) and prints the count: one vote an account, its
-latest comment that clearly says A or B, and the comments it did not count. Read those: a comment
+It reads the comments of that reel (it only reads) and prints the count, A to D: one vote an account, its latest comment that clearly says a letter, and the comments it did not count. Read those: a comment
 that plainly votes in other words ("la primera", "todo a Nvidia") counts, by your judgement; say
 in the report how many you added. Never reply, like or message anyone.
 
@@ -123,14 +130,13 @@ now (the day's market coverage, the company's release or filing, the agency of a
 2. **What happened** to what he holds, and why, with the cause from its source.
 3. **The chart**: real data, drawn as the voice says it.
 4. **Lo que Nico aún no sabe**: today's concept, in one picture.
-5. **The trade**: "Opción A: ... Opción B: ...". Two things a real beginner would weigh today,
+5. **The trade**: "Opción A: ... Opción B: ... Opción C: ..." (three or four, the last one to hold or sell everything). Things a real beginner would weigh today,
    each with the fact behind it, neither favoured. Say them so each can be done tomorrow
    in one trade (or none: "esperar" is an answer).
-6. **The vote**: "Comenta A o B", that the most voted is what Nico does today, at the price of the open, and when the next episode tells it ("mañana", "el lunes").
+6. **The vote**: "Comenta A, B, C o D", an invitation to write another idea, that the most voted is what Nico does today, at the price of the open, and when the next episode tells it ("mañana", "el lunes").
 
 Spanish from Spain, spoken, short sentences, numbers as they are said. No stock phrases, no
-questions that answer themselves (`daily-reel`, step 3, "No AI slop"). Say "Opción A" and "Opción
-B" in full: the slides wait for those words.
+questions that answer themselves (`daily-reel`, step 3, "No AI slop"). Say "Opción A", "Opción B" and so on in full: the slides wait for those words.
 
 ## 5. The slides
 
@@ -143,7 +149,7 @@ Remotion, `slides/<scene>.tsx`, with the series' own look: `remotion/src/series/
 - `Nico` with his mood (`flat`, `wow`, `happy`, `think`, `doubt`), where he looks, his phone. He is
   in at least four scenes. A new mood or pose is added to `nico.tsx`, for every later episode.
 - `In say=...` (things that come in on a word), `Falls` (lines in % from a date, real closes),
-  `.phone` with `.news`, `.card`, `.tag`, `.opt` (the two answers, `.b` for the second), `.vote`,
+  `.phone` with `.news`, `.card`, `.tag`, `.opt` (two answers side by side; `.opt.sm` for three or four in a grid, with `.b`, `.c`, `.d`), `.vote`,
   `Logo`, `Me`.
 - Everything between 250 and 1450 px from the top and left of x = 930; the captions own 1300 to
   1440. A source line (`.src`) on every scene with a figure. 
@@ -152,7 +158,7 @@ Remotion, `slides/<scene>.tsx`, with the series' own look: `remotion/src/series/
 ## 6. Caption and X
 
 `caption.txt`: `NICO Y LA CAÍDA · DÍA <n>`; two lines of what happened; the figures with `▲`, `▼`
-or `·` and their time; the decision with its two answers ("Comenta A o B"); when the next episode
+or `·` and their time; the trade with its answers, one a line ("Comenta A, B, C o D"); when the next episode
 is; `Fuentes:`; then, each on its own line, `Nico y su cuñado son personajes de ficción.` (whoever is in the episode) and
 the notice of `channel.toml` (`[reel] disclaimer`); `themarkethub.app`; three to five hashtags.
 `x.txt`: two or three posts, as `daily-reel` step 5b says (no link, no domain).
