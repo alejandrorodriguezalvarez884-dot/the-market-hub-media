@@ -62,7 +62,7 @@
       },
       "votes": null,
       "done": null,
-      "status": "published by hand 2026-12-11 (Claude in Chrome), after the API's copy was deleted by the owner",
+      "status": "not published: twice up on 2026-12-11 and twice deleted by the owner; waits for the poll under its caption (Facebook Login, docs/reels.md 'Polls')",
       "poll": {
         "question": "¿Qué compra Nico hoy?",
         "options": {
@@ -72,8 +72,7 @@
           "D": "Fondo del Nasdaq 100"
         },
         "result": null
-      },
-      "published": "https://www.instagram.com/reel/Dgz0RlhhnUJ/"
+      }
     }
   ]
 }
