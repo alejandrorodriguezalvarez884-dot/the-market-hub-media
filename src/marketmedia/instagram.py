@@ -123,9 +123,13 @@ def token(call: Call = _call, now: Callable[[], float] = time.time) -> str:
 
 def facebook_token() -> str:
     """The token of the Facebook Page the account is linked to (or of its owner), which the owner
-    makes once and saves in .secrets/facebook-token.txt; in a cloud session, FACEBOOK_TOKEN_SECRET
-    names it in Secret Manager. A Page's token made from a long-lived one does not run out."""
+    makes once and saves in .secrets/facebook-token.txt; in a cloud session it is read from Secret Manager
+    (FACEBOOK_TOKEN_SECRET, or market-hub-facebook-token beside the Instagram one). A Page's token made from a long-lived one does not run out."""
     name = os.environ.get("FACEBOOK_TOKEN_SECRET", "").strip()
+    beside = os.environ.get("INSTAGRAM_TOKEN_SECRET", "").strip()
+    if not name and beside:
+        # A cloud session that was only told of the Instagram token: the Facebook one is its neighbour.
+        name = beside.rsplit("/", 1)[0] + "/market-hub-facebook-token"
     if name:
         from . import cloud
         return cloud.secret(name)[0]

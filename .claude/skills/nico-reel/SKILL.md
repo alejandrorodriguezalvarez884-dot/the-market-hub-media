@@ -1,6 +1,6 @@
 ---
 name: nico-reel
-description: An episode of "Nico y la caída", the daily series of Market Hub's Instagram account, in Spanish, that took the open reel's slot on 2026-12-11 - Nico knows nothing about the stock market, has heard it fell a lot, AI above all, and wants to make the most of it with his savings (he earns 2,000 euros a month and saves about 1,000); every weekday he takes one decision, voted A to D in the comments. Count yesterday's vote, write down what won, tell what happened and what he learns, ask today's decision, make the film and leave it ready: since 2026-12-11 the owner publishes each episode by hand, with its poll. Use it for the scheduled run at the open of Wall Street, and when the user asks for an episode ("haz el capítulo de Nico de hoy").
+description: An episode of "Nico y la caída", the daily series of Market Hub's Instagram account, in Spanish, that took the open reel's slot on 2026-12-11 - Nico knows nothing about the stock market, has heard it fell a lot, AI above all, and wants to make the most of it with his savings (he earns 2,000 euros a month and saves about 1,000); every weekday he takes one decision, voted A to D in the comments. Count yesterday's vote, write down what won, tell what happened and what he learns, ask today's decision, make the film and publish it with a poll under its caption (Instagram's API with Facebook Login). Use it for the scheduled run at the open of Wall Street, and when the user asks for an episode ("haz el capítulo de Nico de hoy").
 ---
 
 # An episode of "Nico y la caída"
@@ -86,29 +86,29 @@ do, and say what you decided. Everything in `CLAUDE.md` holds. Work from the roo
 
 ## Who publishes, and the poll
 
-**The routine makes the episode and does not publish it** (the owner, 2026-12-11: "Mantén la rutina
-pero lo crearemos nosotros luego. Así que la rutina que deje el vídeo en un sitio y que me mande un
-mensaje para que luego yo con Claude lo publique usando Claude in Chrome"). He wants the vote to be
-**a poll in the reel's comments**, and only Instagram's phone app makes one: the API's comments
-take text alone, and the web's comment box has text and emoji and nothing else (both checked
-2026-12-11). So:
+**The routine makes the episode and publishes it, with a poll under its caption** (the owner,
+2026-12-11, once the poll was seen working: "Ahora quiero que lo automatices ya desde el lunes, ya
+que se puede hacer por API"). The poll is Instagram's "caption add-on" (docs/reels.md, "Polls"):
+two to four answers, 25 characters each at most, attached when the reel is published and never
+after. Only the API with Facebook Login takes it, and the code goes that way by itself when the
+reel's folder has a `poll.json`:
 
-- **With nobody watching** (the cloud routine): make the film, `make reelstage` (the film goes to
-  the bucket and its address to `staged.json`; nothing is published, on Instagram or on X), commit,
-  push, and end with the report, which is the message he gets: the film's address, the caption's
-  file, and **the poll to make**, written out (its question and its three or four options, short:
-  an option is a few words). The routine has no connector and sends nothing anywhere else.
-- **With the owner, in a local session** ("publica el capítulo de Nico"): `git pull`; show him the
-  film (`reels/<folder>/build/reel.mp4` if it was made here, else fetch `staged.json`'s address into
-  the reel's `build/`); upload it with Claude in Chrome at instagram.com (Create, Post, the film,
-  the caption from `caption.txt`, share to Reels) after his yes; then
-  `make reelpublished REEL=<folder> URL=<the reel's address>`, which finds its id, tells the portal
-  and posts its thread on X. **The poll he adds himself, in the phone app**, and pins it: say its
-  question and options again. Commit and push `instagram.json`.
-- **The poll's result reaches the next episode through him**: the API does not read polls. When he
-  says it ("ganó la B, 41 votos"), write it in the last episode's `poll` in `state.json` (the
-  numbers he gives), commit and push. Letters written in the comments still count
-  (`make reelvotes`), added to the poll's numbers.
+```json
+{"options": ["Nvidia", "Nebius", "Fondo de chips", "Mantener"]}
+```
+
+- Its answers are the episode's answers, in the order A to D, named short (a name, not a sentence).
+- **The caption is the poll's question**: the line that asks ("Operación 4: ¿qué hace Nico hoy?
+  Vota en la encuesta:") is followed by the answers, one a line, A to D, so the letters of the
+  film and the names of the poll can be matched.
+- `make reelcheck` refuses a poll that Instagram would refuse. `make reelpost` publishes the reel
+  with it and says so if Instagram published the reel without its poll (then say it in the report;
+  the vote is the letters in the comments).
+- `make reelvotes` counts the poll's votes (Instagram gives each answer's share and the total) and
+  adds the letters written in the comments. No names are kept.
+- If publishing fails (the Facebook token, Instagram), do not try again: `make reelstage` leaves
+  the film in the bucket, unpublished, and the report says what Instagram answered. The owner then
+  publishes it in a local session (`make reelpost`) or by hand (`make reelpublished`).
 
 ## 1. Before anything
 
@@ -123,10 +123,9 @@ uv sync
 - **Is it done already?** Read `series/nico/state.json`: its last episode. If its folder has
   `staged.json` or `instagram.json` and its date is today, stop. If the folder exists with neither,
   a run stopped half way: take it up where it is. Today's episode is day `last + 1`.
-- **Was the last episode published?** If its folder has `staged.json` and no `instagram.json`, the
-  owner has not put it up: there was no vote, so make nothing new and say so in the report (the
-  story waits for him). The same when it is up but there is no vote at all, in `poll` or in the
-  comments, and it has been asked twice.
+- **Was the last episode published?** If its folder has `staged.json` and no `instagram.json`, it
+  never went up: there was no vote. Publish it now if it is still today's story (`make reelpost`);
+  if not, make nothing new and say so in the report.
 - **Times**: work out the gap between Madrid and New York today; never assume it.
 
 ## 2. Yesterday's vote, and what Nico does
@@ -135,7 +134,7 @@ uv sync
 make reelvotes REEL=<the last episode's folder>
 ```
 
-First read the last episode's `poll` in `state.json`: the result of the poll in the comments, as the owner gave it. Then this reads the comments of that reel (it only reads) and prints the count of the letters written there, A to D, to add to the poll's: one vote an account, its latest comment that clearly says a letter, and the comments it did not count. Read those: a comment
+It reads that reel's poll and its comments (it only reads) and prints the count, A to D, the poll's votes and the letters written in the comments together: one vote an account, its latest comment that clearly says a letter, and the comments it did not count. Read those: a comment
 that plainly votes in other words ("la primera", "todo a Nvidia") counts, by your judgement; say
 in the report how many you added. Never reply, like or message anyone.
 
@@ -183,7 +182,7 @@ now (the day's market coverage, the company's release or filing, the agency of a
 5. **The trade**: "Opción A: ... Opción B: ... Opción C: ..." (three or four, the last one to hold or sell everything). Things a real beginner would weigh today,
    each with the fact behind it, neither favoured. Say them so each can be done tomorrow
    in one trade (or none: "esperar" is an answer).
-6. **The vote**: "Vota en la encuesta de los comentarios", an invitation to write another idea, that the most voted is what Nico does today, at the price of the open, and when the next episode tells it ("mañana", "el lunes").
+6. **The vote**: "Vota en la encuesta" (it is under the caption, not in the comments), an invitation to write another idea, that the most voted is what Nico does today, at the price of the open, and when the next episode tells it ("mañana", "el lunes").
 
 Spanish from Spain, spoken, short sentences, numbers as they are said. No stock phrases, no
 questions that answer themselves (`daily-reel`, step 3, "No AI slop"). Say "Opción A", "Opción B" and so on in full: the slides wait for those words.
@@ -222,7 +221,7 @@ Remotion, `slides/<scene>.tsx`, with the series' own look: `remotion/src/series/
 ## 6. Caption and X
 
 `caption.txt`: `NICO Y LA CAÍDA · DÍA <n>`; two lines of what happened; the figures with `▲`, `▼`
-or `·` and their time; the trade with its answers, one a line ("Vota en la encuesta de los comentarios"); when the next episode
+or `·` and their time; the trade with its answers, one a line ("Vota en la encuesta:"), which is the poll's question; when the next episode
 is; `Fuentes:`; then, each on its own line, `Nico y su cuñado son personajes de ficción.` (whoever is in the episode) and
 the notice of `channel.toml` (`[reel] disclaimer`); `themarkethub.app`; three to five hashtags.
 `x.txt`: two or three posts, as `daily-reel` step 5b says (no link, no domain).
@@ -234,7 +233,7 @@ make reelcheck REEL=<folder>
 make film PIECE=reels/<folder> STILLS=1     # look at every still before paying for the voice
 make reel REEL=<folder>                     # the voice (about 950 characters of ElevenLabs) and the film
 make reelcheck REEL=<folder>
-make reelstage REEL=<folder>                # the film to the bucket, its address to staged.json: nothing is published
+make reelpost REEL=<folder>                 # with poll.json in the folder: the reel and its poll
 git add reels/<folder> series/nico/state.json
 git commit -m "Nico y la caída, day <n>: <what he did and what is asked>"
 git push
@@ -244,9 +243,9 @@ In the cloud the film takes ten minutes or more (the room has blurs and gradient
 timeout and wait for it. Look at every `build/short-frames/<scene>.png`: nothing cut, nothing over
 another thing, the figures right, the scoreboard the same in every scene. Add today's episode to `state.json` (its day, date, folder, what it told, what Nico learned, the decision with what each answer does) and rewrite `thread` before the commit.
 
-It is not published here (above, "Who publishes, and the poll"). If the bucket refuses, commit, push and say what it answered: the film can be made again from the folder.
+It goes up as soon as it is made (about 16:05), unless another reel went up less than two hours ago: then wait. If Instagram refuses, do not try again: `make reelstage`, commit, push and say what it answered.
 
-Report in a few lines, in Spanish, starting with "Capítulo <n> de Nico listo para publicar": the film's address in the bucket, the poll to make (question and options), then the reel's address once it is up, its length, the vote's count and what Nico
+Report in a few lines, in Spanish, the reel's address and whether its poll went up with it, its length, the vote's count and what Nico
 did, the portfolio, today's question, and anything you decided or could not check.
 
 ## Never
