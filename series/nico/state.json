@@ -62,8 +62,17 @@
       },
       "votes": null,
       "done": null,
-      "published": "https://www.instagram.com/reel/Dgzy-Vvh1I4/",
-      "published_at": "2026-12-11 14:06 Madrid"
+      "status": "staged 2026-12-11, not published: it went up by the API at 14:06 Madrid and the owner deleted it, to publish it by hand with a poll in the comments",
+      "poll": {
+        "question": "¿Qué compra Nico hoy?",
+        "options": {
+          "A": "Nvidia",
+          "B": "Nebius",
+          "C": "Fondo de chips",
+          "D": "Fondo del Nasdaq 100"
+        },
+        "result": null
+      }
     }
   ]
 }

@@ -27,6 +27,8 @@
     python -m marketmedia reelpost <reel>                publish it on Instagram, write it down, tell the portal, then on X
     python -m marketmedia reelx <reel>                   post its thread on X with the film (when reelpost could not)
     python -m marketmedia reelvotes <reel>               count the A/B vote in the comments of an episode of "Nico y la caída"
+    python -m marketmedia reelstage <reel>               leave a finished reel in the bucket, unpublished, for the owner to publish by hand
+    python -m marketmedia reelpublished <reel> <url>     write down a reel published by hand (its address on Instagram)
     python -m marketmedia reeldata <reel> <symbol>...     the series a daily reel's charts draw (5-minute bars and a year of closes), into its data/
     python -m marketmedia candles <reel> <symbol> <from> <to>   a chart-reading reel's daily candles, from Yahoo Finance, into its data/
 
@@ -502,6 +504,78 @@ def _reelvotes(args, channel) -> int:
     return 0
 
 
+def _reelstage(args, channel) -> int:
+    """Leave a finished reel where the owner can fetch it, without publishing it: the film in the
+    bucket, and its address in the reel's staged.json. For the reels he publishes by hand."""
+    import json
+    from datetime import datetime, timezone
+
+    reel = reels.find(args.reel)
+    channel = reels.voiced(reel, channel)
+    if reel.published.is_file():
+        print(f"{reel.name} is already on Instagram: {(reel.record() or {}).get('url')}")
+        return 1
+    found = reels.problems(reel, channel)
+    if found:
+        print(f"{reel.name} is not fit to publish:")
+        for problem in found:
+            print(f"  - {problem}")
+        return 1
+    newest = max(f.stat().st_mtime for f in [reel.script, *(reel.path / "slides").glob("*")])
+    if not reel.film().is_file() or reel.film().stat().st_mtime < newest:
+        print("The film is missing or older than its script or slides: run 'make reel' first.")
+        return 1
+    staged = reel.path / "staged.json"
+    before = json.loads(staged.read_text(encoding="utf-8")) if staged.is_file() else {}
+    if before.get("url"):
+        try:
+            instagram.unpark(before["url"])
+        except Exception as exc:  # noqa: BLE001 - an old copy left behind is not a reason to stop
+            print(f"  the earlier copy is still in the bucket ({type(exc).__name__}: {exc})")
+    address, _ = instagram.park(reel.film(), channel.instagram_bucket)
+    record = before | {"url": address, "staged_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                       "title": scripts.load(reel.script).title}
+    staged.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    print(f"Staged, not published: {address}")
+    print(f"  its caption: reels/{reel.name}/caption.txt")
+    return 0
+
+
+def _reelpublished(args, channel) -> int:
+    """Write down a reel the owner published by hand: find it on the account by its address, keep
+    its id (the vote's count reads it), take the staged film away, tell the portal and post its
+    thread on X."""
+    import json
+
+    reel = reels.find(args.reel)
+    code = instagram.code_of(args.url)
+    post = instagram.media(code)
+    staged = reel.path / "staged.json"
+    before = json.loads(staged.read_text(encoding="utf-8")) if staged.is_file() else {}
+    old = reel.record() or {}
+    record = {"id": post["id"], "url": post.get("permalink") or args.url, "uploaded_utc": post.get("timestamp", ""), "code": code,
+              "title": scripts.load(reel.script).title, "by": "hand"}
+    if before.get("x") or old.get("x"):
+        record["x"] = before.get("x") or old["x"]
+    reels.remember(reel, record)
+    if before.get("url"):
+        try:
+            instagram.unpark(before["url"])
+        except Exception as exc:  # noqa: BLE001
+            print(f"  the staged film is still in the bucket ({type(exc).__name__}: {exc})")
+    staged.unlink(missing_ok=True)
+    print(f"Reel: {record['url']}  (id {record['id']})")
+    try:
+        _posts(argparse.Namespace(to=None), channel)
+    except (Exception, SystemExit) as exc:  # noqa: BLE001
+        print(f"  the portal was not told of it ({type(exc).__name__}: {exc}): run 'make posts'")
+    try:
+        _reelx(argparse.Namespace(reel=reel.name, again=False), channel)
+    except (Exception, SystemExit) as exc:  # noqa: BLE001
+        print(f"  not on X ({type(exc).__name__}: {exc}): run 'make reelx REEL={reel.name}'")
+    return 0
+
+
 def _candles(args, channel) -> int:
     """Read a stock's or an index's daily candles from Yahoo Finance into a reel's data/."""
     reel = reels.find(args.reel)
@@ -642,6 +716,10 @@ def main(argv: list[str] | None = None) -> int:
     xing.add_argument("reel")
     xing.add_argument("--again", action="store_true")
     commands.add_parser("reelvotes").add_argument("reel")
+    commands.add_parser("reelstage").add_argument("reel")
+    done = commands.add_parser("reelpublished")
+    done.add_argument("reel")
+    done.add_argument("url")
     series_of = commands.add_parser("reeldata")
     series_of.add_argument("reel")
     series_of.add_argument("symbols", nargs="+", help="as Yahoo Finance writes them: ^GSPC ^NDX NVDA CL=F")
@@ -658,7 +736,7 @@ def main(argv: list[str] | None = None) -> int:
     run = {"new": _new, "status": _status, "check": _check, "frames": _frames, "voice": _voice, "render": _render,
            "kit": _kit, "published": _published, "auth": _auth, "upload": _upload, "instagram": _instagram,
            "story": _story, "carousel": _carousel, "posts": _posts, "xcheck": _xcheck, "xpost": _xpost, "xwho": _xwho, "xposted": _xposted, "xfront": _xfront,
-           "reelnew": _reelnew, "longnew": _longnew, "reelcheck": _reelcheck, "reel": _reel, "reelpost": _reelpost, "reelx": _reelx, "candles": _candles, "reeldata": _reeldata, "reelvotes": _reelvotes, "film": _film}[args.command]
+           "reelnew": _reelnew, "longnew": _longnew, "reelcheck": _reelcheck, "reel": _reel, "reelpost": _reelpost, "reelx": _reelx, "candles": _candles, "reeldata": _reeldata, "reelvotes": _reelvotes, "reelstage": _reelstage, "reelpublished": _reelpublished, "film": _film}[args.command]
     try:
         return run(args, channels.load())
     except (LookupError, ValueError, FileNotFoundError, PermissionError, RuntimeError, scripts.Invalid, xposts.Invalid) as exc:

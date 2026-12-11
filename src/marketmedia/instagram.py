@@ -217,6 +217,44 @@ def park(film: Path, bucket: str) -> tuple[str, Callable[[], None]]:
     return address, remove
 
 
+def unpark(address: str) -> None:
+    """Take away a film left in the bucket by `park` (a reel staged for the owner to publish by hand)."""
+    import google.auth
+    from google.auth.transport.requests import AuthorizedSession
+    credentials, _ = google.auth.default(scopes=["https://www.googleapis.com/auth/cloud-platform"],
+                                         quota_project_id=None if os.environ.get("GOOGLE_SERVICE_ACCOUNT_JSON")
+                                         else os.environ.get("GOOGLE_CLOUD_PROJECT") or None)
+    bucket, name = address.removeprefix("https://storage.googleapis.com/").split("/", 1)
+    gone = AuthorizedSession(credentials).delete(f"https://storage.googleapis.com/storage/v1/b/{bucket}/o/{name}", timeout=60)
+    if gone.status_code not in (204, 404):
+        raise RuntimeError(f"the bucket {bucket} answered {gone.status_code}")
+
+
+def code_of(address: str) -> str:
+    """The short code in a post's address: instagram.com/reel/<code>/ (or /reels/, or /p/)."""
+    found = re.search(r"instagram\.com/(?:[\w.]+/)?(?:reels?|p)/([\w-]+)", address)
+    if not found:
+        raise ValueError(f"{address!r} is not the address of a post on Instagram")
+    return found.group(1)
+
+
+def media(code: str, key: str | None = None, call: Call = _call) -> dict:
+    """The account's post with this short code, among its latest 200: its id, address and time.
+    For a reel the owner published by hand, which the API has to find before it can read its
+    comments. It only reads."""
+    key = key or token(call)
+    after = ""
+    for _ in range(4):
+        page = call("GET", "me/media", key, fields="id,permalink,shortcode,timestamp", limit=50, **({"after": after} if after else {}))
+        for post in page.get("data", []):
+            if post.get("shortcode") == code or f"/{code}/" in post.get("permalink", ""):
+                return post
+        after = page.get("paging", {}).get("cursors", {}).get("after", "")
+        if not page.get("data") or not after:
+            break
+    raise LookupError(f"the account has no post {code} among its latest")
+
+
 def _container(me: str, key: str, call: Call, wait: Callable[[float], None], **what) -> str:
     """Hand Instagram a film, a picture or a carousel and wait until it has read it whole.
     Returns the container's id, ready to publish."""

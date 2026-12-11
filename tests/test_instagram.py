@@ -295,3 +295,26 @@ def test_the_comments_of_a_post_are_read_page_by_page():
 
     assert [c["id"] for c in instagram.comments("180", key="k", call=call)] == ["1", "2"]
     assert asked == [("180/comments", None), ("180/comments", "x")]
+
+
+def test_the_code_in_a_posts_address():
+    assert instagram.code_of("https://www.instagram.com/reel/Dgzy-Vvh1I4/") == "Dgzy-Vvh1I4"
+    assert instagram.code_of("https://www.instagram.com/the_market_hub_app/reel/AbC_1/?x=1") == "AbC_1"
+    assert instagram.code_of("https://www.instagram.com/p/XyZ/") == "XyZ"
+    with pytest.raises(ValueError):
+        instagram.code_of("https://example.com/reel/abc/")
+
+
+def test_a_post_published_by_hand_is_found_by_its_code():
+    pages = [{"data": [{"id": "1", "shortcode": "aaa", "permalink": "https://www.instagram.com/reel/aaa/"}], "paging": {"cursors": {"after": "n"}}},
+             {"data": [{"id": "2", "permalink": "https://www.instagram.com/reel/bbb/", "timestamp": "t"}], "paging": {}}]
+    asked = []
+
+    def call(method, path, key, **params):
+        asked.append(params.get("after", ""))
+        return pages[len(asked) - 1]
+
+    assert instagram.media("bbb", key="k", call=call)["id"] == "2"
+    assert asked == ["", "n"]
+    with pytest.raises(LookupError):
+        instagram.media("zzz", key="k", call=lambda *a, **k: {"data": []})

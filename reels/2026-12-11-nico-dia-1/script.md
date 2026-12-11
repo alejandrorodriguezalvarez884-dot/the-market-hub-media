@@ -31,4 +31,4 @@ Primera operación. Opción A: Nvidia, como dice el cuñado. Opción B: Nebius, 
 
 ## 06-vote
 
-Decides tú: comenta A, B, C o D. Lo más votado es lo que Nico compra hoy, al precio de la apertura. Desde el lunes, cien euros más cada día. Si tienes otra idea, escríbela. Su cuñado ya ha votado. Dos veces.
+Decides tú: vota en la encuesta de los comentarios. Lo más votado es lo que Nico compra hoy, al precio de la apertura. Desde el lunes, cien euros más cada día. Si tienes otra idea, escríbela. Su cuñado ya ha votado. Dos veces.

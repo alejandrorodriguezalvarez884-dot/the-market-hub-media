@@ -1,4 +1,4 @@
-// The vote: the most voted answer in the comments is what Nico buys today, 11 Dec, at the price of Wall Street's open; the next
+// The vote, in the poll the owner pins in the comments from the app (the API cannot make one): the most voted answer is what Nico buys today, 11 Dec, at the price of Wall Street's open; the next
 // episode (Monday 14 Dec) tells it. From then on he has 100 euros more every market day, and one answer is always to hold or to
 // sell everything. Ideas written in the comments may become answers.
 import React from "react";
@@ -11,7 +11,7 @@ export default () => {
   const round = { width: 128, height: 128, lineHeight: "110px", fontSize: 82, borderWidth: 8 };
   const dots: [string, string, number][] = [["A", AMBER, -5], ["B", SKY, 5], ["C", "#7ee0a8", 4], ["D", "#ff9fc0", -4]];
   return (
-    <Frame day={1} purse={{ worth: "1.000 €", note: "sin invertir" }} mood="doubt" title={<>Decides tú: <span className="y">comenta A, B, C o D</span></>}>
+    <Frame day={1} purse={{ worth: "1.000 €", note: "sin invertir" }} mood="doubt" title={<>Vota en la <span className="y">encuesta de los comentarios</span></>}>
       {dots.map(([letter, color, turn], i) => (
         <div key={letter} className="vote" style={{ ...round, left: i * 142, top: 4, background: color, transform: `scale(${beat(i * 0.4)}) rotate(${turn}deg)` }}>{letter}</div>
       ))}

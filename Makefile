@@ -42,7 +42,7 @@
 
 SHELL := /bin/bash
 .DEFAULT_GOAL := help
-.PHONY: help install test new status check frames voice render kit published auth upload instagram story carousel posts xcheck xpost xwho xkeys xposted xfront elevenkey reelnew longnew reelcheck reel reelpost reelx reeldata reelvotes candles remotion film
+.PHONY: help install test new status check frames voice render kit published auth upload instagram story carousel posts xcheck xpost xwho xkeys xposted xfront elevenkey reelnew longnew reelcheck reel reelpost reelx reeldata reelvotes reelstage reelpublished candles remotion film
 
 # The Google Cloud project that pays for the narration.
 GCP_PROJECT ?= $(or $(GOOGLE_CLOUD_PROJECT),$(shell gcloud config get-value project 2>/dev/null))
@@ -158,6 +158,14 @@ reelpost: ## Publish REEL=... on Instagram, write it down and tell the portal (A
 reelx: ## Post the thread of REEL=... on X with its film (paid: about $0.015 a post), when reelpost could not
 	@[ -n "$(REEL)" ] || { echo 'Which one? make reelx REEL=2026-11-02-open'; exit 1; }
 	GOOGLE_CLOUD_PROJECT=$(GCP_PROJECT) $(RUN) reelx $(REEL)
+
+reelstage: ## Leave REEL=... in the bucket, unpublished, with its address in staged.json: for the reels the owner publishes by hand
+	@[ -n "$(REEL)" ] || { echo 'Which one? make reelstage REEL=2026-12-14-nico-dia-2'; exit 1; }
+	GOOGLE_CLOUD_PROJECT=$(GCP_PROJECT) $(RUN) reelstage $(REEL)
+
+reelpublished: ## Write down REEL=... published by hand at URL=https://www.instagram.com/reel/<code>/ (its id, the portal, its thread on X)
+	@[ -n "$(REEL)" ] && [ -n "$(URL)" ] || { echo 'make reelpublished REEL=<folder> URL=https://www.instagram.com/reel/<code>/'; exit 1; }
+	GOOGLE_CLOUD_PROJECT=$(GCP_PROJECT) $(RUN) reelpublished $(REEL) $(URL)
 
 reelvotes: ## Count the A/B vote in the comments of REEL=... (an episode of "Nico y la caída" that is up), into its votes.json: it only reads
 	@[ -n "$(REEL)" ] || { echo 'Which one? make reelvotes REEL=2026-12-11-nico-dia-1'; exit 1; }
