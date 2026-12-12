@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="grid">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · La semana</header>
+<main class="reel">
+<p class="kicker in">De dónde viene</p>
+<h1 class="small in">Diciembre, <span class="r">cuesta abajo</span></h1>
+<div class="card chartcard in">
+  <div class="chart-head"><span class="name">S&amp;P 500<small>Las últimas 10 sesiones · en %</small></span></div>
+  <div id="streak"></div>
+  <p class="note">Cierre de cada día frente al anterior · Yahoo Finance</p>
+</div>
+<span class="sticker red small pop" data-say="octubre">▼ 9,6 % bajo su máximo del 6 oct</span>
+<span class="sticker amber small tilt pop" data-say="ochenta">El peor inicio de diciembre desde 1980</span>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>reelStreak("#streak", { symbol: "^GSPC", day: "2026-12-11", days: 10, run: 5, label: "Esta semana", at: 0.1, run_say: "abajo" });</script>
+</body>
+</html>
