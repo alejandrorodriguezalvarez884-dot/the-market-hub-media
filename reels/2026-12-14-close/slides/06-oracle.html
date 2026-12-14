@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="tape">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Cierre</header>
+<main class="reel">
+<p class="kicker in">Tras el cierre · 22:05</p>
+<h1 class="small in"><span class="logo big"><img src="../../../theme/logos/oracle.svg" alt="Oracle"></span> Su nube de infraestructura: <span class="g">+146 %</span></h1>
+<div class="card in">
+  <div class="chart-head"><span class="name">Oracle, trimestre a 30 de noviembre<small>Frente al mismo trimestre de 2025 · en %</small></span></div>
+  <div id="bars"></div>
+  <p class="note">Oracle, resultados del 2.º trimestre fiscal de 2027</p>
+</div>
+<span class="sticker green small pop" data-say="contratos">42.000 M$ en contratos nuevos</span>
+<span class="sticker tag small tilt pop" data-say="Meta"><span class="logo"><img src="../../../theme/logos/google.svg" alt="Google"></span> <span class="logo"><img src="../../../theme/logos/meta.svg" alt="Meta"></span> entre los clientes</span>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>reelBars("#bars", { decimals: 0, rows: [["Infra. nube", 146, null, "nube"], ["Ingresos totales", 38, null, "Ingresa"], ["Software", -4, null, "Firma"]], hl: ["Infra. nube"] });</script>
+</body>
+</html>

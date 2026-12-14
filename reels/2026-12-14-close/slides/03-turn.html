@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="candles">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Cierre</header>
+<main class="reel">
+<p class="kicker in">El giro · hora de España</p>
+<h1 class="small in">Nvidia cae, <span class="y">Oracle aguanta</span></h1>
+<div class="card chartcard in">
+  <div class="chart-head"><span class="name">La sesión<small>Cada 5 minutos · en %</small></span></div>
+  <canvas class="chart tall"></canvas>
+  <p class="note">Frente al cierre del viernes 11 · Yahoo Finance</p>
+</div>
+<div class="duo">
+  <div class="side in" data-say="Nvidia"><small><span class="logo"><img src="../../../theme/logos/nvidia.svg" alt="Nvidia"></span> Nvidia</small><span class="fig r">▼ 3,1 %</span><p>123,62 $</p></div>
+  <div class="side up in" data-say="Oracle"><small><span class="logo"><img src="../../../theme/logos/oracle.svg" alt="Oracle"></span> Oracle</small><span class="fig g">▲ 1,5 %</span><p>98,61 $</p></div>
+</div>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>reelLine("canvas.chart", { span: "day", day: "2026-12-14", base: "Cierre del viernes",
+  series: [{ symbol: "ORCL", label: "Oracle", color: "amber" }, { symbol: "^GSPC", label: "S&P 500", color: "sky" }, { symbol: "NVDA", label: "Nvidia", color: "ink" }],
+  draw: [{ to: "17:30", at: 0.2, for: 2.5 }, { say: "Nvidia", for: 3 }],
+  marks: [{ type: "event", when: "17:30", say: "esfuma", label: "17:30" }] });</script>
+</body>
+</html>

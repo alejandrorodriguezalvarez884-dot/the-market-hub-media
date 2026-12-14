@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="grid">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Cierre</header>
+<main class="reel wide" style="right:110px">
+<p class="kicker in">Los sectores</p>
+<h1 class="small in">Suben <span class="y">dos de once</span></h1>
+<div id="map"></div>
+<p class="lead dim fade" data-say="tecnología" style="font-size:30px">Sectores del S&amp;P 500, al cierre · Market Hub (Yahoo Finance)</p>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>reelTiles("#map", { cols: 3, at: 0.2, rows: [["Eléctricas", 0.81], ["Consumo cíclico", 0.13], ["Inmobiliario", -0.08],
+  ["Consumo básico", -0.27], ["Salud", -0.61], ["Industria", -0.88], ["Energía", -0.90], ["Finanzas", -1.18],
+  ["Materiales", -1.55], ["Tecnología", -1.87], ["Comunicaciones", -1.91]] });</script>
+</body>
+</html>
