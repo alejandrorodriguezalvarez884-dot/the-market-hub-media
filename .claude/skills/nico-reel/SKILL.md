@@ -109,6 +109,17 @@ reel's folder has a `poll.json`:
 - If publishing fails (the Facebook token, Instagram), do not try again: `make reelstage` leaves
   the film in the bucket, unpublished, and the report says what Instagram answered. The owner then
   publishes it in a local session (`make reelpost`) or by hand (`make reelpublished`).
+- **Publishing a staged episode from another computer** (done so with day 2, 2026-12-14): its
+  `build/` is not in git, so do not run `make reel` again (it pays the voice twice). Bring the film
+  the routine left: `gcloud storage cp gs://<bucket>/<the name in staged.json's url>
+  reels/<folder>/build/reel.mp4`. Take the cover from the film where the first scene ends (look
+  at a few frames: the estimate `render.plan` gives without voice files is off) into
+  `build/short-frames/<first scene>.png`. Without `.secrets/facebook-token.txt`, set
+  `FACEBOOK_TOKEN_SECRET=projects/arctic-robot-474306-g3/secrets/market-hub-facebook-token`.
+  Then `make reelcheck` and `make reelpost` (the reel, its poll, the portal and X). `reelpost`
+  does not take the staged copy out of the bucket: `gcloud storage rm` it. Do not run
+  `make reelvotes` right after: it writes a 0-vote count into `state.json` and `ledger.md`;
+  the next day's routine counts the vote.
 
 ## 1. Before anything
 
