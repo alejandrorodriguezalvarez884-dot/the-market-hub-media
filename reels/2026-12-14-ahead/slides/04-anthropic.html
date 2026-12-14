@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="candles">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Próxima semana</header>
+<main class="reel">
+<p class="kicker in">Martes 15</p>
+<h1 class="small in"><span class="logo"><img src="../../../theme/logos/anthropic.svg" alt="Anthropic"></span> Anthropic <span class="y">se desbloquea</span></h1>
+<div class="card chartcard in">
+  <div class="chart-head"><span class="name">Anthropic<small>Cierre de cada día desde su salida a bolsa, en dólares</small></span></div>
+  <canvas class="chart low"></canvas>
+  <p class="note">Del 19 de noviembre al 11 de diciembre de 2026 · Yahoo Finance</p>
+</div>
+<div class="duo">
+  <div class="side in" data-say="trescientos"><small>Libres para venderse</small><span class="fig y">303 M</span><p>≈ 25 % de las que cotizan</p></div>
+  <div class="side up in" data-say="ciento"><small>Frente a su precio de salida</small><span class="fig g">▲ 46,6 %</span><p>83 $ → 121,64 $</p></div>
+</div>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>reelLine("canvas.chart", { series: [{ symbol: "ANT", label: "Anthropic", color: "amber" }], span: "daily", to: "2026-12-11", unit: "price",
+  draw: [{ at: 0.1, for: 2.5 }],
+  marks: [{ type: "level", value: 83, say: "ochenta", label: "Salida · 83 $" }] });</script>
+</body>
+</html>

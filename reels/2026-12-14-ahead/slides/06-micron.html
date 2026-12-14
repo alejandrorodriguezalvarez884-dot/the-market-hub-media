@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="tape">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Próxima semana</header>
+<main class="reel">
+<p class="kicker in">Jueves 17</p>
+<h1 class="small in"><span class="logo"><img src="../../../theme/logos/micron.svg" alt="Micron"></span> Micron, <span class="y">la memoria</span></h1>
+<div class="card in">
+  <p class="label">Distancia a su máximo del año · cierre del viernes 11</p>
+  <div id="bars"></div>
+  <p class="note">Yahoo Finance · Anthropic, desde su salida a bolsa</p>
+</div>
+<span class="sticker green small pop" data-say="siete">Viernes 11: Micron ▲ 6,6 %</span>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>reelBars("#bars", { hl: ["Micron"], rows: [
+  ["Oracle", -60.8, "oracle"], ["Nvidia", -46.7, "nvidia"], ["Micron", -37.6, "", "treinta"], ["S&P 500", -9.6], ["Anthropic", -3.5, "anthropic"]] });</script>
+</body>
+</html>

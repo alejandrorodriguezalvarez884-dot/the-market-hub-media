@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="city">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Próxima semana</header>
+<main class="reel">
+<p class="kicker in">Lunes 14 · tras el cierre</p>
+<h1 class="small in"><span class="logo"><img src="../../../theme/logos/oracle.svg" alt="Oracle"></span> Oracle, <span class="r">a examen</span></h1>
+<div class="card chartcard in">
+  <div class="chart-head"><span class="name">Oracle<small>Cierre de cada día, en dólares</small></span></div>
+  <canvas class="chart"></canvas>
+  <p class="note">Del 1 de mayo al 11 de diciembre de 2026 · Yahoo Finance</p>
+</div>
+<span class="sticker red small pop" data-say="sesenta">▼ 60,8 % desde el 1 de junio</span>
+<span class="sticker amber small tilt pop" data-say="pendientes">664.000 M$ en contratos pendientes</span>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>reelLine("canvas.chart", { series: [{ symbol: "ORCL", label: "Oracle", color: "amber" }], span: "daily", from: "2026-05-01", to: "2026-12-11", unit: "price",
+  draw: [{ at: 0.1, for: 3 }],
+  marks: [{ type: "event", when: "2026-06-01", say: "junio", label: "1 jun · 248,15 $" }, { type: "event", when: "2026-12-11", say: "sesenta", label: "11 dic · 97,18 $" }] });</script>
+</body>
+</html>
