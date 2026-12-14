@@ -15,8 +15,24 @@ Reel: https://www.instagram.com/reel/Dgz2YijChAf/
 | D | Un fondo con las cien empresas del Nasdaq | buy QQQ with all the cash | 35 | 0 | 35 |
 
 Votación leída el 2026-12-11T18:58:28+00:00 (UTC): 111 votos en la encuesta, 1 comentarios leídos. Gana A.
+Lo que hizo Nico: {"answer": "A", "what": "bought NVDA with all the cash (1,000 euros = 1,080.40 dollars)", "units": 8.593, "price_usd": 125.73, "eurusd": 1.0804, "read_at": "2026-12-14T14:46:45Z (Yahoo Finance, first 5-minute bar of 2026-12-11, 14:30 UTC; make reeldata in reels/2026-12-14-nico-dia-2/data/series.js)", "note": "the poll could not be read again on 2026-12-14 (the cloud session had no access to the Facebook token); the count is the one make reelvotes read on 2026-12-11 at 18:58 UTC"}
+
+## Día 2 · 2026-12-14
+
+Pregunta: Operation 2: what does Nico do today with his 100 euros?
+Reel: sin publicar
+
+| | Respuesta | Qué haría Nico | Encuesta | Comentarios | Total |
+|---|---|---|---|---|---|
+| A | Más Nvidia | buy NVDA with today's 100 euros |  |  |  |
+| B | Oracle, que presenta resultados esta noche | buy ORCL with today's 100 euros |  |  |  |
+| C | Fondo del Nasdaq 100, el segundo más votado el viernes | buy QQQ with today's 100 euros |  |  |  |
+| D | No tocar nada | no trade: the 100 euros stay in cash |  |  |  |
+
+Votación: aún sin contar.
 
 ## Cómo está hoy
 
-- Puesto de su bolsillo: 1.000,00 €
-- Sin invertir: 1.000,00 €
+- Puesto de su bolsillo: 1.100,00 €
+- Sin invertir: 100,00 €
+- {"symbol": "NVDA", "name": "Nvidia", "units": 8.593, "price_usd": 125.73, "eurusd": 1.0804, "cost_eur": 1000.0, "bought": "2026-12-11 (open)"}

@@ -9,28 +9,40 @@
     "from": "2026-12-14",
     "note": "every day Wall Street trades he has 100 euros more to buy with: into what he holds, split, or something new (the owner, 2026-12-11)"
   },
-  "put_in": 1000.0,
-  "cash": 1000.0,
-  "positions": [],
+  "put_in": 1100.0,
+  "cash": 100.0,
+  "positions": [
+    {
+      "symbol": "NVDA",
+      "name": "Nvidia",
+      "units": 8.593,
+      "price_usd": 125.73,
+      "eurusd": 1.0804,
+      "cost_eur": 1000.0,
+      "bought": "2026-12-11 (open)"
+    }
+  ],
   "cast": {
     "Nico": "knows nothing about the stock market; earns 2,000 euros a month and saves about 1,000; bought three air fryers in the sales; a day trader since 2026-12-11, by his own decision: a trade every day",
-    "el cuñado": "his brother-in-law, sure of everything; told him Nvidia was at half price; votes twice"
+    "el cuñado": "his brother-in-law, sure of everything; told him Nvidia was at half price; votes twice; since Nvidia went up, signs his messages 'tu asesor' and says he does not need to vote"
   },
   "learned": [
-    "A fall of 47.5 % needs a rise of 90.5 % to be undone (day 1, Nvidia)"
+    "A fall of 47.5 % needs a rise of 90.5 % to be undone (day 1, Nvidia)",
+    "Buying a US share in dollars he also buys dollars: Nvidia +2.7 % in dollars was +3.2 % in euros because the euro fell to 1.0754, its lowest in a year; if the euro rises, the other way round (day 2)"
   ],
   "thread": {
-    "where": "Day 1 (Fri 11 Dec 2026): Nico has 1,000 euros and owns nothing. He has declared himself a day trader. The first trade was put to the vote: Nvidia, Nebius, a chip fund (SMH) or a Nasdaq 100 fund (QQQ), to be bought at the open of 11 Dec. Day 2 (Mon 14 Dec) counts the vote, tells what he bought and how it has gone since, and brings his first 100 euros of the day.",
+    "where": "Day 2 (Mon 14 Dec 2026): the first poll was won by Nvidia (46 to 35 for the Nasdaq 100 fund, count of Fri 18:58 UTC). Nico bought 8.593 NVDA at Friday's open, 125.73 $ (1,000 euros at 1.0804). At 15:46 on Monday Nvidia was 129.16 $ (+2.7 %), his savings 1,132 euros against 1,100 put in (+2.9 %), with today's 100 euros in cash. He learned that he also bought dollars (the euro at its lowest in a year). Operation 2, for today's 100 euros at Monday's open: A more Nvidia, B Oracle (results Monday night), C Nasdaq 100 fund (QQQ), D no tocar nada. Day 3 (Tue 15 Dec) counts it and tells Oracle's results.",
     "open_ends": [
-      "What won the first vote and how it has done since Friday's open",
-      "Whether his brother-in-law was right about Nvidia at half price",
-      "His first daily 100 euros arrive on Monday"
+      "What won operation 2 and how it went at Monday's open price",
+      "Oracle's results on Monday night, whether or not he buys it",
+      "The air fryer for sale 'para tener liquidez': does anybody buy it?",
+      "The euro: if it rises, his dollar gains shrink (he now knows it, half right)"
     ],
     "jokes": {
-      "el cuñado": "sure of everything; wrote 'Tú hazme caso, que yo de esto sé'; voted twice",
-      "las freidoras": "three, bought in the sales, still in their boxes on the shelf: his idea of a bargain",
+      "el cuñado": "sure of everything; told him Nvidia was at half price; Nvidia won the vote and went up, and now he signs 'tu asesor' and says he does not need to vote, he already knows",
+      "las freidoras": "three, bought in the sales, still in their boxes on the shelf; on day 2 one has a 'SE VENDE' note taped to it: Nico sells it 'para tener liquidez'",
       "el diploma": "a two-hour trading course on video, framed on the wall",
-      "la mesa": "two energy drinks and a third on its side, cold noodles, a lava lamp, a waving cat, a rubber duck, a note that says 'comprar pan' (he has not bought it)"
+      "la mesa": "two energy drinks and a third on its side, cold noodles, a lava lamp, a waving cat, a rubber duck, a note that says 'comprar pan' (he has not bought it); on day 2 he finished the cold noodles while Nvidia was losing 1 % 25 minutes after he bought"
     }
   },
   "episodes": [
@@ -84,9 +96,47 @@
         "winner": "A",
         "read_utc": "2026-12-11T18:58:28+00:00"
       },
-      "done": null,
+      "done": {
+        "answer": "A",
+        "what": "bought NVDA with all the cash (1,000 euros = 1,080.40 dollars)",
+        "units": 8.593,
+        "price_usd": 125.73,
+        "eurusd": 1.0804,
+        "read_at": "2026-12-14T14:46:45Z (Yahoo Finance, first 5-minute bar of 2026-12-11, 14:30 UTC; make reeldata in reels/2026-12-14-nico-dia-2/data/series.js)",
+        "note": "the poll could not be read again on 2026-12-14 (the cloud session had no access to the Facebook token); the count is the one make reelvotes read on 2026-12-11 at 18:58 UTC"
+      },
       "status": "published 2026-12-11 by the API with Facebook Login, with a poll under its caption",
       "published": "https://www.instagram.com/reel/Dgz2YijChAf/"
+    },
+    {
+      "day": 2,
+      "date": "2026-12-14",
+      "folder": "2026-12-14-nico-dia-2",
+      "told": "Nvidia won the poll; Nico bought it at Friday's open (125.73 $) and the brother-in-law now signs 'tu asesor'. 25 minutes after buying he was losing 1.1 %; Friday it closed up with the chip rebound and Monday it opened higher: 129.16 $ at 15:46, +2.7 %. Savings 1,132 euros against 1,100 put in. He puts an air fryer up for sale.",
+      "learned": "Buying in dollars he also bought dollars: with the euro at 1.0754, its lowest in a year (1.0804 on Friday), he gains 3.2 % in euros against 2.7 % in dollars; if the euro rises, the other way round.",
+      "decision": {
+        "question": "Operation 2: what does Nico do today with his 100 euros?",
+        "price": "the open of 2026-12-14 (the first bar of that session, Yahoo Finance)",
+        "A": {
+          "says": "Más Nvidia",
+          "does": "buy NVDA with today's 100 euros"
+        },
+        "B": {
+          "says": "Oracle, que presenta resultados esta noche",
+          "does": "buy ORCL with today's 100 euros"
+        },
+        "C": {
+          "says": "Fondo del Nasdaq 100, el segundo más votado el viernes",
+          "does": "buy QQQ with today's 100 euros"
+        },
+        "D": {
+          "says": "No tocar nada",
+          "does": "no trade: the 100 euros stay in cash"
+        }
+      },
+      "votes": null,
+      "done": null,
+      "status": "made 2026-12-14; staged, not published (make reelstage): the cloud session got 403 from Secret Manager for market-hub-facebook-token, so it could not publish with the poll"
     }
   ]
 }
