@@ -136,7 +136,8 @@
       },
       "votes": null,
       "done": null,
-      "status": "made 2026-12-14; staged, not published (make reelstage): the cloud session got 403 from Secret Manager for market-hub-facebook-token, so it could not publish with the poll"
+      "status": "made 2026-12-14; staged by the routine (the cloud session got 403 from Secret Manager for market-hub-facebook-token); published with its poll from a local session at 15:24 UTC the same day",
+      "published": "https://www.instagram.com/reel/Dg7xG-dhcbY/"
     }
   ]
 }

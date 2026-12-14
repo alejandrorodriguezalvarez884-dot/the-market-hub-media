@@ -20,7 +20,7 @@ Lo que hizo Nico: {"answer": "A", "what": "bought NVDA with all the cash (1,000 
 ## Día 2 · 2026-12-14
 
 Pregunta: Operation 2: what does Nico do today with his 100 euros?
-Reel: sin publicar
+Reel: https://www.instagram.com/reel/Dg7xG-dhcbY/
 
 | | Respuesta | Qué haría Nico | Encuesta | Comentarios | Total |
 |---|---|---|---|---|---|
