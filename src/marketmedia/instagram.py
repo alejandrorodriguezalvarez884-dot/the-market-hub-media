@@ -132,7 +132,9 @@ def facebook_token() -> str:
         name = beside.rsplit("/", 1)[0] + "/market-hub-facebook-token"
     if name:
         from . import cloud
-        return cloud.secret(name)[0]
+        # Only the value: the routines' account may read this secret, not its versions' details
+        # (secretAccessor, scripts/cloud-facebook-token.sh), and a Page's token is never renewed.
+        return cloud.value(name)
     file = Path(os.environ.get("FACEBOOK_TOKEN") or ROOT / ".secrets" / "facebook-token.txt")
     key = file.read_text(encoding="utf-8").strip() if file.is_file() else ""
     if not key:

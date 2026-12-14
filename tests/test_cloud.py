@@ -75,3 +75,20 @@ def test_the_instagram_token_is_read_and_renewed_in_secret_manager(monkeypatch):
     fresh = Secrets("token", "2999-01-01T00:00:00Z")
     monkeypatch.setattr(cloud, "_session", lambda: fresh)
     assert instagram.token(call) == "token" and fresh.added == []
+
+
+class OnlyAccess(Secrets):
+    """Secret Manager for an account that may only read a secret's value (secretAccessor)."""
+
+    def get(self, url, timeout):
+        if url.endswith(":access"):
+            return super().get(url, timeout)
+        return self.Answer({}, 403)
+
+
+def test_the_facebook_token_is_read_by_an_account_that_may_only_read_its_value(monkeypatch):
+    from marketmedia import instagram
+    monkeypatch.setattr(cloud, "_session", lambda: OnlyAccess("page-token", "2026-12-11T13:39:34Z"))
+    monkeypatch.delenv("FACEBOOK_TOKEN_SECRET", raising=False)
+    monkeypatch.setenv("INSTAGRAM_TOKEN_SECRET", "projects/p/secrets/market-hub-instagram-token")
+    assert instagram.facebook_token() == "page-token"
