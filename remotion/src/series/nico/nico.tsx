@@ -110,6 +110,12 @@ export const Frame: React.FC<{ day: number; purse: Purse; title?: React.ReactNod
             <rect x="788" y="106" width="80" height="34" fill="#f4f1e6" /><rect x="816" y="102" width="24" height="9" fill="#e8d24f" opacity="0.8" />
             <text x="828" y="129" textAnchor="middle" fontFamily="Bradley Hand, Comic Sans MS, cursive" fontWeight="700" fontSize="13" fill="#c5362e">SE VENDE</text>
           </g>}
+          {/* from day 3: his mother's offer for it, on a pink note under the first one */}
+          {day >= 3 && <g transform="rotate(6 846 160)">
+            <rect x="822" y="150" width="54" height="26" fill="#000" opacity="0.4" filter="url(#nk-b6)" />
+            <rect x="818" y="144" width="54" height="26" fill="#f6b7c8" />
+            <text x="845" y="162" textAnchor="middle" fontFamily="Bradley Hand, Comic Sans MS, cursive" fontWeight="700" fontSize="12" fill="#22203a">¿15 €?</text>
+          </g>}
           <g transform="translate(915 108)">
             <path d="M14 90 h44 l-6 -28 h-32 z" fill="#9a4a34" /><path d="M14 90 h44 l-6 -28 h-32 z" fill="url(#nk-cyl)" /><rect x="16" y="58" width="40" height="8" rx="3" fill="#b5593f" />
             <rect x="22" y="12" width="28" height="50" rx="14" fill="#2f7d54" /><rect x="4" y="32" width="14" height="24" rx="7" fill="#2f7d54" /><rect x="54" y="26" width="14" height="26" rx="7" fill="#2f7d54" />

@@ -1,0 +1,22 @@
+{
+  "A": 15,
+  "B": 21,
+  "C": 2,
+  "D": 4,
+  "comments": 1,
+  "winner": "B",
+  "read_utc": "2026-12-15T14:45:50+00:00",
+  "poll": {
+    "total": 42,
+    "options": {
+      "A": "M\u00e1s Nvidia",
+      "B": "Oracle",
+      "C": "Fondo del Nasdaq 100",
+      "D": "No tocar nada"
+    },
+    "A": 15,
+    "B": 21,
+    "C": 2,
+    "D": 4
+  }
+}

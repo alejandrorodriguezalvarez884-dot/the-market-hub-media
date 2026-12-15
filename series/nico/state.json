@@ -9,7 +9,7 @@
     "from": "2026-12-14",
     "note": "every day Wall Street trades he has 100 euros more to buy with: into what he holds, split, or something new (the owner, 2026-12-11)"
   },
-  "put_in": 1100.0,
+  "put_in": 1200.0,
   "cash": 100.0,
   "positions": [
     {
@@ -20,29 +20,41 @@
       "eurusd": 1.0804,
       "cost_eur": 1000.0,
       "bought": "2026-12-11 (open)"
+    },
+    {
+      "symbol": "ORCL",
+      "name": "Oracle",
+      "units": 1.0617,
+      "price_usd": 101.38,
+      "eurusd": 1.0764,
+      "cost_eur": 100.0,
+      "bought": "2026-12-14 (open)"
     }
   ],
   "cast": {
     "Nico": "knows nothing about the stock market; earns 2,000 euros a month and saves about 1,000; bought three air fryers in the sales; a day trader since 2026-12-11, by his own decision: a trade every day",
-    "el cuñado": "his brother-in-law, sure of everything; told him Nvidia was at half price; votes twice; since Nvidia went up, signs his messages 'tu asesor' and says he does not need to vote"
+    "el cuñado": "his brother-in-law, sure of everything; told him Nvidia was at half price; signed 'tu asesor' after Nvidia rose; voted Nvidia on day 2, Oracle won and rose while Nvidia fell: he did not write, only 'en línea'; then said Oracle was luck",
+    "su madre": "Nico's mother; offered 15 euros for the air fryer he has for sale (day 3)"
   },
   "learned": [
     "A fall of 47.5 % needs a rise of 90.5 % to be undone (day 1, Nvidia)",
-    "Buying a US share in dollars he also buys dollars: Nvidia +2.7 % in dollars was +3.2 % in euros because the euro fell to 1.0754, its lowest in a year; if the euro rises, the other way round (day 2)"
+    "Buying a US share in dollars he also buys dollars: Nvidia +2.7 % in dollars was +3.2 % in euros because the euro fell to 1.0754, its lowest in a year; if the euro rises, the other way round (day 2)",
+    "The market compares results with what was expected, not with last year: Oracle earned less than a year before (4.96 bn $ against 6.14 bn) and rose 9 % because its sales (22.1 bn $) beat the 21.32 bn expected (day 3)"
   ],
   "thread": {
-    "where": "Day 2 (Mon 14 Dec 2026): the first poll was won by Nvidia (46 to 35 for the Nasdaq 100 fund, count of Fri 18:58 UTC). Nico bought 8.593 NVDA at Friday's open, 125.73 $ (1,000 euros at 1.0804). At 15:46 on Monday Nvidia was 129.16 $ (+2.7 %), his savings 1,132 euros against 1,100 put in (+2.9 %), with today's 100 euros in cash. He learned that he also bought dollars (the euro at its lowest in a year). Operation 2, for today's 100 euros at Monday's open: A more Nvidia, B Oracle (results Monday night), C Nasdaq 100 fund (QQQ), D no tocar nada. Day 3 (Tue 15 Dec) counts it and tells Oracle's results.",
+    "where": "Day 3 (Tue 15 Dec 2026): Oracle won operation 2 (21 of 42 in the poll) and Nico bought 1.0617 ORCL at Monday's open, 101.38 $. Monday Nvidia fell 3.1 % (senators' letter on its China licences) and Oracle closed below his price; Monday night Oracle's results beat estimates and on Tuesday it is +6.1 % since the buy, +9.0 % on the day. Nvidia -2.2 % since the buy. Savings 1,189 euros at 15:45 against 1,200 put in (-0.9 %), today's 100 in cash. He learned that results are compared with what was expected. Operation 3, at Tuesday's open: A more Oracle, B more Nvidia, C chip fund (SMH), D sell everything. Day 4 (Wed 16 Dec) counts it.",
     "open_ends": [
-      "What won operation 2 and how it went at Monday's open price",
-      "Oracle's results on Monday night, whether or not he buys it",
-      "The air fryer for sale 'para tener liquidez': does anybody buy it?",
-      "The euro: if it rises, his dollar gains shrink (he now knows it, half right)"
+      "What won operation 3 and how it went at Tuesday's open price (if D: he sold everything, at what result)",
+      "Nvidia and China: the senators' letter; Senate hearing on export controls with Lutnick on Thursday 17 Dec",
+      "The air fryer: his mother offers 15 euros; does he take it?",
+      "The euro: at 1.0754, his dollar gains depend on it (he knows it, half right)",
+      "Oracle: he now knows results are compared with expectations; he may say it, half right, on another results day"
     ],
     "jokes": {
-      "el cuñado": "sure of everything; told him Nvidia was at half price; Nvidia won the vote and went up, and now he signs 'tu asesor' and says he does not need to vote, he already knows",
-      "las freidoras": "three, bought in the sales, still in their boxes on the shelf; on day 2 one has a 'SE VENDE' note taped to it: Nico sells it 'para tener liquidez'",
+      "el cuñado": "sure of everything; Nvidia was his; signed 'tu asesor' when it rose; on day 3 Oracle (not his) won and rose while Nvidia fell: he does not write, appears 'en línea', then says Oracle was luck",
+      "las freidoras": "three, bought in the sales, in their boxes on the shelf; one has a 'SE VENDE' note since day 2; on day 3 his mother offers 15 euros (a pink '¿15 €?' note under it)",
       "el diploma": "a two-hour trading course on video, framed on the wall",
-      "la mesa": "two energy drinks and a third on its side, cold noodles, a lava lamp, a waving cat, a rubber duck, a note that says 'comprar pan' (he has not bought it); on day 2 he finished the cold noodles while Nvidia was losing 1 % 25 minutes after he bought"
+      "la mesa": "energy drinks, cold noodles (finished on day 2), a lava lamp, a waving cat, a rubber duck, a note that says 'comprar pan' (still not bought)"
     }
   },
   "episodes": [
@@ -134,10 +146,71 @@
           "does": "no trade: the 100 euros stay in cash"
         }
       },
-      "votes": null,
-      "done": null,
+      "votes": {
+        "poll": {
+          "A": 15,
+          "B": 21,
+          "C": 2,
+          "D": 4
+        },
+        "comments": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0
+        },
+        "total": {
+          "A": 15,
+          "B": 21,
+          "C": 2,
+          "D": 4
+        },
+        "poll_voters": 42,
+        "comments_read": 1,
+        "winner": "B",
+        "read_utc": "2026-12-15T14:45:50+00:00"
+      },
+      "done": {
+        "answer": "B",
+        "what": "bought ORCL with the day's 100 euros (107.64 dollars)",
+        "units": 1.0617,
+        "price_usd": 101.38,
+        "eurusd": 1.0764,
+        "read_at": "2026-12-15T14:45:57Z (Yahoo Finance, first 5-minute bar of 2026-12-14, 14:30 UTC, ORCL and EURUSD=X; make reeldata in reels/2026-12-15-nico-dia-3/data/series.js)"
+      },
       "status": "made 2026-12-14; staged by the routine (the cloud session got 403 from Secret Manager for market-hub-facebook-token); published with its poll from a local session at 15:24 UTC the same day",
       "published": "https://www.instagram.com/reel/Dg7xG-dhcbY/"
+    },
+    {
+      "day": 3,
+      "date": "2026-12-15",
+      "folder": "2026-12-15-nico-dia-3",
+      "told": "Oracle won the day-2 poll (21 of 42); Nico bought 1.0617 ORCL at Monday's open (101.38 $, 100 euros at 1.0764). Monday it closed at 98.60, below his price; Monday night its results; Tuesday it opens at 108.44 and is 107.52 at 15:45 (+6.1 % since the buy, +9.0 % on the day). Nvidia fell 3.1 % on Monday (123.62), the day four senators asked to suspend its China export licences; 123.00 at 15:45, -2.2 % since the buy. Savings 1,189 euros against 1,200 put in (-0.9 %). The brother-in-law, who voted Nvidia, does not write: 'en línea'. His mother offers 15 euros for the air fryer.",
+      "learned": "The market compares results with what was expected, not with last year: Oracle earned less than a year before and rose because its sales beat the estimate.",
+      "decision": {
+        "question": "Operation 3: what does Nico do today with his 100 euros?",
+        "price": "the open of 2026-12-15 (the first bar of that session, Yahoo Finance)",
+        "A": {
+          "says": "Más Oracle",
+          "does": "buy ORCL with today's 100 euros"
+        },
+        "B": {
+          "says": "Más Nvidia, pendiente de lo de China",
+          "does": "buy NVDA with today's 100 euros"
+        },
+        "C": {
+          "says": "El fondo de chips",
+          "does": "buy SMH with today's 100 euros"
+        },
+        "D": {
+          "says": "Venderlo todo",
+          "does": "sell all NVDA and ORCL at today's open; everything, today's 100 included, stays in cash"
+        }
+      },
+      "votes": null,
+      "done": null,
+      "status": "made and published 2026-12-15 by the routine, by the API with Facebook Login, with a poll under its caption",
+      "published": "https://www.instagram.com/reel/Dg-TdklsTmj/"
     }
   ]
 }
