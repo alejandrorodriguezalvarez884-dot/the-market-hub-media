@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="grid">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Cierre</header>
+<main class="reel">
+<p class="kicker in">Dow Jones · la racha</p>
+<h1 class="small in">Cinco días <span class="r">a la baja</span></h1>
+<div class="card chartcard in">
+  <div class="chart-head"><span class="name">Dow Jones<small>Cada sesión, frente a la anterior · en %</small></span></div>
+  <div id="streak"></div>
+  <p class="note">Últimas diez sesiones, hasta el 15 de diciembre · Yahoo Finance</p>
+</div>
+<span class="sticker red small pop" data-say="año">47.713,51 · ▼ 0,7 % en 2026</span>
+<span class="sticker tag small tilt pop" data-say="año">Récord: 54.349 el 5 de agosto</span>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>reelStreak("#streak", { symbol: "^DJI", days: 10, run: 5, label: "5 seguidos", at: 0.1, run_say: "quinto", day: "2026-12-15" });</script>
+</body>
+</html>
