@@ -37,6 +37,7 @@ en la fila.
 | 2026-12-09 | La curva de tipos y qué significa que se invierta: lo que paga EE. UU. a cada plazo, puesto en fila; lo normal es que suba (hoy, día de la Fed, que decide a las 20:00 de España; a las 17:51, 3 meses 4,25 %, 5 años 4,81 %, 10 años 4,97 %, 30 años 5,33 %: +0,72 puntos; invertida el 4 de mayo de 2023, 3 meses 5,26 % y 10 años 3,37 %, el mínimo del 10 años menos 3 meses, −1,89; bajo cero antes de las recesiones de 2001, 2008 y 2020, y del 25 de octubre de 2022 al 12 de diciembre de 2024 sin recesión fechada por el NBER hasta noviembre de 2026; el préstamo a un amigo; de la lista, n.º 8) | `2026-12-09-curva-de-tipos` |
 | 2026-12-11 | El petróleo en bolsa: el mismo barril es ingreso para unos y coste para otros (hoy, a las 17:57, el barril de Texas a 77,39 $, −5,5 %, y a las 18:07 Exxon y Chevron −5,2 %, United +11,0 % y Alaska +12,8 %, con la Cámara de EE. UU. respaldando frenar la acción militar contra Irán y Eisenkot en lugar de Netanyahu, según Reuters; del 31-dic-2021 al 8-mar-2022, el barril +64,5 % hasta 123,70 $, Exxon +43,5 %, United −26,4 %, S&P 500 −12,5 %; la gasolinera y el taxista; concepto nuevo, fuera de «Por hacer»; el n.º 29, la OPEP+ y los inventarios, sigue por hacer) | `2026-12-11-petroleo-coste-e-ingreso` |
 | 2026-12-14 | El lock-up (periodo de bloqueo): la promesa de no vender tras salir a bolsa, y qué pasa el día que se acaba (mañana, 15 de diciembre, hasta 303 millones de acciones de Anthropic pueden venderse por primera vez, un 25 % de los 1.220 millones que cotizan libremente, de 13.680 millones en total; tres tandas más hasta el 2 de febrero, de 1.220 a 2.530 millones; hoy, la víspera, a las 18:07, +4,1 % a 126,67 $; Field y Hanka, 1.948 desbloqueos: −1,5 % frente al mercado en tres días; fundadores bloqueados hasta noviembre de 2027; entra en el Nasdaq 100 el 21, compras de unos 12.700 M$ según JPMorgan; la presa; concepto nuevo, fuera de «Por hacer», cerca del n.º 27) | `2026-12-14-lock-up` |
+| 2026-12-16 | La beta: cuánto se mueve una acción, de media, cuando el mercado se mueve un 1 % (hoy, a las 18:06, S&P 500 +0,66 %, Nvidia +0,50 % y Coca-Cola +0,01 %; con 250 cierres diarios de Yahoo Finance, 16 dic. 2025 a 15 dic. 2026, beta calculada aquí: Nvidia 2,47 y Coca-Cola −0,20; el 20 de noviembre, S&P 500 −3,70 % y Nvidia −14,01 %; el 5 de noviembre, S&P 500 −4,36 % y Coca-Cola −0,07 %; con su beta a Nvidia le tocaría hoy +1,63 % y sube +0,50 %: una media, no una regla; las tres barcas y la ola; de la lista, n.º 18) | `2026-12-16-beta` |
 
 ### Por hacer
 
@@ -56,7 +57,6 @@ concepto que no está en la lista se puede hacer si hoy lo pide el mercado; se a
 15. Cíclicas y defensivas
 16. Crecimiento y valor (growth y value)
 17. Las pequeñas frente a las grandes (Russell 2000 y S&P 500)
-18. La beta: cuánto se mueve una acción cuando se mueve el mercado
 19. La diversificación y la correlación
 20. La volatilidad implícita y por qué cae después de los resultados
 21. Qué es una opción call y una put (para entender las noticias)

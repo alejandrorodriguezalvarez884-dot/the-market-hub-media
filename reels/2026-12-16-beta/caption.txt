@@ -1,0 +1,20 @@
+LA BETA: CUÁNTO SE MUEVE UNA ACCIÓN CUANDO SE MUEVE EL MERCADO
+
+La beta mide cuánto se mueve una acción, de media, cuando el mercado se mueve un 1 %. Beta 1, lo mismo; beta 2, el doble; cerca de 0, casi no le afecta.
+
+▲ Hoy, a las 18:06 de España, el S&P 500 sube un 0,66 %; Nvidia, un 0,50 %, y Coca-Cola, un 0,01 % (Yahoo Finance).
+· Con los cierres del último año (16 de diciembre de 2025 a 15 de diciembre de 2026), la beta de Nvidia frente al S&P 500 sale 2,47. El 20 de noviembre, el S&P 500 cayó un 3,70 % y Nvidia un 14,01 % (Yahoo Finance; cálculo de Market Hub).
+· La de Coca-Cola sale −0,20: en este año casi no siguió al mercado. El 5 de noviembre, el S&P 500 cayó un 4,36 % y Coca-Cola un 0,07 %.
+· La beta es una media del pasado, no una regla para cada día: con 2,47, hoy a Nvidia le tocaría subir más de un 1,5 %, y sube un 0,5 %. Cambia según el periodo y el índice con que se calcule.
+
+Repaso: por encima de 1, una acción amplifica lo que hace el mercado; por debajo de 1, lo amortigua.
+
+¿Qué empresa crees que tiene la beta más alta del S&P 500? Te leo en comentarios.
+
+Fuentes: Yahoo Finance (cierres diarios y cotizaciones del S&P 500, Nvidia y Coca-Cola; la beta, calculada por Market Hub con 250 rentabilidades diarias) y Market Hub (datos de Yahoo Finance), leídos el 16 de diciembre de 2026. Las cifras cambian durante la sesión.
+
+Contenido informativo de The Market Hub. No es una recomendación de inversión.
+
+themarkethub.app
+
+#bolsa #aprende #beta #nvidia #wallstreet
