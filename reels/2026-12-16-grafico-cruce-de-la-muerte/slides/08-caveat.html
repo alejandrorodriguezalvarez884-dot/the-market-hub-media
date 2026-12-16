@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- The caveat: the means lag, the cross came with the fall done; whipsaws; sometimes it keeps falling -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+<link rel="stylesheet" href="../../../theme/chart.css">
+</head>
+<body class="light chart-reel" data-bg="plain">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Lee el gráfico</header>
+<main class="reel">
+<p class="kicker red in">Ojo</p>
+<h1 class="small in">Un patrón <span class="hl" data-say="promesa">no es una promesa</span></h1>
+<div class="plot"><canvas class="chart"></canvas></div>
+<p class="source">Alphabet (GOOGL) · velas diarias · medias simples de 50 y 200 cierres · Yahoo Finance</p>
+</main>
+<script src="../data/candles.js"></script>
+<script src="../data/episode.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/chart.js"></script>
+<script>
+reelChart("canvas.chart", chartOf({
+  show: [{ to: EPISODE.to }],
+  axis: { at: 0 },
+  marks: [
+    ...bothMeans(EPISODE.to),
+    { type: "zone", from: EPISODE.peak, to: EPISODE.ask, color: "down", label: "La caída, antes del cruce", say: "retraso" },
+    { type: "ring", day: EPISODE.ask, price: 173.75, r: 34, color: "down", label: "Señal falsa", side: "above", say: "falsas" },
+    { type: "ring", day: EPISODE.golden, price: 174.4, r: 34, color: "up", label: "Julio: al revés", side: "below", say: "cayendo" },
+  ],
+}));
+</script>
+</body>
+</html>

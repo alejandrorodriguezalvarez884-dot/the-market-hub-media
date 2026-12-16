@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- The name and the dates: Alphabet, December 2024 to July 2025 -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+<link rel="stylesheet" href="../../../theme/chart.css">
+</head>
+<body class="light chart-reel" data-bg="plain">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Lee el gráfico</header>
+<main class="reel">
+<p class="kicker in">El valor</p>
+<div class="reveal pop" data-say="alphabet">
+  <span class="logo"><img src="../../../theme/logos/google.svg" alt="Alphabet"></span>
+  <div><b>Alphabet</b><small>Diciembre de 2024 a julio de 2025</small></div>
+</div>
+<div class="plot"><canvas class="chart"></canvas></div>
+<p class="source in" data-say="alphabet">Alphabet (GOOGL) · velas diarias · medias simples de 50 y 200 cierres · Yahoo Finance</p>
+</main>
+<script src="../data/candles.js"></script>
+<script src="../data/episode.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/chart.js"></script>
+<script>
+reelChart("canvas.chart", chartOf({
+  show: [{ to: EPISODE.forty }, { to: EPISODE.to, say: "julio", for: 1.6 }],
+  axis: { say: "alphabet" },
+  marks: [
+    ...bothMeans(EPISODE.forty),
+    maLine(200, EPISODE.to, { say: "julio", for: 1.6 }, EPISODE.forty),
+    maLine(50, EPISODE.to, { say: "julio", for: 1.6 }, EPISODE.forty),
+    { type: "level", price: EPISODE.askClose, dash: true, color: "ink", at: 0, label: "144,70 $", from: EPISODE.ask },
+  ],
+}));
+</script>
+</body>
+</html>
