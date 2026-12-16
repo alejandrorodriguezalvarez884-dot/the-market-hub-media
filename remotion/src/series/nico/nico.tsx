@@ -116,6 +116,18 @@ export const Frame: React.FC<{ day: number; purse: Purse; title?: React.ReactNod
             <rect x="818" y="144" width="54" height="26" fill="#f6b7c8" />
             <text x="845" y="162" textAnchor="middle" fontFamily="Bradley Hand, Comic Sans MS, cursive" fontWeight="700" fontSize="12" fill="#22203a">¿15 €?</text>
           </g>}
+          {/* from day 4: the toy horse his brother-in-law brought him ("no apuesta al caballo equivocado"), on top of the middle box, with its gift bow */}
+          {day >= 4 && <g transform="translate(694 50)">
+            {shade(38, 54, 34, 4, 0.6)}
+            <path d="M14 30 v22 M22 32 v20 M50 32 v20 M58 30 v22" stroke="#6e4426" strokeWidth="7" strokeLinecap="round" />
+            <path d="M14 51 v2 M22 51 v2 M50 51 v2 M58 51 v2" stroke="#1d130f" strokeWidth="7" strokeLinecap="round" />
+            <ellipse cx="36" cy="28" rx="27" ry="13" fill="#a8683c" /><ellipse cx="36" cy="28" rx="27" ry="13" fill="url(#nk-ball)" opacity="0.6" />
+            <path d="M54 24 L64 4 L76 8 L70 14 L62 30 Z" fill="#a8683c" /><path d="M54 24 L64 4 L76 8 L70 14 L62 30 Z" fill="url(#nk-ball)" opacity="0.5" />
+            <path d="M56 20 L63 2 L60 0 L52 18 Z" fill="#2a1a12" /><circle cx="68" cy="8" r="1.6" fill="#120c0a" /><path d="M64 4 l1 -6 l3 5 z" fill="#8a5530" />
+            <path d="M10 22 q-10 4 -8 20 q4 -8 8 -12 z" fill="#2a1a12" />
+            <path d="M28 16 h16 v24 h-16 z" fill="#c5362e" opacity="0.9" />
+            <path d="M36 16 l-8 -8 l2 10 z M36 16 l8 -8 l-2 10 z" fill="#e8d24f" /><circle cx="36" cy="16" r="3" fill="#e8d24f" />
+          </g>}
           <g transform="translate(915 108)">
             <path d="M14 90 h44 l-6 -28 h-32 z" fill="#9a4a34" /><path d="M14 90 h44 l-6 -28 h-32 z" fill="url(#nk-cyl)" /><rect x="16" y="58" width="40" height="8" rx="3" fill="#b5593f" />
             <rect x="22" y="12" width="28" height="50" rx="14" fill="#2f7d54" /><rect x="4" y="32" width="14" height="24" rx="7" fill="#2f7d54" /><rect x="54" y="26" width="14" height="26" rx="7" fill="#2f7d54" />

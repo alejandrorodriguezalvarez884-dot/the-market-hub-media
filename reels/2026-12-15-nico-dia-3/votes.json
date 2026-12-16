@@ -1,0 +1,22 @@
+{
+  "A": 9,
+  "B": 23,
+  "C": 5,
+  "D": 3,
+  "comments": 1,
+  "winner": "B",
+  "read_utc": "2026-12-16T14:45:42+00:00",
+  "poll": {
+    "total": 40,
+    "options": {
+      "A": "M\u00e1s Oracle",
+      "B": "M\u00e1s Nvidia",
+      "C": "Fondo de chips",
+      "D": "Venderlo todo"
+    },
+    "A": 9,
+    "B": 23,
+    "C": 5,
+    "D": 3
+  }
+}

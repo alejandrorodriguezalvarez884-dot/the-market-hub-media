@@ -9,17 +9,17 @@
     "from": "2026-12-14",
     "note": "every day Wall Street trades he has 100 euros more to buy with: into what he holds, split, or something new (the owner, 2026-12-11)"
   },
-  "put_in": 1200.0,
+  "put_in": 1300.0,
   "cash": 100.0,
   "positions": [
     {
       "symbol": "NVDA",
       "name": "Nvidia",
-      "units": 8.593,
-      "price_usd": 125.73,
+      "units": 9.4678,
+      "price_usd": 125.47,
       "eurusd": 1.0804,
-      "cost_eur": 1000.0,
-      "bought": "2026-12-11 (open)"
+      "cost_eur": 1100.0,
+      "bought": "2026-12-11 (open) 8.593 at 125.73 $ (1.0804); 2026-12-15 (open) 0.8748 at 122.93 $ (1.0754); price_usd is the average"
     },
     {
       "symbol": "ORCL",
@@ -33,28 +33,31 @@
   ],
   "cast": {
     "Nico": "knows nothing about the stock market; earns 2,000 euros a month and saves about 1,000; bought three air fryers in the sales; a day trader since 2026-12-11, by his own decision: a trade every day",
-    "el cuñado": "his brother-in-law, sure of everything; told him Nvidia was at half price; signed 'tu asesor' after Nvidia rose; voted Nvidia on day 2, Oracle won and rose while Nvidia fell: he did not write, only 'en línea'; then said Oracle was luck",
-    "su madre": "Nico's mother; offered 15 euros for the air fryer he has for sale (day 3)"
+    "el cuñado": "his brother-in-law, sure of everything; told him Nvidia was at half price; signed 'tu asesor' after Nvidia rose; voted Nvidia on day 2, Oracle won and rose while Nvidia fell: he did not write, only 'en línea'; then said Oracle was luck; on day 4 Nvidia (his) won and he celebrated ('¿Lo veis?') before it fell 3 % at Tuesday's close; then forwarded Trump's 'I don't bet on the wrong horse' and brought Nico a toy horse, 'por si acaso'",
+    "su madre": "Nico's mother; offered 15 euros for the air fryer he has for sale (day 3); on day 4 she no longer wants the air fryer: she asks about Oracle"
   },
   "learned": [
     "A fall of 47.5 % needs a rise of 90.5 % to be undone (day 1, Nvidia)",
     "Buying a US share in dollars he also buys dollars: Nvidia +2.7 % in dollars was +3.2 % in euros because the euro fell to 1.0754, its lowest in a year; if the euro rises, the other way round (day 2)",
-    "The market compares results with what was expected, not with last year: Oracle earned less than a year before (4.96 bn $ against 6.14 bn) and rose 9 % because its sales (22.1 bn $) beat the 21.32 bn expected (day 3)"
+    "The market compares results with what was expected, not with last year: Oracle earned less than a year before (4.96 bn $ against 6.14 bn) and rose 9 % because its sales (22.1 bn $) beat the 21.32 bn expected (day 3)",
+    "With two buys of the same share he has an average price: 8.593 NVDA at 125.73 $ and 0.8748 at 122.93 $ make 125.47 $ each; a small second buy hardly moves it, and the result is measured against it (-2.4 % at 122.48) (day 4)"
   ],
   "thread": {
-    "where": "Day 3 (Tue 15 Dec 2026): Oracle won operation 2 (21 of 42 in the poll) and Nico bought 1.0617 ORCL at Monday's open, 101.38 $. Monday Nvidia fell 3.1 % (senators' letter on its China licences) and Oracle closed below his price; Monday night Oracle's results beat estimates and on Tuesday it is +6.1 % since the buy, +9.0 % on the day. Nvidia -2.2 % since the buy. Savings 1,189 euros at 15:45 against 1,200 put in (-0.9 %), today's 100 in cash. He learned that results are compared with what was expected. Operation 3, at Tuesday's open: A more Oracle, B more Nvidia, C chip fund (SMH), D sell everything. Day 4 (Wed 16 Dec) counts it.",
+    "where": "Day 4 (Wed 16 Dec 2026): more Nvidia won operation 3 (23 of 40) and Nico bought 0.8748 NVDA at Tuesday's open, 122.93 $; Tuesday it closed at 119.22, its lowest since May 2025; Wednesday 122.48 at 15:45 after Trump defended Huang ('I don't bet on the wrong horse'). He holds 9.4678 NVDA at an average 125.47 $ (-2.4 %) and 1.0617 ORCL (+12.3 % since 101.38). Savings 1,297 euros at 15:45 against 1,300 put in (-0.3 %), today's 100 in cash. He learned the average price. Operation 4, at Wednesday's open: A more Oracle, B more Nvidia, C Micron (results Thu 17 Dec after the close), D hold. Day 5 (Thu 17 Dec) counts it.",
     "open_ends": [
-      "What won operation 3 and how it went at Tuesday's open price (if D: he sold everything, at what result)",
-      "Nvidia and China: the senators' letter; Senate hearing on export controls with Lutnick on Thursday 17 Dec",
-      "The air fryer: his mother offers 15 euros; does he take it?",
-      "The euro: at 1.0754, his dollar gains depend on it (he knows it, half right)",
-      "Oracle: he now knows results are compared with expectations; he may say it, half right, on another results day"
+      "What won operation 4 and how it went at Wednesday's open price (if C: Micron's results on Thursday night, which the day-5 episode cannot know yet; day 6 tells them)",
+      "Nvidia and China: Senate hearing on export controls with Lutnick on Thursday 17 Dec; Trump backs Huang",
+      "The average price: if he buys more Nvidia, it moves again; he may say it, half right",
+      "The euro: 1.0701 on Wednesday at 15:45, lower again; his dollar gains are a little bigger in euros",
+      "His mother: she no longer wants the air fryer, she asks about Oracle; does she want to put money in?",
+      "Oracle: he knows results are compared with expectations; Micron's results day may bring it back"
     ],
     "jokes": {
-      "el cuñado": "sure of everything; Nvidia was his; signed 'tu asesor' when it rose; on day 3 Oracle (not his) won and rose while Nvidia fell: he does not write, appears 'en línea', then says Oracle was luck",
-      "las freidoras": "three, bought in the sales, in their boxes on the shelf; one has a 'SE VENDE' note since day 2; on day 3 his mother offers 15 euros (a pink '¿15 €?' note under it)",
+      "el cuñado": "sure of everything; Nvidia was his; signed 'tu asesor'; went quiet when Oracle won; on day 4 his Nvidia won, he wrote '¿Lo veis?' and it fell 3 % that day; then forwarded Trump's 'no apuesto al caballo equivocado' and brought a toy horse, 'por si acaso'",
+      "las freidoras": "three, bought in the sales, in their boxes on the shelf; one has a 'SE VENDE' note since day 2 and his mother's '¿15 €?' since day 3; on day 4 she no longer wants it and asks about Oracle",
+      "el caballo": "from day 4, a toy horse with a red saddle and a gift bow, the brother-in-law's present, on top of the middle air-fryer box",
       "el diploma": "a two-hour trading course on video, framed on the wall",
-      "la mesa": "energy drinks, cold noodles (finished on day 2), a lava lamp, a waving cat, a rubber duck, a note that says 'comprar pan' (still not bought)"
+      "la mesa": "energy drinks, cold noodles, a lava lamp, a waving cat, a rubber duck, a note that says 'comprar pan' (still not bought)"
     }
   },
   "episodes": [
@@ -207,10 +210,71 @@
           "does": "sell all NVDA and ORCL at today's open; everything, today's 100 included, stays in cash"
         }
       },
-      "votes": null,
-      "done": null,
+      "votes": {
+        "poll": {
+          "A": 9,
+          "B": 23,
+          "C": 5,
+          "D": 3
+        },
+        "comments": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0
+        },
+        "total": {
+          "A": 9,
+          "B": 23,
+          "C": 5,
+          "D": 3
+        },
+        "poll_voters": 40,
+        "comments_read": 1,
+        "winner": "B",
+        "read_utc": "2026-12-16T14:45:42+00:00"
+      },
+      "done": {
+        "answer": "B",
+        "what": "bought NVDA with the day's 100 euros (107.54 dollars)",
+        "units": 0.8748,
+        "price_usd": 122.93,
+        "eurusd": 1.0754,
+        "read_at": "2026-12-16T14:45:51Z (Yahoo Finance, first 5-minute bar of 2026-12-15, 14:30 UTC, NVDA and EURUSD=X; make reeldata in reels/2026-12-16-nico-dia-4/data/series.js)"
+      },
       "status": "made and published 2026-12-15 by the routine, by the API with Facebook Login, with a poll under its caption",
       "published": "https://www.instagram.com/reel/Dg-TdklsTmj/"
+    },
+    {
+      "day": 4,
+      "date": "2026-12-16",
+      "folder": "2026-12-16-nico-dia-4",
+      "told": "More Nvidia won the day-3 poll (23 of 40); Nico bought 0.8748 NVDA at Tuesday's open (122.93 $, 100 euros at 1.0754). The brother-in-law celebrated; Tuesday Nvidia closed at 119.22 (-3.6 %, its lowest close since May 2025, -3.0 % from his price). On Wednesday it is 122.48 at 15:45 (+2.7 %), after Trump said on Tuesday 'I don't bet on the wrong horse' about Jensen Huang. Oracle 113.86 (+12.3 % since the buy). Savings 1,297 euros against 1,300 put in (-0.3 %). His mother now asks about Oracle instead of the air fryer; the brother-in-law brings him a toy horse.",
+      "learned": "The average price: two buys of Nvidia at 125.73 and 122.93 make 125.47 $ a share; the small second buy hardly moves it; against it Nvidia is -2.4 %.",
+      "decision": {
+        "question": "Operation 4: what does Nico do today with his 100 euros?",
+        "price": "the open of 2026-12-16 (the first bar of that session, Yahoo Finance)",
+        "A": {
+          "says": "Más Oracle",
+          "does": "buy ORCL with today's 100 euros"
+        },
+        "B": {
+          "says": "Más Nvidia",
+          "does": "buy NVDA with today's 100 euros"
+        },
+        "C": {
+          "says": "Micron, que presenta resultados el jueves por la noche",
+          "does": "buy MU with today's 100 euros"
+        },
+        "D": {
+          "says": "No tocar nada",
+          "does": "no trade: the 100 euros stay in cash"
+        }
+      },
+      "votes": null,
+      "done": null,
+      "status": "made and published 2026-12-16 by the routine, by the API with Facebook Login, with a poll under its caption",
+      "published": "https://www.instagram.com/reel/DhA48sQMQYm/"
     }
   ]
 }
