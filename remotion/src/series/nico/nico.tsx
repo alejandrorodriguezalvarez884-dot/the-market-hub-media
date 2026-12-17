@@ -127,6 +127,13 @@ export const Frame: React.FC<{ day: number; purse: Purse; title?: React.ReactNod
             <path d="M10 22 q-10 4 -8 20 q4 -8 8 -12 z" fill="#2a1a12" />
             <path d="M28 16 h16 v24 h-16 z" fill="#c5362e" opacity="0.9" />
             <path d="M36 16 l-8 -8 l2 10 z M36 16 l8 -8 l-2 10 z" fill="#e8d24f" /><circle cx="36" cy="16" r="3" fill="#e8d24f" />
+            {/* from day 5: the paper crown Nico put on the horse the day Nvidia rose 8.5 % */}
+            {day >= 5 && <g transform="rotate(12 68 -2)">
+              <path d="M59 5 L59 -8 L64 -2 L68 -12 L72 -2 L77 -8 L77 5 Z" fill="#000" opacity="0.35" transform="translate(1.5 2)" />
+              <path d="M59 5 L59 -8 L64 -2 L68 -12 L72 -2 L77 -8 L77 5 Z" fill="#e8c24f" stroke="#8a6a1a" strokeWidth="1.2" strokeLinejoin="round" />
+              <path d="M59 5 L59 -8 L64 -2 L68 -12 L72 -2 L77 -8 L77 5 Z" fill="url(#nk-ball)" opacity="0.4" />
+              <circle cx="68" cy="0" r="1.6" fill="#c5362e" /><rect x="59" y="2" width="18" height="2" fill="#b38a2a" />
+            </g>}
           </g>}
           <g transform="translate(915 108)">
             <path d="M14 90 h44 l-6 -28 h-32 z" fill="#9a4a34" /><path d="M14 90 h44 l-6 -28 h-32 z" fill="url(#nk-cyl)" /><rect x="16" y="58" width="40" height="8" rx="3" fill="#b5593f" />
