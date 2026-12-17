@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="grid">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Cierre</header>
+<main class="reel center">
+<p class="kicker in">Tras el cierre · Micron</p>
+<h1 class="small in"><span class="logo"><img src="../../../theme/logos/micron.svg" alt="Micron"></span> Récord, <span class="r">y cae</span></h1>
+<div class="card in">
+  <p class="label">Ventas por trimestre · miles de millones de $</p>
+  <div id="bars"></div>
+  <p class="note">Trimestre hasta el 3 de diciembre · Micron, 8-K del 17 de diciembre</p>
+</div>
+<div class="duo">
+  <div class="side in" data-say="récord"><small>Previsión, próximo trimestre</small><span class="fig y">68.000 M$</span><p>± 1.500 M$</p></div>
+  <div class="side down in" data-say="fuera"><small>Fuera de hora · 22:11</small><span class="fig r">▼ 5,3 %</span><p>814,58 $</p></div>
+</div>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>reelBars("#bars", { sort: false, decimals: 1, unit: "", hl: ["Último"], rows: [
+  ["Hace un año", 13.6, "", "veces"], ["Anterior", 54.2, "", "veces"], ["Último", 63.6, "", "ventas"]] });</script>
+</body>
+</html>
