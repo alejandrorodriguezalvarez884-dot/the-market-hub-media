@@ -69,16 +69,31 @@ Reel: https://www.instagram.com/reel/DhDd2V7KgzN/
 
 | | Respuesta | Qué haría Nico | Encuesta | Comentarios | Total |
 |---|---|---|---|---|---|
+| A | Más Nvidia **(gana)** | buy NVDA with today's 100 euros | 12 | 0 | 12 |
+| B | Micron, que presenta resultados esta noche | buy MU with today's 100 euros | 10 | 0 | 10 |
+| C | El fondo de chips | buy SMH with today's 100 euros | 1 | 0 | 1 |
+| D | Venderlo todo | sell all NVDA and ORCL at today's open; everything, today's 100 included, stays in cash | 2 | 0 | 2 |
+
+Votación leída el 2026-12-18T14:46:04+00:00 (UTC): 25 votos en la encuesta, 0 comentarios leídos. Gana A.
+Lo que hizo Nico: {"answer": "A", "what": "bought NVDA with the day's 100 euros (107.05 dollars)", "units": 0.812, "price_usd": 131.84, "eurusd": 1.0705, "read_at": "2026-12-18T14:46:12Z (Yahoo Finance, first 5-minute bar of 2026-12-17, 14:30 UTC, NVDA and EURUSD=X; make reeldata in reels/2026-12-18-nico-dia-6/data/series.js)"}
+
+## Día 6 · 2026-12-18
+
+Pregunta: Operation 6: what does Nico do today with his 100 euros?
+Reel: https://www.instagram.com/reel/DhGCQiohm8V/
+
+| | Respuesta | Qué haría Nico | Encuesta | Comentarios | Total |
+|---|---|---|---|---|---|
 | A | Más Nvidia | buy NVDA with today's 100 euros |  |  |  |
-| B | Micron, que presenta resultados esta noche | buy MU with today's 100 euros |  |  |  |
-| C | El fondo de chips | buy SMH with today's 100 euros |  |  |  |
-| D | Venderlo todo | sell all NVDA and ORCL at today's open; everything, today's 100 included, stays in cash |  |  |  |
+| B | Micron, después de la caída | buy MU with today's 100 euros |  |  |  |
+| C | Más Oracle | buy ORCL with today's 100 euros |  |  |  |
+| D | Venderlo todo y cobrar la ganancia | sell all NVDA and ORCL at today's open; everything, today's 100 included, stays in cash |  |  |  |
 
 Votación: aún sin contar.
 
 ## Cómo está hoy
 
-- Puesto de su bolsillo: 1.400,00 €
+- Puesto de su bolsillo: 1.500,00 €
 - Sin invertir: 100,00 €
-- {"symbol": "NVDA", "name": "Nvidia", "units": 10.3375, "price_usd": 125.27, "eurusd": 1.0804, "cost_eur": 1200.0, "bought": "2026-12-11 (open) 8.593 at 125.73 $ (1.0804); 2026-12-15 (open) 0.8748 at 122.93 $ (1.0754); 2026-12-16 (open) 0.8697 at 123.15 $ (1.0710); price_usd is the average"}
+- {"symbol": "NVDA", "name": "Nvidia", "units": 11.1495, "price_usd": 125.75, "eurusd": 1.0804, "cost_eur": 1300.0, "bought": "2026-12-11 (open) 8.593 at 125.73 $ (1.0804); 2026-12-15 (open) 0.8748 at 122.93 $ (1.0754); 2026-12-16 (open) 0.8697 at 123.15 $ (1.0710); 2026-12-17 (open) 0.812 at 131.84 $ (1.0705); price_usd is the average"}
 - {"symbol": "ORCL", "name": "Oracle", "units": 1.0617, "price_usd": 101.38, "eurusd": 1.0764, "cost_eur": 100.0, "bought": "2026-12-14 (open)"}

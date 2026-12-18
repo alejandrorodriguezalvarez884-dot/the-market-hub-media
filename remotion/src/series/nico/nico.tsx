@@ -92,6 +92,14 @@ export const Frame: React.FC<{ day: number; purse: Purse; title?: React.ReactNod
             <circle cx="286" cy="180" r="13" fill="#c9972c" /><circle cx="286" cy="180" r="8" fill="#e8bd55" /><path d="M120 184 q20 -14 40 0 t40 0" fill="none" stroke="#2a2433" strokeWidth="2.5" />
             <path d="M94 70 h222 v132 z" fill="#fff" opacity="0.08" />
           </g>
+          {/* from day 6: a sticky note beside the diploma, after he learned an unrealised gain changes every five minutes */}
+          {day >= 6 && <g transform="rotate(5 400 150)">
+            <rect x="368" y="120" width="76" height="66" fill="#000" opacity="0.45" filter="url(#nk-b6)" />
+            <rect x="362" y="112" width="76" height="66" fill="#f2df5c" /><path d="M362 172 h76 v6 h-76 z" fill="#000" opacity="0.12" />
+            <text x="400" y="134" textAnchor="middle" fontFamily="Bradley Hand, Comic Sans MS, cursive" fontWeight="700" fontSize="11" fill="#22203a">NO MIRAR</text>
+            <text x="400" y="150" textAnchor="middle" fontFamily="Bradley Hand, Comic Sans MS, cursive" fontWeight="700" fontSize="11" fill="#22203a">CADA</text>
+            <text x="400" y="166" textAnchor="middle" fontFamily="Bradley Hand, Comic Sans MS, cursive" fontWeight="700" fontSize="11" fill="#c5362e">5 MIN</text>
+          </g>}
           <rect x="566" y="214" width="470" height="26" fill="#000" opacity="0.5" filter="url(#nk-b6)" />
           <rect x="560" y="198" width="476" height="14" fill="#3a2a22" /><rect x="560" y="198" width="476" height="3" fill="#7a5a44" /><rect x="560" y="210" width="476" height="5" fill="#1d130f" />
           {[580, 682, 784].map((x) => (

@@ -1,0 +1,22 @@
+{
+  "A": 12,
+  "B": 10,
+  "C": 1,
+  "D": 2,
+  "comments": 0,
+  "winner": "A",
+  "read_utc": "2026-12-18T14:46:04+00:00",
+  "poll": {
+    "total": 25,
+    "options": {
+      "A": "M\u00e1s Nvidia",
+      "B": "Micron",
+      "C": "Fondo de chips",
+      "D": "Venderlo todo"
+    },
+    "A": 12,
+    "B": 10,
+    "C": 1,
+    "D": 2
+  }
+}
