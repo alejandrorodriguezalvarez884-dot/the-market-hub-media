@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="grid">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Cierre</header>
+<main class="reel">
+<p class="kicker in">Anthropic · de dónde viene</p>
+<h1 class="small in">Un mes en bolsa, <span class="g">de 83 a 155</span></h1>
+<div class="card chartcard in">
+  <div class="chart-head"><span class="name">Anthropic<small>Cierre diario, en dólares</small></span></div>
+  <canvas class="chart tall"></canvas>
+  <p class="note">Desde su primer día, el 19 de noviembre · Yahoo Finance; precio de salida, Al Jazeera</p>
+</div>
+<span class="sticker red small pop" data-say="veinticuatro">24 nov · 81,91 $ · bajo el precio de salida</span>
+<span class="sticker green small tilt pop" data-say="máximo">Hoy · ▲ 86,8 % sobre los 83 $</span>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>reelLine("canvas.chart", { series: [{ symbol: "ANT", color: "amber" }], span: "daily", from: "2026-11-19", to: "2026-12-18", unit: "price",
+  draw: [{ to: "2026-11-24", at: 0.2, for: 1.5 }, { say: "hoy", for: 2 }],
+  marks: [{ type: "level", value: 83, say: "ochenta", label: "Salida · 83 $" },
+          { type: "event", when: "2026-11-24", say: "veinticuatro", label: "24 nov · 81,91 $", color: "down" },
+          { type: "event", when: "2026-12-18", say: "máximo", label: "18 dic · 155,07 $" }] });</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="candles">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Cierre</header>
+<main class="reel">
+<p class="kicker in">Los índices</p>
+<h1 class="small in">Tres días <span class="g">en verde</span></h1>
+<div class="card chartcard in">
+  <div class="chart-head"><span class="name">S&amp;P 500<small>Las últimas 10 sesiones · en %</small></span></div>
+  <div id="streak"></div>
+  <p class="note">Cierre de cada día frente al anterior · Yahoo Finance</p>
+</div>
+<span class="sticker green small pop" data-say="medio">S&amp;P 500 · 7.301,33 · ▲ 1,46 %</span>
+<span class="sticker green small tilt pop" data-say="semana">Nasdaq 100 en la semana · ▲ 5,75 %</span>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>reelStreak("#streak", { symbol: "^GSPC", day: "2026-12-18", days: 10, run: 3, label: "3 seguidos", at: 0.2, run_say: "tercer" });</script>
+</body>
+</html>
