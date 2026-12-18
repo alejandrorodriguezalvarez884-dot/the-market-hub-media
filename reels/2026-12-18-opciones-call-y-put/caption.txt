@@ -1,0 +1,21 @@
+QUÉ ES UNA OPCIÓN: LA CALL Y LA PUT, EL DÍA QUE VENCEN
+
+Una opción es un contrato que da el derecho, no la obligación, de comprar (call) o vender (put) una acción a un precio pactado hasta una fecha. Ese derecho se paga: la prima.
+
+▲ Hoy, 18 de diciembre, es el tercer viernes de diciembre: vencen a la vez opciones y futuros sobre acciones e índices (Option Samurai, SoFi). A las 18:07 de España, el S&P 500 sube un 1,59 % (Yahoo Finance).
+· La call se parece a una reserva: pagas por guardar algo a un precio; si sube, lo compras a ese precio; si baja, lo dejas y pierdes lo pagado.
+· La put se parece a un seguro: el derecho a vender a un precio pactado, que vale la diferencia si el precio cae por debajo.
+· Ejemplo con Nvidia, a 138,64 $ a las 18:07: una call a 130 $ que venciera en ese momento valdría 8,64 $; una put a 130 $, nada (cálculo de Market Hub, sin contar la prima; no es el precio de ninguna opción real).
+· En los tres vencimientos trimestrales anteriores de 2026 (20 de marzo, 18 de junio y 18 de septiembre), el SPY, un fondo que copia el S&P 500, movió entre 1,42 y 1,84 veces su volumen medio de las 20 sesiones anteriores (Yahoo Finance; cálculo de Market Hub).
+
+Repaso: la call, derecho a comprar; la put, derecho a vender. Se paga una prima, y al vencer vale la diferencia o vale cero.
+
+¿Para qué crees que alguien compraría una put de una acción que ya tiene? Te leo en comentarios.
+
+Fuentes: Yahoo Finance (cotizaciones y volúmenes del S&P 500, Nvidia y el SPY), Option Samurai y SoFi (fechas y definición del cuádruple vencimiento) y Market Hub (datos de Yahoo Finance), leídos el 18 de diciembre de 2026. Las cifras cambian durante la sesión.
+
+Contenido informativo de The Market Hub. No es una recomendación de inversión.
+
+themarkethub.app
+
+#bolsa #aprende #opciones #nvidia #wallstreet

@@ -1,0 +1,9 @@
+Aprende: las opciones call y put (n.º 21 de la lista), porque hoy, viernes 18 de diciembre, es el tercer viernes de diciembre y vencen a la vez opciones y futuros sobre acciones e índices (el cuádruple vencimiento o «hora bruja»): el concepto que conecta con el día.
+
+- Option Samurai (https://optionsamurai.com/blog/quad-witching-dates-2024): «The quadruple witching dates in 2026 are March 20, June 19, September 18, and December 18». El 19 de junio de 2026 fue festivo (Juneteenth; Yahoo Finance no tiene sesión ese día), y el vencimiento se adelantó al jueves 18; el reel usa el 18 de junio.
+- SoFi (https://www.sofi.com/learn/content/what-is-quadruple-witching/): «Quadruple witching day occurs on the third Friday in March, June, September, and December»; las cuatro: «stock options, index futures, options, and single stock futures».
+- Yahoo Finance, chart API, range=1d interval=5m (data/yahoo-*-today.json) a las 18:07 de España: S&P 500 7.311,27 (cierre anterior 7.196,60, +1,59 %); Nvidia 138,64 $ (137,77 $, +0,63 %); SPY 727,81 $.
+- Yahoo Finance, chart API, range=1y interval=1d, SPY (data/yahoo-SPY-1y.json). Volumen del día del vencimiento entre la media de las 20 sesiones anteriores: 20-mar-2026 163.617.500 / 88.793.975 = 1,84; 18-jun-2026 80.875.700 / 56.761.535 = 1,42; 18-sep-2026 65.395.100 / 39.828.690 = 1,64. En la voz, «entre un cuarenta y un ochenta por ciento más» (+42 % a +84 %).
+- Ejemplo de Nvidia: valor de una call de precio pactado 130 $ si venciera al precio de las 18:07 = 138,64 − 130 = 8,64 $ (valor intrínseco, sin contar la prima pagada); put a 130 $ = 0. No es la cotización de ninguna opción real.
+- Market Hub, /api/public/overview, a las 18:06 de España (data/overview.json): VIX 18,06, −11,4 %.
+- Intento de leer la cadena de opciones de Nvidia en Yahoo Finance: pide autenticación; no se usa.

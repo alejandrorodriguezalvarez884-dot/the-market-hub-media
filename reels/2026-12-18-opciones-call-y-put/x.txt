@@ -1,0 +1,5 @@
+Qué es una opción: el derecho, no la obligación, de comprar (call) o vender (put) una acción a un precio pactado hasta una fecha. Hoy, 18 de diciembre, tercer viernes del mes, vencen a la vez opciones y futuros sobre acciones e índices.
+---
+Ejemplo con Nvidia, a 138,64 $ a las 18:07 de España: una call a 130 $ que venciera en ese momento valdría 8,64 $; una put a 130 $, nada (Yahoo Finance; cálculo de Market Hub, sin la prima).
+---
+En los vencimientos de marzo, junio y septiembre de 2026, el SPY movió entre 1,42 y 1,84 veces su volumen medio de las 20 sesiones anteriores (Yahoo Finance). #Aprende #Bolsa
