@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="grid">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · La semana</header>
+<main class="reel wide" style="right:110px">
+<p class="kicker in">Los sectores · la semana</p>
+<h1 class="small in">Tira <span class="g">la tecnología</span></h1>
+<div id="map"></div>
+<p class="lead dim fade" data-say="tecnología" style="font-size:30px">Fondos sectoriales SPDR, del viernes 11 al 18 · Yahoo Finance</p>
+<div class="duo">
+  <div class="side down in" data-say="Micron"><small><span class="logo"><img src="../../../theme/logos/micron.svg" alt="Micron"></span> Micron · viernes 18</small><span class="fig r">▼ 6,2 %</span><p>Pese a ventas récord</p></div>
+  <div class="side down in" data-say="bono"><small>Bono de EE. UU. a 10 años</small><span class="fig r">4,98 %</span><p>4,88 % el viernes 11</p></div>
+</div>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>reelTiles("#map", { cols: 3, at: 0.2, rows: [["Tecnología", 7.82], ["Eléctricas", 2.77], ["Comunicaciones", 2.71],
+  ["Energía", 2.09], ["Consumo cíclico", 2.08], ["Inmobiliario", 1.68], ["Industria", 1.50], ["Finanzas", 1.10],
+  ["Consumo básico", -0.16], ["Salud", -0.79], ["Materiales", -1.81]] });</script>
+</body>
+</html>
