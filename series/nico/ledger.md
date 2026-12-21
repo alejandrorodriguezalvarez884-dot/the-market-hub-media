@@ -84,16 +84,31 @@ Reel: https://www.instagram.com/reel/DhGCQiohm8V/
 
 | | Respuesta | Qué haría Nico | Encuesta | Comentarios | Total |
 |---|---|---|---|---|---|
-| A | Más Nvidia | buy NVDA with today's 100 euros |  |  |  |
-| B | Micron, después de la caída | buy MU with today's 100 euros |  |  |  |
-| C | Más Oracle | buy ORCL with today's 100 euros |  |  |  |
-| D | Venderlo todo y cobrar la ganancia | sell all NVDA and ORCL at today's open; everything, today's 100 included, stays in cash |  |  |  |
+| A | Más Nvidia | buy NVDA with today's 100 euros | 2 | 0 | 2 |
+| B | Micron, después de la caída | buy MU with today's 100 euros | 1 | 0 | 1 |
+| C | Más Oracle | buy ORCL with today's 100 euros | 2 | 0 | 2 |
+| D | Venderlo todo y cobrar la ganancia | sell all NVDA and ORCL at today's open; everything, today's 100 included, stays in cash | 1 | 0 | 1 |
+
+Votación leída el 2026-12-21T14:45:50+00:00 (UTC): 6 votos en la encuesta, 3 comentarios leídos. Sin ganador (empate o sin votos).
+Lo que hizo Nico: no trade: a tie
+
+## Día 7 · 2026-12-21
+
+Pregunta: Operation 7: what does Nico do today with his 200 euros?
+Reel: https://www.instagram.com/reel/DhNwuKzOHzP/
+
+| | Respuesta | Qué haría Nico | Encuesta | Comentarios | Total |
+|---|---|---|---|---|---|
+| A | Más Nvidia | buy NVDA with the 200 euros in cash |  |  |  |
+| B | Anthropic, tras la caída | buy ANT with the 200 euros in cash |  |  |  |
+| C | Más Oracle | buy ORCL with the 200 euros in cash |  |  |  |
+| D | No tocar nada | no trade: the 200 euros stay in cash |  |  |  |
 
 Votación: aún sin contar.
 
 ## Cómo está hoy
 
-- Puesto de su bolsillo: 1.500,00 €
-- Sin invertir: 100,00 €
+- Puesto de su bolsillo: 1.600,00 €
+- Sin invertir: 200,00 €
 - {"symbol": "NVDA", "name": "Nvidia", "units": 11.1495, "price_usd": 125.75, "eurusd": 1.0804, "cost_eur": 1300.0, "bought": "2026-12-11 (open) 8.593 at 125.73 $ (1.0804); 2026-12-15 (open) 0.8748 at 122.93 $ (1.0754); 2026-12-16 (open) 0.8697 at 123.15 $ (1.0710); 2026-12-17 (open) 0.812 at 131.84 $ (1.0705); price_usd is the average"}
 - {"symbol": "ORCL", "name": "Oracle", "units": 1.0617, "price_usd": 101.38, "eurusd": 1.0764, "cost_eur": 100.0, "bought": "2026-12-14 (open)"}

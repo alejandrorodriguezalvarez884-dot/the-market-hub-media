@@ -1,0 +1,22 @@
+{
+  "A": 2,
+  "B": 1,
+  "C": 2,
+  "D": 1,
+  "comments": 3,
+  "winner": "",
+  "read_utc": "2026-12-21T14:45:50+00:00",
+  "poll": {
+    "total": 6,
+    "options": {
+      "A": "M\u00e1s Nvidia",
+      "B": "Micron",
+      "C": "M\u00e1s Oracle",
+      "D": "Venderlo todo"
+    },
+    "A": 2,
+    "B": 1,
+    "C": 2,
+    "D": 1
+  }
+}

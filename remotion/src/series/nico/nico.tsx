@@ -167,6 +167,13 @@ export const Frame: React.FC<{ day: number; purse: Purse; title?: React.ReactNod
         <rect y="1166" width="1080" height="24" fill="#2c1e17" /><rect y="1166" width="1080" height="2.5" fill="#b89274" opacity="0.6" /><rect y="1190" width="1080" height="730" fill="#07060f" />
         <rect y="1190" width="1080" height="60" fill="#000" opacity="0.6" filter="url(#nk-b6)" />
         {shade(540, 1104, 150, 10, 0.6)}<ellipse cx="540" cy="1100" rx="140" ry="13" fill="#15151d" /><ellipse cx="540" cy="1098" rx="140" ry="12" fill="url(#nk-metal)" />
+        {/* from day 7: the coin he tossed to break the day-6 tie; it landed on its edge, and he left it standing */}
+        {day >= 7 && <g transform="translate(640 1062)">
+          {shade(0, 36, 22, 5, 0.7)}
+          <circle cx="0" cy="18" r="18" fill="#8a6a1a" /><circle cx="-2" cy="18" r="17" fill="#e0b84a" /><circle cx="-2" cy="18" r="12.5" fill="none" stroke="#a8832a" strokeWidth="2" />
+          <text x="-2" y="24" textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight="900" fontSize="15" fill="#8a6a1a">1</text>
+          <circle cx="-2" cy="18" r="17" fill="url(#nk-ball)" opacity="0.7" />
+        </g>}
         {/* an old laptop with candles on it */}
         {shade(170, 1150, 120, 10)}
         <path d="M84 1052 h172 a6 6 0 0 1 6 6 v84 h-184 v-84 a6 6 0 0 1 6 -6 z" fill="#17171f" /><rect x="88" y="1060" width="164" height="78" fill="#07100f" />
