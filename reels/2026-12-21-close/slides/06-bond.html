@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="tape">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Cierre</header>
+<main class="reel">
+<p class="kicker in">El bono</p>
+<h1 class="small in">El 10 años, <span class="y">otra vez sobre el 5 %</span></h1>
+<div class="card chartcard in">
+  <div class="chart-head"><span class="name">Bono de EE. UU. a 10 años<small>Rentabilidad al cierre de cada día, en %</small></span></div>
+  <canvas class="chart tall"></canvas>
+  <p class="note">Yahoo Finance (^TNX)</p>
+</div>
+<span class="sticker amber small pop" data-say="cinco">Lunes 21 · 5,01 %</span>
+<span class="sticker amber small tilt pop" data-say="semanas">Sobre el 5 % por primera vez en dos semanas</span>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>window.SERIES["^TNX"].currency = "";  // a yield in %, not dollars
+reelLine("canvas.chart", { series: [{ symbol: "^TNX", color: "amber" }], span: "daily", from: "2026-10-01", to: "2026-12-21", unit: "price",
+  draw: [{ to: "2026-12-15", at: 0.2, for: 1.8 }, { say: "cinco", for: 1.4 }],
+  marks: [{ type: "level", value: 5, say: "cinco", label: "5 %" }] });</script>
+</body>
+</html>

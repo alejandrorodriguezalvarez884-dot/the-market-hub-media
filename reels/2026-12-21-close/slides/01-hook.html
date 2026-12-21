@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="tape">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Cierre</header>
+<main class="reel">
+<p class="kicker in">Wall Street cierra · lunes 21</p>
+<h1 class="in"><span class="logo"><img src="../../../theme/logos/anthropic.svg" alt="Anthropic"></span> Anthropic,<br><span class="r">su primer día</span></h1>
+<div class="card chartcard in">
+  <div class="chart-head"><span class="name">La sesión<small>Cada 5 minutos · en % · hora de España</small></span></div>
+  <canvas class="chart tall"></canvas>
+  <p class="note">Frente al cierre del viernes 18 · Yahoo Finance</p>
+</div>
+<span class="sticker red small pop" data-say="doce">16:30 · 136,96 $ · ▼ 11,68 %</span>
+<span class="sticker amber small tilt pop" data-say="perdiendo">Cierre · 148,50 $ · ▼ 4,24 %</span>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>reelLine("canvas.chart", { span: "day", day: "2026-12-21", base: "Cierre del viernes",
+  series: [{ symbol: "ANT", label: "Anthropic", color: "amber" }],
+  draw: [{ to: "16:30", at: 0, for: 2.2 }, { say: "cierra", for: 1.6 }],
+  marks: [{ type: "peak", which: "low", say: "doce", label: "16:30" }] });</script>
+</body>
+</html>

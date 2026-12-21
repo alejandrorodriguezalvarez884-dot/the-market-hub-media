@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="grid">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Cierre</header>
+<main class="reel">
+<p class="kicker in">Lo que va en contra</p>
+<h1 class="small in">Las máquinas de chips, <span class="r">a la baja</span></h1>
+<div class="card chartcard in">
+  <div class="chart-head"><span class="name">Hoy, en %<small>Cierre frente al del viernes 18</small></span></div>
+  <div id="bars"></div>
+  <p class="note">KLA, Applied Materials, Lam Research y Nvidia · Yahoo Finance, 22:00 de España</p>
+</div>
+<div class="duo">
+  <div class="side in" data-say="vota"><small>Esta noche · Cámara de EE. UU.</small><span class="fig y">Ley de chips</span><p>Limita la venta de esas máquinas a China</p></div>
+  <div class="side down in" data-say="tercio"><small>Lam Research · último trimestre</small><span class="fig r">35 %</span><p>de sus ventas, en China</p></div>
+</div>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>reelBars("#bars", { rows: [["KLA", -3.78, null, "KLA"], ["Applied", -3.20, null, "Applied"], ["Lam", -3.07, null, "Lam"], ["Nvidia", 0.16, "nvidia"]],
+  hl: ["KLA", "Applied", "Lam"], decimals: 2, at: 0.3 });</script>
+</body>
+</html>
