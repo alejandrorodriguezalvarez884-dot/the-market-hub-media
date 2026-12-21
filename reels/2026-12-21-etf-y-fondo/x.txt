@@ -1,0 +1,5 @@
+Qué es un ETF: una cesta de acciones que se compra y se vende en bolsa como una sola. Un fondo clásico da un precio al día, al cierre (el valor liquidativo); el del ETF cambia mientras la bolsa está abierta (SEC).
+---
+Hoy, primer día de Anthropic en el Nasdaq 100, cae un 8,0 % a las 18:06 de España. El QQQ, el ETF que copia el índice, fue de 680,09 $ a las 15:30 a 673,60 $ a las 16:05 y 674,41 $ a las 18:06 (Yahoo Finance).
+---
+El índice es una lista: los fondos que lo copian suelen comprar en el cierre del viernes, y ese día Anthropic subió un 12,8 %. JPMorgan estima que pesará un 2,78 % (Yahoo Finance). #Aprende #Bolsa

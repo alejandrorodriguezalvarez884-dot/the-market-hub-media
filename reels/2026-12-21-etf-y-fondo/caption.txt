@@ -1,0 +1,20 @@
+QUÉ ES UN ETF Y EN QUÉ SE DIFERENCIA DE UN FONDO
+
+Un ETF es una cesta de acciones que se compra y se vende en bolsa como si fuera una sola. Un fondo de inversión clásico también es una cesta, pero da un solo precio al día, al cierre: el valor liquidativo. El precio del ETF cambia mientras la bolsa está abierta (SEC, Investor.gov).
+
+▼ Hoy, 21 de diciembre, primer día de Anthropic en el Nasdaq 100: a las 18:06 de España cae un 8,0 %, a 142,61 $, tras subir un 12,8 % el viernes (Yahoo Finance).
+▼ El QQQ, el ETF de Invesco que copia el Nasdaq 100, marcaba 680,09 $ en la barra de las 15:30, bajó a 673,60 $ a las 16:05 y estaba en 674,41 $ a las 18:06, un 0,51 % menos que el viernes (Yahoo Finance).
+· Ejemplo: una participación de 100 euros de una cesta de tres empresas lleva 50 de la primera, 30 de la segunda y 20 de la tercera.
+· El índice es una lista: Nasdaq anunció el 11 de diciembre la entrada de Anthropic (sale CoreWeave), y los fondos que lo copian suelen comprar en la subasta de cierre del viernes (The Motley Fool). JPMorgan estima que pesará un 2,78 % del índice (Yahoo Finance, Investing.com).
+
+Repaso: el ETF cotiza como una acción; el fondo clásico, un precio al día; el indexado copia una lista.
+
+¿Sabes qué empresas lleva dentro el fondo o el ETF que tienes? Te leo en comentarios.
+
+Fuentes: SEC (Investor.gov), Yahoo Finance (cotizaciones del QQQ y de Anthropic; Investing.com), The Motley Fool y Market Hub (datos de Yahoo Finance), leídos el 21 de diciembre de 2026. Las cifras cambian durante la sesión.
+
+Contenido informativo de The Market Hub. No es una recomendación de inversión.
+
+themarkethub.app
+
+#bolsa #aprende #etf #fondos #nasdaq
