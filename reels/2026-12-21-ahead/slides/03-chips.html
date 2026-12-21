@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="city">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Próxima semana</header>
+<main class="reel">
+<p class="kicker in">Los chips · el fin de semana</p>
+<h1 class="small in">El Senado <span class="y">limita los chips</span> a China</h1>
+<div class="card chartcard in">
+  <div class="chart-head"><span class="name">La semana pasada<small>Del viernes 11 al viernes 18, en %</small></span></div>
+  <div id="bars"></div>
+  <p class="note">Cierres del viernes · Yahoo Finance</p>
+</div>
+<span class="sticker amber small pop" data-say="unanimidad">Senado: aprobadas por unanimidad</span>
+<span class="sticker small tilt pop" data-say="Cámara">Ahora, la Cámara</span>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>reelBars("#bars", { rows: [["AMD", 22.02, "amd"], ["Nvidia", 10.73, "nvidia"], ["Nasdaq 100", 5.75], ["S&P 500", 3.33]], at: 0.2, step: 0.4, hl: ["AMD", "Nvidia"], decimals: 1 });</script>
+</body>
+</html>

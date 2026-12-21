@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="tape">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Próxima semana</header>
+<main class="reel">
+<p class="kicker in">Futuros · noche del domingo</p>
+<h1 class="in">Casi planos<br><span class="y">tras el rebote</span></h1>
+<div class="card chartcard in">
+  <div class="chart-head"><span class="name">Futuros de Wall Street<small>Contrato de marzo · cada 5 minutos · de 0:10 a 0:58 · en %</small></span></div>
+  <canvas class="chart tall"></canvas>
+  <p class="note">Frente al cierre del viernes 18 · hora de España · Yahoo Finance</p>
+</div>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>reelLine("canvas.chart", { span: "day", unit: "pct", base: "Cierre del viernes",
+  series: [{ symbol: "ESH27.CME", label: "S&P 500", color: "sky" }, { symbol: "YMH27.CBT", label: "Dow Jones", color: "violet" }, { symbol: "NQH27.CME", label: "Nasdaq 100", color: "amber" }],
+  draw: [{ at: 0.1, for: 3.5 }] });</script>
+</body>
+</html>

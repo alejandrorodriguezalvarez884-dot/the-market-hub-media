@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="candles">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Próxima semana</header>
+<main class="reel">
+<p class="kicker in">Hoy · antes de la apertura</p>
+<h1 class="small in"><span class="logo"><img src="../../../theme/logos/anthropic.svg" alt="Anthropic"></span> Anthropic <span class="y">entra en el Nasdaq 100</span></h1>
+<div class="card chartcard in">
+  <div class="chart-head"><span class="name">Anthropic<small>Cierre de cada día desde su salida a bolsa, en dólares</small></span></div>
+  <canvas class="chart low"></canvas>
+  <p class="note">Del 19 de noviembre al 18 de diciembre de 2026 · Yahoo Finance</p>
+</div>
+<div class="duo">
+  <div class="side in" data-say="CoreWeave"><small>Sale del índice</small><span class="fig"><span class="logo"><img src="../../../theme/logos/coreweave.svg" alt="CoreWeave"></span></span><p>Entró en junio</p></div>
+  <div class="side up in" data-say="doble"><small>Frente a su mínimo del 24 nov</small><span class="fig g">▲ 89,3 %</span><p>81,91 $ → 155,07 $</p></div>
+</div>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>reelLine("canvas.chart", { series: [{ symbol: "ANT", label: "Anthropic", color: "amber" }], span: "daily", to: "2026-12-18", unit: "price",
+  draw: [{ at: 0.1, for: 2.5 }],
+  marks: [{ type: "peak", which: "low", say: "mínimo", label: "24 nov · 81,91 $" }] });</script>
+</body>
+</html>
