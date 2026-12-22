@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="grid">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Cierre</header>
+<main class="reel">
+<p class="kicker in">Los chips · de dónde vienen</p>
+<h1 class="small in">Un tercio <span class="r">por debajo</span> de junio</h1>
+<div class="card chartcard in">
+  <div class="chart-head"><span class="name">Índice de semiconductores de Filadelfia<small>Cierre diario, en puntos</small></span></div>
+  <canvas class="chart tall"></canvas>
+  <p class="note">Del 1 de mayo al 22 de diciembre de 2026 · Yahoo Finance</p>
+</div>
+<span class="sticker red small pop" data-say="diez">Su mayor caída desde el 10 de diciembre</span>
+<span class="sticker amber small tilt pop" data-say="tercio">▼ 33,97 % desde su máximo del 22 de junio</span>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>window.SERIES["^SOX"] = { ...window.SERIES["^SOX"], currency: "" }; // an index, in points
+reelLine("canvas.chart", { series: [{ symbol: "^SOX", color: "amber" }], span: "daily", from: "2026-05-01", to: "2026-12-22", unit: "price",
+  draw: [{ to: "2026-12-21", at: 0.2, for: 2.2 }, { say: "aun", for: 1.2 }],
+  marks: [{ type: "event", when: "2026-06-22", say: "junio", label: "22 jun · 14.634,72" },
+          { type: "event", when: "2026-12-22", say: "aun", label: "Hoy · 9.662,63" }] });</script>
+</body>
+</html>
