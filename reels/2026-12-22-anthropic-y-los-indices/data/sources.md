@@ -1,0 +1,3 @@
+A fondo: Anthropic cotiza al calendario de los índices, porque la pregunta del mercado esta semana es Anthropic tras entrar en el Nasdaq 100 (−4,2 % el lunes y −7,7 % hoy a las 18:06, tras +12,8 % el viernes), y A fondo no la ha tratado; no repite tesis ni empresas de las últimas cuatro semanas (los chips y Washington, el 17, va de Nvidia, AMD y Micron). El anuncio del Nasdaq 100 llegó tras el cierre del 3 de diciembre (Financial Advisor: la reacción fue el viernes 4 en horario asiático), por eso no se cuenta el 3 como día de índices; el +11,0 % del 27 de noviembre queda entre las «otras 18 sesiones».
+
+Fuentes: las de script.md (sources), leídas el 22 de diciembre de 2026 entre las 18:06 y las 18:20 de España.
