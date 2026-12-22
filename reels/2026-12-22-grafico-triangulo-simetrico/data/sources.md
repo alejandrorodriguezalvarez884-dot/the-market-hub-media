@@ -1,0 +1,4 @@
+Lee el gráfico: triángulo simétrico de AMD (feb.–ago. 2024), porque el último (doble techo de Tesla, 17 de diciembre) se cumplió y tocaba uno que falló; el triángulo simétrico no había salido, no es el patrón de los dos últimos (cruce de la muerte, doble techo) y AMD no es de los cinco últimos valores (Tesla, Alphabet, Nvidia, Broadcom, ASML). Elegido con un escaneo de velas diarias de Yahoo Finance de unos 55 valores e índices (al menos dos máximos más bajos y dos mínimos más altos, todo cierre dentro, ruptura al cierre de más de un 3 % y vuelta al otro lado en menos de 20 sesiones), leído el 22 de diciembre de 2026.
+
+- Yahoo Finance, velas diarias de AMD: https://finance.yahoo.com/quote/AMD/history/ (data/candles.json)
+- StockCharts ChartSchool, Symmetrical Triangle: https://chartschool.stockcharts.com/table-of-contents/chart-analysis/chart-patterns/symmetrical-triangle (leída el 22 de diciembre de 2026)
