@@ -100,6 +100,18 @@ export const Frame: React.FC<{ day: number; purse: Purse; title?: React.ReactNod
             <text x="400" y="150" textAnchor="middle" fontFamily="Bradley Hand, Comic Sans MS, cursive" fontWeight="700" fontSize="11" fill="#22203a">CADA</text>
             <text x="400" y="166" textAnchor="middle" fontFamily="Bradley Hand, Comic Sans MS, cursive" fontWeight="700" fontSize="11" fill="#c5362e">5 MIN</text>
           </g>}
+          {/* from day 8 (22 Dec, the Christmas lottery draw): the office lottery ticket, pinned to the wall; it won nothing */}
+          {day >= 8 && <g transform="rotate(-6 506 150)">
+            <rect x="466" y="126" width="88" height="52" fill="#000" opacity="0.45" filter="url(#nk-b6)" />
+            <rect x="460" y="118" width="88" height="52" fill="#efe6cf" /><rect x="460" y="118" width="88" height="12" fill="#3f6fb0" opacity="0.85" />
+            <path d="M460 170 h88" stroke="#000" strokeOpacity="0.15" strokeWidth="2" strokeDasharray="3 3" />
+            <text x="504" y="127.5" textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight="900" fontSize="7.5" fill="#efe6cf">LOTERÍA · 22 DIC</text>
+            <text x="504" y="152" textAnchor="middle" fontFamily="Georgia, serif" fontWeight="700" fontSize="18" fill="#22203a">48213</text>
+            <text x="504" y="164" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontWeight="700" fontSize="7" fill="#6b668f">DÉCIMO · 20 €</text>
+            <path d="M460 118 h88 v52 z" fill="#fff" opacity="0.08" />
+            <circle cx="504" cy="121" r="3.5" fill="#c5362e" /><circle cx="503" cy="120" r="1.2" fill="#fff" opacity="0.7" />
+            <text x="540" y="186" textAnchor="middle" fontFamily="Bradley Hand, Comic Sans MS, cursive" fontWeight="700" fontSize="12" fill="#c5362e" transform="rotate(8 540 184)">nada</text>
+          </g>}
           <rect x="566" y="214" width="470" height="26" fill="#000" opacity="0.5" filter="url(#nk-b6)" />
           <rect x="560" y="198" width="476" height="14" fill="#3a2a22" /><rect x="560" y="198" width="476" height="3" fill="#7a5a44" /><rect x="560" y="210" width="476" height="5" fill="#1d130f" />
           {[580, 682, 784].map((x) => (
