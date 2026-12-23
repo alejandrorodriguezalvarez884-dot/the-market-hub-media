@@ -9,7 +9,7 @@
     "from": "2026-12-14",
     "note": "every day Wall Street trades he has 100 euros more to buy with: into what he holds, split, or something new (the owner, 2026-12-11)"
   },
-  "put_in": 1700.0,
+  "put_in": 1800.0,
   "cash": 100.0,
   "positions": [
     {
@@ -33,17 +33,17 @@
     {
       "symbol": "ANT",
       "name": "Anthropic",
-      "units": 1.4614,
-      "price_usd": 146.59,
+      "units": 2.1972,
+      "price_usd": 146.25,
       "eurusd": 1.0711,
-      "cost_eur": 200.0,
-      "bought": "2026-12-21 (open)"
+      "cost_eur": 300.0,
+      "bought": "2026-12-21 (open) 1.4614 at 146.59 $ (1.0711); 2026-12-22 (open) 0.7358 at 145.56 $ (1.0711); price_usd is the average"
     }
   ],
   "cast": {
-    "Nico": "knows nothing about the stock market; earns 2,000 euros a month and saves about 1,000; bought three air fryers in the sales; a day trader since 2026-12-11, by his own decision: a trade every day; on day 7, after a tie, he tossed a coin to break it and it landed on its edge (the coin stays standing on the desk); on day 8 (22 Dec, the Christmas lottery) his office lottery ticket won nothing, not even the refund; it is pinned on the wall with 'nada'",
-    "el cuñado": "his brother-in-law, sure of everything; told him Nvidia was at half price; signed 'tu asesor' after Nvidia rose; voted Nvidia on day 2, Oracle won and rose while Nvidia fell: he did not write, only 'en línea'; then said Oracle was luck; on day 4 Nvidia (his) won and he celebrated ('¿Lo veis?') before it fell 3 % at Tuesday's close; then forwarded Trump's 'I don't bet on the wrong horse' and brought Nico a toy horse, 'por si acaso'; on day 5, with Nvidia +8.5 %, he sent a six-minute voice message (6:02) that Nico has not played; on day 6, after Micron fell 8.3 %, a nine-second voice message: he already knew about Micron; on day 7 his new theory was Anthropic ('la compran todos los fondos' before it joined the Nasdaq 100); it fell 8.3 % on its first day inside, and he is 'en línea' without writing; on day 8 Anthropic (his) won the vote and closed Monday at 148.50, above Nico's 146.59: he sent the screenshot ('¿Lo veis?') and deleted it on Tuesday morning when it fell 4.9 %",
-    "su madre": "Nico's mother; offered 15 euros for the air fryer he has for sale (day 3); on day 4 she no longer wants the air fryer: she asks about Oracle; on day 5 she asks how much you need to start; on day 6 she asks whether you can start with 100 euros, and Nico sends her the two-hour course; on day 7 she has started the course: she is at minute four; day 8: minute twelve, she asks what a candle is"
+    "Nico": "knows nothing about the stock market; earns 2,000 euros a month and saves about 1,000; bought three air fryers in the sales; a day trader since 2026-12-11, by his own decision: a trade every day; on day 7, after a tie, he tossed a coin to break it and it landed on its edge (the coin stays standing on the desk); on day 8 (22 Dec, the Christmas lottery) his office lottery ticket won nothing, not even the refund; it is pinned on the wall with 'nada'; on day 9 (23 Dec) a bar of turrón for tomorrow's Christmas Eve dinner at his mother's sits on his desk, already started",
+    "el cuñado": "his brother-in-law, sure of everything; told him Nvidia was at half price; signed 'tu asesor' after Nvidia rose; voted Nvidia on day 2, Oracle won and rose while Nvidia fell: he did not write, only 'en línea'; then said Oracle was luck; on day 4 Nvidia (his) won and he celebrated ('¿Lo veis?') before it fell 3 % at Tuesday's close; then forwarded Trump's 'I don't bet on the wrong horse' and brought Nico a toy horse, 'por si acaso'; on day 5, with Nvidia +8.5 %, he sent a six-minute voice message (6:02) that Nico has not played; on day 6, after Micron fell 8.3 %, a nine-second voice message: he already knew about Micron; on day 7 his new theory was Anthropic ('la compran todos los fondos' before it joined the Nasdaq 100); it fell 8.3 % on its first day inside, and he is 'en línea' without writing; on day 8 Anthropic (his) won the vote and closed Monday at 148.50, above Nico's 146.59: he sent the screenshot ('¿Lo veis?') and deleted it on Tuesday morning when it fell 4.9 %; on day 9 Anthropic (his again) won, fell 7.2 % on Tuesday and rebounded 5.9 % on Wednesday: he sent the same Monday screenshot again; he will be at Christmas Eve dinner at Nico's mother's",
+    "su madre": "Nico's mother; offered 15 euros for the air fryer he has for sale (day 3); on day 4 she no longer wants the air fryer: she asks about Oracle; on day 5 she asks how much you need to start; on day 6 she asks whether you can start with 100 euros, and Nico sends her the two-hour course; on day 7 she has started the course: she is at minute four; day 8: minute twelve, she asks what a candle is; day 9: hosts Christmas Eve dinner on the 24th, with the brother-in-law"
   },
   "learned": [
     "A fall of 47.5 % needs a rise of 90.5 % to be undone (day 1, Nvidia)",
@@ -53,22 +53,25 @@
     "A gain he has not sold is a gain not yet cashed (unrealised): his 10.3375 NVDA were worth 1,184 euros at Wednesday's close and 1,293 at 15:45 on Thursday (+109) without selling anything; it changes every five minutes, and on Tuesday it went the other way (day 5)",
     "Guidance: besides the quarter's results a company gives a forecast for the next one, and the market looks ahead: Micron sold 63.61 bn $ against 62.12 bn expected, forecast about 68 bn for the next quarter when some hoped for more than 70 bn, and fell 8.3 % on Friday (day 6)",
     "An index fund does not choose, it copies a list: when Anthropic joined the Nasdaq 100 (announced 11 Dec), funds like QQQ had to buy it and did so in Friday's closing auction (JPMorgan: about 12.8 bn $); it rose 12.8 % on Friday and fell 8.3 % on Monday, its first day inside: a purchase everybody knew was coming was already in the price (day 7)",
-    "The opening gap: the session closes, the news does not. The House passed the AI chip export bills on Monday 21 Dec (331-0); Nvidia closed at 141.44 $ and opened on Tuesday at 135.02 $ (-4.5 %) without trading in between in the session; the first price of the next day already holds the news, and his trades are done right there, at the open (day 8)"
+    "The opening gap: the session closes, the news does not. The House passed the AI chip export bills on Monday 21 Dec (331-0); Nvidia closed at 141.44 $ and opened on Tuesday at 135.02 $ (-4.5 %) without trading in between in the session; the first price of the next day already holds the news, and his trades are done right there, at the open (day 8)",
+    "The lock-up: those who held Anthropic before its listing cannot sell for a while; up to 303 million shares can be sold from 5 Jan 2027 (early holders up to 6 % of theirs); on 15 Dec another 303 million were freed and the share rose 4.88 % (24/7 Wall St., 21 Dec); the January lock-ups were named among Tuesday's reasons (The Motley Fool) (day 9)"
   ],
   "thread": {
-    "where": "Day 8 (Tue 22 Dec 2026): operation 7 went to Anthropic (B, 4 of 7 poll votes; A 1, C 0, D 2; no comments): Nico bought 1.4614 ANT at Monday's open (146.59 $, 200 euros at 1.0711). The House passed the AI chip export bills Monday, 331-0, to Trump; Tuesday Nvidia opened 4.5 % below Monday's close (141.44 -> 135.02), 135.47 at 15:45. He holds 11.1495 NVDA (avg 125.75, +7.7 %), 1.0617 ORCL (116.99, +15.4 %), 1.4614 ANT (141.26, -3.6 %). Savings 1,819 euros at 15:45 against 1,700 put in (+7.0 %), 100 in cash. He learned the opening gap. Operation 8, with today's 100 euros at Tuesday's open: A more Nvidia, B more Anthropic, C the chip fund SMH, D sell everything. Day 9 (Wed 23 Dec) counts it.",
+    "where": "Day 9 (Wed 23 Dec 2026): operation 8 went to Anthropic again (B, 4 of 5 poll votes; A 1): Nico bought 0.7358 ANT at Tuesday's open (145.56 $, 100 euros at 1.0711); it closed Tuesday at 137.85 (-7.2 %) and is 146.01 at 15:47 Wednesday, back at his price. He holds 11.1495 NVDA (avg 125.75; 135.96, +8.1 %), 1.0617 ORCL (101.38; 118.32, +16.7 %), 2.1972 ANT (avg 146.25; 146.01, -0.2 %). Savings 1,939 euros at 15:47 against 1,800 put in (+7.7 %), 100 in cash. He learned the lock-up (5 Jan, up to 303 million ANT shares). Operation 9, with today's 100 euros at Wednesday's open: A more Anthropic, B more Nvidia, C the Nasdaq 100 fund QQQ, D no trade. Day 10 (Thu 24 Dec, Wall Street closes 13:00 New York) counts it; Friday 25 shut, no episode.",
     "open_ends": [
-      "What won operation 8 and how it went at Tuesday's open price (first 5-minute bar of 22 Dec: NVDA 135.02, ANT 145.56, SMH 442.04, ORCL 117.60, EURUSD 1.0711); A to C spend the 100 euros in cash; D sells everything",
-      "The chip export bills: passed by the Senate (unanimous) and the House (331-0, Monday 21 Dec); now with Trump; China criticised them (Yahoo Finance live, 22 Dec); ASML warned about servicing in China (CNBC)",
-      "Anthropic: bought at 146.59, closed Monday 148.50, -4.9 % Tuesday (141.26)",
-      "Wednesday 23 Dec: US data to check (PCE, GDP); Thursday 24 Wall Street closes early; Friday 25 shut (no episode) - verify times in the run",
-      "His mother is at minute twelve of the two-hour course and asks what a candle is",
-      "The brother-in-law's six-minute voice message (day 5) is still unplayed; on day 8 he sent and deleted a screenshot of Anthropic's Monday close",
+      "What won operation 9 and how it went at Wednesday's open (first 5-minute bar of 23 Dec: ANT 143.97, NVDA 134.50, QQQ 668.27, EURUSD 1.0676 at 14:30 UTC in reels/2026-12-23-nico-dia-9/data/series.js); A to C spend the 100 euros in cash; D keeps them",
+      "Anthropic's lock-ups: 5 Jan (up to 303 million shares), 19 Jan and 2 Feb (about 353 million each; check the figures); first results expected early 2027",
+      "The chip export bills: passed by Congress, Trump 'We'll see' (ABC News, 23 Dec); signature or veto still open",
+      "Core PCE for November 3.4 % (highest since Nov 2023); CME FedWatch put an 82.7 % chance on a Fed hike in January (Yahoo Finance live, 23 Dec)",
+      "Thursday 24 Dec Wall Street closes at 13:00 New York (19:00 Madrid); Friday 25 shut: no episode; next after day 10 is Monday 28",
+      "Christmas Eve dinner at his mother's on the 24th, with the brother-in-law; the turrón already started",
+      "His mother: last seen at minute twelve of the course asking what a candle is (day 8); not shown on day 9",
+      "The brother-in-law's six-minute voice message (day 5) is still unplayed; he re-sent Monday's Anthropic screenshot on day 9",
       "A comment suggested BlackBerry (day 6), not used yet",
       "The sticky note 'NO MIRAR CADA 5 MIN' (drawn from day 6): he keeps looking"
     ],
     "jokes": {
-      "el cuñado": "sure of everything; Nvidia was his; signed 'tu asesor'; went quiet when Oracle won; on day 4 '¿Lo veis?' and Nvidia fell 3 %; then the toy horse 'por si acaso'; day 5 a 6:02 voice message Nico has not played; day 6, after Micron fell 8.3 %, a 0:09 one: he already knew about Micron; day 7, Anthropic 'la compran todos los fondos', and it fell 8.3 % on Monday: online, not writing; day 8, Anthropic won, closed Monday above Nico's price: screenshot '¿Lo veis?', deleted Tuesday morning after the 4.9 % fall",
+      "el cuñado": "sure of everything; Nvidia was his; signed 'tu asesor'; went quiet when Oracle won; on day 4 '¿Lo veis?' and Nvidia fell 3 %; then the toy horse 'por si acaso'; day 5 a 6:02 voice message Nico has not played; day 6, after Micron fell 8.3 %, a 0:09 one: he already knew about Micron; day 7, Anthropic 'la compran todos los fondos', and it fell 8.3 % on Monday: online, not writing; day 8, Anthropic won, closed Monday above Nico's price: screenshot '¿Lo veis?', deleted Tuesday morning after the 4.9 % fall; day 9, Anthropic fell 7.2 % Tuesday and came back Wednesday: he re-sent the same Monday screenshot ('La misma. La del lunes'); he is coming to Christmas Eve dinner",
       "las freidoras": "three, bought in the sales, in their boxes on the shelf; one has a 'SE VENDE' note since day 2 and his mother's '¿15 €?' since day 3; on day 4 she no longer wants it",
       "el caballo": "from day 4, a toy horse with a red saddle and a gift bow on the middle air-fryer box; a paper crown from day 5",
       "el diploma": "a two-hour trading course on video, framed on the wall; on day 6 Nico sends the course to his mother; day 7, his mother is at minute four",
@@ -76,7 +79,8 @@
       "la moneda": "from day 7, a coin standing on its edge on the desk, by the monitor's foot: he tossed it to break the day-6 tie and it landed on its edge",
       "la mesa": "energy drinks, cold noodles, a lava lamp, a waving cat, a rubber duck, a note that says 'comprar pan' (still not bought)",
       "su madre": "from the air fryer (15 euros, day 3) to Oracle (day 4) to 'how much do you need to start?' (day 5) to 'can you start with 100 euros?' and the course (day 6) to the course itself, minute four (day 7) to minute twelve, '¿qué es una vela?' (day 8)",
-      "el décimo": "from day 8 (22 Dec, the Christmas lottery draw): the office lottery ticket (a fictional number, 48213) pinned on the wall by the sticky note, 'nada' written under it; not even the refund"
+      "el décimo": "from day 8 (22 Dec, the Christmas lottery draw): the office lottery ticket (a fictional number, 48213) pinned on the wall by the sticky note, 'nada' written under it; not even the refund",
+      "el turrón": "from day 9 (23 Dec): a bar of turrón, half unwrapped, on the desk in front of the waving cat; meant for Christmas Eve dinner at his mother's, already started"
     }
   },
   "episodes": [
@@ -528,10 +532,71 @@
           "does": "sell all NVDA, ORCL and ANT at today's open; everything, today's 100 included, stays in cash"
         }
       },
-      "votes": null,
-      "done": null,
+      "votes": {
+        "poll": {
+          "A": 1,
+          "B": 4,
+          "C": 0,
+          "D": 0
+        },
+        "comments": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0
+        },
+        "total": {
+          "A": 1,
+          "B": 4,
+          "C": 0,
+          "D": 0
+        },
+        "poll_voters": 5,
+        "comments_read": 0,
+        "winner": "B",
+        "read_utc": "2026-12-23T14:45:46+00:00"
+      },
+      "done": {
+        "answer": "B",
+        "what": "bought ANT with the 100 euros in cash (107.11 dollars)",
+        "units": 0.7358,
+        "price_usd": 145.56,
+        "eurusd": 1.0711,
+        "read_at": "2026-12-23T14:45:58Z (Yahoo Finance, first 5-minute bar of 2026-12-22, 14:30 UTC, ANT and EURUSD=X; make reeldata in reels/2026-12-23-nico-dia-9/data/series.js)"
+      },
       "status": "made and published 2026-12-22 by the routine, by the API with Facebook Login, with a poll under its caption",
       "published": "https://www.instagram.com/reel/DhQWIzSBVl4/"
+    },
+    {
+      "day": 9,
+      "date": "2026-12-23",
+      "folder": "2026-12-23-nico-dia-9",
+      "told": "Anthropic won operation 8 (B, 4 of 5 poll votes; A 1, C 0, D 0; no comments): Nico bought 0.7358 ANT at Tuesday's open (145.56 $, 100 euros at 1.0711), now 2.1972 at an average of 146.25. It closed Tuesday at 137.85 (-7.17 %: the chip export bills dragged AI and chip stocks, profit-taking; The Motley Fool) and is 146.01 at 15:47 Wednesday (+5.9 %), back at his price (-0.2 % on his average). Nvidia 135.96 (+0.8 %, +8.1 % on its average), Oracle 118.32 (+16.7 %). Trump on signing the chip bill: 'We'll see' (ABC News). Savings 1,939 euros against 1,800 put in (+7.7 %), 100 in cash, euro 1.0671. The brother-in-law sent Monday's screenshot again. A bar of turrón appears on the desk.",
+      "learned": "The lock-up: early holders cannot sell for a while; on 5 Jan up to 303 million Anthropic shares can be sold; on 15 Dec the same happened and the share rose.",
+      "decision": {
+        "question": "Operation 9: what does Nico do today with his 100 euros?",
+        "price": "the open of 2026-12-23 (the first bar of that session, Yahoo Finance)",
+        "A": {
+          "says": "Más Anthropic",
+          "does": "buy ANT with today's 100 euros"
+        },
+        "B": {
+          "says": "Más Nvidia",
+          "does": "buy NVDA with today's 100 euros"
+        },
+        "C": {
+          "says": "Fondo Nasdaq 100 (Invesco QQQ)",
+          "does": "buy QQQ with today's 100 euros"
+        },
+        "D": {
+          "says": "No tocar nada",
+          "does": "no trade: the 100 euros stay in cash"
+        }
+      },
+      "votes": null,
+      "done": null,
+      "status": "made and published 2026-12-23 by the routine, by the API with Facebook Login, with a poll under its caption",
+      "published": "https://www.instagram.com/reel/DhS6FjNA_VE/"
     }
   ]
 }

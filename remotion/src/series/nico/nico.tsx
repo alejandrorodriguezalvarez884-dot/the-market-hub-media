@@ -228,6 +228,15 @@ export const Frame: React.FC<{ day: number; purse: Purse; title?: React.ReactNod
           <rect x="24" y="56" width="36" height="8" rx="4" fill="#c5362e" /><circle cx="42" cy="68" r="7" fill="#d9a520" /><circle cx="40" cy="66" r="2.5" fill="#fff2b0" />
           <g transform={`rotate(${wave} 68 62)`}><rect x="60" y="20" width="17" height="46" rx="8" fill="#f1efe9" /><circle cx="68" cy="22" r="11" fill="#f1efe9" /><rect x="60" y="20" width="17" height="46" rx="8" fill="url(#nk-cyl)" opacity="0.35" /></g>
         </g>
+        {/* from day 9 (23 Dec): a bar of turrón, half unwrapped, in front of the cat; for tomorrow's dinner at his mother's, already started */}
+        {day >= 9 && <g transform="translate(838 1146) rotate(-4)">
+          {shade(52, 22, 58, 6, 0.7)}
+          <path d="M0 8 h104 l6 -8 h-104 z" fill="#e8d6a8" /><path d="M0 8 h104 v12 h-104 z" fill="#d9c08a" />
+          {[12, 30, 47, 66, 84].map((x, i) => <ellipse key={x} cx={x} cy={i % 2 ? 13 : 15} rx="5" ry="3" fill="#a5672e" />)}
+          <path d="M44 -2 h66 l-6 8 v14 h-60 z" fill="#c5362e" /><path d="M44 6 h60 v14 h-60 z" fill="#a8261f" />
+          <rect x="44" y="9" width="60" height="5" fill="#e0b84a" /><path d="M44 6 h60 v14 h-60 z" fill="url(#nk-cyl)" opacity="0.5" />
+          <path d="M44 -2 l-6 10 v12" fill="none" stroke="#e0b84a" strokeWidth="1.5" opacity="0.8" />
+        </g>}
         {/* the duck */}
         {shade(984, 1158, 36, 7)}
         <g transform="translate(950 1102)">

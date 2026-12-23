@@ -1,0 +1,25 @@
+{
+  "id": "17907706695375491",
+  "url": "https://www.instagram.com/reel/DhS6FjNA_VE/",
+  "uploaded_utc": "2026-12-23T15:05:31+00:00",
+  "cover_ms": 13200,
+  "cover": "cover.jpg",
+  "api": "facebook",
+  "poll": [
+    "Más Anthropic",
+    "Más Nvidia",
+    "Fondo Nasdaq 100",
+    "No tocar nada"
+  ],
+  "code": "DhS6FjNA_VE",
+  "title": "\"Nico y la caída, día 9: más Anthropic, cae un 7 % y vuelve a su precio; el 5 de enero, el lock-up\"",
+  "x": {
+    "ids": [
+      "2135753726161817787",
+      "2135753728380522519",
+      "2135753730184143081"
+    ],
+    "url": "https://x.com/the_market_hub_/status/2135753726161817787",
+    "posted_utc": "2026-12-23T15:05:44+00:00"
+  }
+}
