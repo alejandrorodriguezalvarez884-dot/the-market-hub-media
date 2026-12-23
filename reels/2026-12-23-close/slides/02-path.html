@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="grid">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Cierre</header>
+<main class="reel">
+<p class="kicker in">Los chips · de dónde vienen</p>
+<h1 class="small in">Del <span class="r">golpe</span> de ayer al <span class="g">rebote</span></h1>
+<div class="card chartcard in">
+  <div class="chart-head"><span class="name">Índice de semiconductores de Filadelfia<small>Cada sesión, en %</small></span></div>
+  <div id="streak"></div>
+  <p class="note">Cierres diarios · Yahoo Finance</p>
+</div>
+<span class="sticker red small pop" data-say="hundió">Martes 22 · ley de chips a China · ▼ 4,57 %</span>
+<span class="sticker green small tilt pop" data-say="rebota">Hoy · 9.831,26 · ▲ 1,75 %</span>
+</main>
+<script src="../data/series.js"></script>
+<script src="../data/tuesday.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>reelStreak("#streak", { symbol: "^SOX", days: 10, day: "2026-12-23", run: 2, label: "Ayer y hoy", at: 0.3, run_say: "Hoy" });</script>
+</body>
+</html>

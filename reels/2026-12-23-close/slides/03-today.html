@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="candles">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Cierre</header>
+<main class="reel">
+<p class="kicker in">Quién rebota</p>
+<h1 class="small in"><span class="logo"><img src="../../../theme/logos/anthropic.svg" alt="Anthropic"></span>Anthropic, <span class="g">la que más</span></h1>
+<div class="card chartcard in">
+  <div class="chart-head"><span class="name">Hoy, en %<small>Cierre frente al del martes 22</small></span></div>
+  <div id="bars"></div>
+  <p class="note">Yahoo Finance, al cierre de las 22:00 de España</p>
+</div>
+<div class="duo">
+  <div class="side down in" data-say="perdido"><small>Anthropic · lunes y martes</small><span class="fig r">▼ 11 %</span><p>de 155,07 a 137,85 $</p></div>
+  <div class="side up in" data-say="Nasdaq"><small>Nasdaq 100 · hoy</small><span class="fig g">El n.º 1</span><p>la que más sube del índice</p></div>
+</div>
+</main>
+<script src="../data/series.js"></script>
+<script src="../data/tuesday.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>reelBars("#bars", { rows: [["Anthropic", 10.92, "anthropic", "Anthropic"], ["Nvidia", 4.36, "nvidia", "Nvidia"], ["Semiconductores", 1.75, null, "Nvidia"], ["Nasdaq 100", 1.22, null, "quinientos"], ["S&P 500", 0.82, null, "quinientos"]],
+  hl: ["Anthropic", "Nvidia"], decimals: 2, at: 0.3 });</script>
+</body>
+</html>
