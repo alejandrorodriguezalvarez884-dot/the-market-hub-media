@@ -1,0 +1,4 @@
+Lee el gráfico: cruce dorado de Disney (DIS), 4 de enero de 2024, uno que se cumplió: el último (triángulo simétrico de AMD, 22 de diciembre) falló; ni triángulo ni doble techo (los dos últimos patrones); ningún valor de los cinco últimos (AMD, Tesla, Alphabet, Nvidia, Broadcom); el cruce de medias solo salió una vez (el de la muerte de Alphabet, que falló). Elegido de un escaneo de cruces al alza tras una caída de más del 20 %, sin cruce de vuelta en 60 sesiones, en 40 valores grandes e índices (Yahoo Finance, 7 años).
+
+- Yahoo Finance, velas diarias de DIS: data/candles.json, leídas el 2026-12-23 a las 11:04 UTC | https://finance.yahoo.com/quote/DIS/history/
+- StockCharts ChartSchool, Moving Averages - Simple and Exponential (golden cross, death cross, señales tardías, whipsaws), leída el 2026-12-23 | https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-overlays/moving-averages-simple-and-exponential

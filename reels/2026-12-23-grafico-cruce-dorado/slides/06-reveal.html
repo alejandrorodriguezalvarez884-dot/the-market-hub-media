@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- The answer: a close under the mean, then +11.5 % in a day and +25.5 % in 40 sessions -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+<link rel="stylesheet" href="../../../theme/chart.css">
+</head>
+<body class="light chart-reel" data-bg="plain">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Lee el gráfico</header>
+<main class="reel">
+<p class="kicker green in">La respuesta</p>
+<h1 class="in">Lo que <span class="hl" data-say="cuatro">pasó</span></h1>
+<p class="secret">Valor <i></i> Fechas <i></i></p>
+<div class="plot"><canvas class="chart"></canvas></div>
+<p class="source">Velas diarias reales · Yahoo Finance</p>
+</main>
+<script src="../data/candles.js"></script>
+<script src="../data/episode.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/chart.js"></script>
+<script>
+reelChart("canvas.chart", chartOf({
+  show: [{ to: EPISODE.ask }, { to: EPISODE.dip, say: "cuatro", for: 0.8 }, { to: EPISODE.jump, say: "febrero", for: 1.6 }, { to: EPISODE.forty, say: "cuarenta", for: 1.6 }],
+  marks: [
+    ...bothMeans(EPISODE.ask),
+    maLine(200, EPISODE.forty, { say: "cuatro", for: 5.5 }, EPISODE.ask),
+    maLine(50, EPISODE.forty, { say: "cuatro", for: 5.5 }, EPISODE.ask),
+    { type: "ring", day: EPISODE.dip, where: "close", r: 28, color: "down", label: "Bajo la media", side: "below", say: "debajo" },
+    { type: "ring", day: EPISODE.jump, where: "close", r: 30, color: "up", label: "+11,5 % en un día", side: "above", say: "once" },
+    { type: "move", from: [EPISODE.ask, EPISODE.askClose], to: [EPISODE.forty, EPISODE.fortyClose], color: "up", say: "veinticinco", for: 1 },
+    { type: "note", day: EPISODE.forty, price: 118, text: "+25,5 % en 40 sesiones", color: "up", side: "above", size: 28, say: "veinticinco+0.6" },
+  ],
+}));
+</script>
+</body>
+</html>

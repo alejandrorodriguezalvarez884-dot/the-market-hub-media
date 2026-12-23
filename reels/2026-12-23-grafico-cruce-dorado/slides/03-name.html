@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- The pattern's name: the 50-session mean over the 200-session one, a golden cross -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+<link rel="stylesheet" href="../../../theme/chart.css">
+</head>
+<body class="light chart-reel" data-bg="plain">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Lee el gráfico</header>
+<main class="reel">
+<p class="kicker in">El patrón</p>
+<h1 class="small in">Un <span class="hl" data-say="cruce">cruce dorado</span></h1>
+<p class="secret">Valor <i></i> Fechas <i></i></p>
+<div class="choices"><span class="sticker green pop" data-say="alcista">Cruce alcista</span></div>
+<div class="plot"><canvas class="chart"></canvas></div>
+<p class="source">Velas diarias reales · Yahoo Finance</p>
+</main>
+<script src="../data/candles.js"></script>
+<script src="../data/episode.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/chart.js"></script>
+<script>
+reelChart("canvas.chart", chartOf({
+  show: [{ to: EPISODE.ask }],
+  marks: [
+    ...bothMeans(EPISODE.ask),
+    { type: "note", day: "2023-11-20", price: 80, text: "Media de 50", color: "sky", side: "below", size: 26, say: "cincuenta" },
+    { type: "note", day: "2023-06-20", price: 99, text: "Media de 200", color: "amber", side: "above", size: 26, say: "doscientas" },
+    { type: "ring", day: EPISODE.ask, price: EPISODE.askMean, r: 36, color: "up", label: "Cruce", side: "below", say: "encima" },
+  ],
+}));
+</script>
+</body>
+</html>

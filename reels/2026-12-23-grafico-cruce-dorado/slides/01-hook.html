@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- The hook: a fall of 23 %, a rebound and the short mean crossing over the long one; the question -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+<link rel="stylesheet" href="../../../theme/chart.css">
+</head>
+<body class="light chart-reel" data-bg="plain">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Lee el gráfico</header>
+<main class="reel">
+<p class="kicker in">Lee el gráfico</p>
+<h1 class="in">¿Qué pasó <span class="hl" data-say="paso">después</span>?</h1>
+<p class="secret fade">Valor <i></i> Fechas <i></i></p>
+<div class="plot"><canvas class="chart"></canvas></div>
+<p class="source">Velas diarias reales · Yahoo Finance</p>
+</main>
+<script src="../data/candles.js"></script>
+<script src="../data/episode.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/chart.js"></script>
+<script>
+reelChart("canvas.chart", chartOf({
+  show: [{ to: EPISODE.trough, at: 0, for: 2.6 },
+         { to: EPISODE.ask, say: "rebota", for: 2.2 }],
+  marks: [
+    maLine(200, EPISODE.ask, { say: "linea", for: 1.4 }),
+    maLine(50, EPISODE.ask, { say: "linea+0.4", for: 1.4 }),
+    { type: "note", day: EPISODE.ask, price: 97, text: "¿Y ahora?", color: "ink", say: "paso" },
+  ],
+}));
+</script>
+</body>
+</html>
