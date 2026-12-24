@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="tape">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Cierre</header>
+<main class="reel">
+<p class="kicker in">Wall Street cierra · Nochebuena</p>
+<h1 class="in">Tregua <span class="g">alargada</span></h1>
+<div class="card chartcard in">
+  <div class="chart-head"><span class="name">S&amp;P 500 · la sesión<small>Cada 5 minutos · en % · hora de España</small></span></div>
+  <canvas class="chart tall"></canvas>
+  <p class="note">Frente al cierre del miércoles 23 · sesión corta, cierra a las 19:00 · Yahoo Finance</p>
+</div>
+<span class="sticker green small pop" data-say="trece">7.430,93 · el más alto desde el 13 nov.</span>
+<span class="sticker amber small tilt pop" data-say="tregua">EE. UU. y China · tregua hasta el 10 jul. 2027</span>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>reelLine("canvas.chart", { span: "day", day: "2026-12-24", base: "Cierre del miércoles",
+  series: [{ symbol: "^GSPC", label: "S&P 500", color: "sky" }],
+  draw: [{ to: "17:00", at: 0, for: 2.0 }, { say: "cierra", for: 2.0 }],
+  marks: [{ type: "peak", which: "high", say: "nivel", label: "Máximo · 18:00" }] });</script>
+</body>
+</html>

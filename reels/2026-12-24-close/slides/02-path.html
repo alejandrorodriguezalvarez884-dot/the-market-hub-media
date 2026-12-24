@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="grid">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Cierre</header>
+<main class="reel">
+<p class="kicker in">S&amp;P 500 · de dónde viene</p>
+<h1 class="small in">De su mínimo, <span class="g">casi un 8&nbsp;%</span></h1>
+<div class="card chartcard in">
+  <div class="chart-head"><span class="name">S&amp;P 500<small>Cierre de cada sesión, en puntos</small></span></div>
+  <canvas class="chart tall"></canvas>
+  <p class="note">Cierres diarios desde el 1 de octubre · Yahoo Finance</p>
+</div>
+<span class="sticker red small pop" data-say="máximo">A un 5 % del máximo del 6 oct.</span>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>window.SERIES["^GSPC"].currency = "";  // an index is in points, not dollars
+reelLine("canvas.chart", { series: [{ symbol: "^GSPC", color: "sky" }], span: "daily", from: "2026-10-01", to: "2026-12-24", unit: "price",
+  draw: [{ to: "2026-10-06", at: 0.1, for: 0.8 }, { to: "2026-12-15", say: "quince", for: 1.6 }, { say: "Desde", for: 1.6 }],
+  marks: [{ type: "event", when: "2026-12-15", say: "abril", label: "15 dic · 6.893", color: "down" },
+          { type: "event", when: "2026-10-06", say: "máximo", label: "6 oct · 7.819" }] });</script>
+</body>
+</html>
