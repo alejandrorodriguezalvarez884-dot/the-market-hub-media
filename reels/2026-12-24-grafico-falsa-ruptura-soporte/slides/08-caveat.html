@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+<link rel="stylesheet" href="../../../theme/chart.css">
+</head>
+<body class="light chart-reel" data-bg="plain">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Lee el gráfico</header>
+<main class="reel">
+<p class="kicker red in">Ojo</p>
+<h1 class="small in">Un patrón <span class="hl" data-say="promesa">no es una promesa</span></h1>
+<div class="checks">
+  <p class="in" data-say="junio">Junio: pierde el suelo de mayo; en julio cierra un 6,1 % por debajo</p>
+</div>
+<div class="plot short"><canvas class="chart"></canvas></div>
+<p class="source">JPMorgan Chase (JPM) · velas diarias · Yahoo Finance</p>
+</main>
+<script src="../data/candles.js"></script>
+<script src="../data/episode.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/chart.js"></script>
+<script>
+reelChart("canvas.chart", chartOf({
+  show: [{ to: EPISODE.to }],
+  axis: { at: 0 },
+  marks: [
+    floorLine({ label: "104,40 $" }),
+    { type: "zone", from: "2022-09-26", to: EPISODE.under, color: "amber", label: "Una zona", say: "zona" },
+    { type: "level", price: EPISODE.mayFloor, from: "2022-05-12", to: EPISODE.july, dash: true, color: "down", say: "mayo", for: 0.8, label: "115,02 $" },
+    { type: "ring", day: EPISODE.july, where: "close", r: 22, color: "down", say: "julio" },
+  ],
+}));
+</script>
+</body>
+</html>

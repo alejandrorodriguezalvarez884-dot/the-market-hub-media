@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+<link rel="stylesheet" href="../../../theme/chart.css">
+</head>
+<body class="light chart-reel" data-bg="plain">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Lee el gráfico</header>
+<main class="reel">
+<p class="kicker green in">La respuesta</p>
+<h1 class="in">Lo que <span class="hl" data-say="siguiente">pasó</span></h1>
+<p class="secret">Valor <i></i> Fechas <i></i></p>
+<div class="plot"><canvas class="chart"></canvas></div>
+<p class="source">Velas diarias reales · Yahoo Finance</p>
+</main>
+<script src="../data/candles.js"></script>
+<script src="../data/episode.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/chart.js"></script>
+<script>
+reelChart("canvas.chart", chartOf({
+  show: [{ to: EPISODE.ask }, { to: EPISODE.under, say: "siguiente", for: 0.6 }, { to: EPISODE.back, say: "tercer", for: 0.8 }, { to: EPISODE.thirty, say: "treinta", for: 2.0 }],
+  marks: [
+    floorLine(),
+    { type: "ring", day: EPISODE.under, where: "close", r: 24, color: "down", label: "Sigue debajo", side: "below", say: "debajo" },
+    { type: "ring", day: EPISODE.back, where: "close", r: 26, color: "up", label: "+5,6 % en un día", side: "above", say: "cinco" },
+    { type: "move", from: [EPISODE.ask, EPISODE.askClose], to: [EPISODE.thirty, EPISODE.thirtyClose], color: "up", say: "treinta+0.8", for: 1 },
+    { type: "note", day: "2022-09-01", price: 131, text: "+32,4 % en 30 sesiones", color: "up", side: "above", size: 28, say: "dos+0.4" },
+    { type: "note", day: "2022-07-01", price: 126, text: "Falsa ruptura", color: "ink", side: "above", size: 30, say: "falsa" },
+  ],
+}));
+</script>
+</body>
+</html>
