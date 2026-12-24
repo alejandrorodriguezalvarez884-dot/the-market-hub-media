@@ -227,6 +227,13 @@ export const Frame: React.FC<{ day: number; purse: Purse; title?: React.ReactNod
           <path d="M30 32 q4 -5 8 0 M46 32 q4 -5 8 0" fill="none" stroke="#15132b" strokeWidth="3" strokeLinecap="round" /><path d="M38 42 q4 4 8 0" fill="none" stroke="#c5362e" strokeWidth="3" strokeLinecap="round" />
           <rect x="24" y="56" width="36" height="8" rx="4" fill="#c5362e" /><circle cx="42" cy="68" r="7" fill="#d9a520" /><circle cx="40" cy="66" r="2.5" fill="#fff2b0" />
           <g transform={`rotate(${wave} 68 62)`}><rect x="60" y="20" width="17" height="46" rx="8" fill="#f1efe9" /><circle cx="68" cy="22" r="11" fill="#f1efe9" /><rect x="60" y="20" width="17" height="46" rx="8" fill="url(#nk-cyl)" opacity="0.35" /></g>
+          {/* from day 10 (24 Dec, Christmas Eve): a Santa hat on the cat, a little too big, its tip falling to one side */}
+          {day >= 10 && <g>
+            <path d="M14 16 C18 -14 44 -30 70 -22 C84 -18 92 -4 88 8 C80 -2 70 -6 62 -2 C66 6 68 12 70 16 Z" fill="#c5362e" />
+            <path d="M14 16 C18 -14 44 -30 70 -22 C84 -18 92 -4 88 8 C80 -2 70 -6 62 -2 C66 6 68 12 70 16 Z" fill="url(#nk-ball)" opacity="0.55" />
+            <circle cx="89" cy="11" r="8" fill="#f4f1ea" /><circle cx="89" cy="11" r="8" fill="url(#nk-ball)" opacity="0.5" />
+            <rect x="8" y="10" width="68" height="13" rx="6.5" fill="#f4f1ea" /><rect x="8" y="10" width="68" height="13" rx="6.5" fill="url(#nk-cyl)" opacity="0.45" />
+          </g>}
         </g>
         {/* from day 9 (23 Dec): a bar of turrón, half unwrapped, in front of the cat; for tomorrow's dinner at his mother's, already started */}
         {day >= 9 && <g transform="translate(838 1146) rotate(-4)">
