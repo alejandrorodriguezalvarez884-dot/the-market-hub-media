@@ -1,5 +1,5 @@
 ---
-title: Wall Street sube casi un 2 % en la semana de Navidad y los chips caen un 4,4 % por la ley china
+title: Wall Street sube casi un 2 % en la semana de Navidad y los chips caen un 4,4 % por la ley de chips a China
 description: El repaso de la semana de Wall Street, del lunes 21 al jueves 24 de diciembre de 2026 (el viernes 25 no abrió). El S&P 500 sube un 1,8 % frente al viernes 18, a 7.430,93, su segunda semana seguida al alza y su cierre más alto desde el 13 de noviembre; el Dow Jones gana un 1,9 % y vuelve por encima de 50.000 puntos; el índice de semiconductores pierde un 4,4 %, tras la ley que limita la venta de chips a China, que la Cámara aprobó por 331 a 0 y que Trump dice que firmará. Anthropic cae un 11 % en sus dos primeros días en el Nasdaq 100 y cierra la semana en su máximo; la inflación subyacente PCE sube al 3,4 % y el bono a 10 años sigue por encima del 5 %; y el jueves Washington y Pekín alargan su tregua comercial hasta el 10 de julio.
 kind: reel
 tags: bolsa, wall street, s&p 500, chips, china, anthropic, inflación, tregua comercial
