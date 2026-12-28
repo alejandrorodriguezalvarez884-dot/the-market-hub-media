@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="tape">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Cierre</header>
+<main class="reel">
+<p class="kicker in">Wall Street cierra · lunes 28</p>
+<h1 class="in">Abre en rojo, <span class="y">lo recupera</span></h1>
+<div class="card chartcard in">
+  <div class="chart-head"><span class="name">S&amp;P 500 · la sesión<small>Cada 5 minutos · en % · hora de España</small></span></div>
+  <canvas class="chart tall"></canvas>
+  <p class="note">Frente al cierre del jueves 24 · Yahoo Finance</p>
+</div>
+<span class="sticker red small pop" data-say="rojo">Mínimo · ▼ 0,67 % a las 15:40</span>
+<span class="sticker amber small tilt pop" data-say="cierra">Cierre · 7.418,97 · ▼ 0,16 %</span>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>reelLine("canvas.chart", { span: "day", day: "2026-12-28", base: "Cierre del jueves",
+  series: [{ symbol: "^GSPC", label: "S&P 500", color: "sky" }],
+  draw: [{ to: "16:00", at: 0, for: 1.5 }, { say: "recupera", for: 2.5 }],
+  marks: [{ type: "peak", which: "low", say: "rojo", label: "Mínimo · 15:40" }] });</script>
+</body>
+</html>
