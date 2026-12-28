@@ -42,6 +42,7 @@ en la fila.
 | 2026-12-21 | Qué es un ETF y en qué se diferencia de un fondo: una cesta de acciones que cotiza como una sola; el fondo clásico da un precio al día, al cierre (el valor liquidativo), y el ETF cambia durante la sesión (SEC, Investor.gov) (hoy, primer día de Anthropic en el Nasdaq 100, −8,0 % a 142,61 $ a las 18:06 tras +12,8 % el viernes; el QQQ, de 680,09 $ a las 15:30 a 673,60 $ a las 16:05 y 674,41 $ a las 18:06, −0,51 %; JPMorgan estima un peso del 2,78 %; sale CoreWeave; los fondos que copian el índice suelen comprar en el cierre del viernes; la cesta de tres empresas, 50, 30 y 20 euros; de la lista, n.º 2) | `2026-12-21-etf-y-fondo` |
 | 2026-12-23 | La rotación sectorial: el dinero sale de unos sectores y entra en otros con el tiempo (Fidelity); el índice es la casa y los sectores, las salas (desde el 6 de octubre, cierre más alto del XLK, a las 18:06 de hoy: tecnología −18,4 %, energía −3,4 %, eléctricas +5,2 %, consumo básico +8,1 %, inmobiliario +8,3 %, S&P 500 −6,2 %; hoy, frente al cierre del martes, inmobiliario +0,61 %, consumo básico +0,53 %, eléctricas +0,42 %, tecnología +0,06 %; Yahoo Finance; la fiesta con dos salas; de la lista, n.º 35) | `2026-12-23-rotacion-sectorial` |
 | 2026-12-25 | El dividendo y la fecha ex-dividendo: la empresa reparte parte de su caja; para cobrar hay que constar el día de registro, y la fecha ex-dividendo suele ser ese día: quien compra en ella o después no cobra, cobra quien vende (Investor.gov, SEC) (Costco, dividendo especial de 30 $ por acción, unos 13.300 M$, anunciado el 10 de noviembre, registro el 24 y pago el 4 de diciembre, según investingLive; el 24 abrió a 1.071,38 $, 26,53 $ bajo el cierre del 23, 1.097,91 $, y cerró a 1.091,71 $; hoy, Navidad, Wall Street cerrado; ayer, sesión corta, S&P 500 +0,71 % a 7.430,93 y Costco a 1.051,81 $; Yahoo Finance; la tarta y la porción; de la lista, n.º 4) | `2026-12-25-dividendo-ex-dividendo` |
+| 2026-12-28 | Las recompras de acciones: la empresa compra sus propias acciones a quien quiere vender y las retira; quien no vende tiene un trozo mayor (Apple, 26.339 M de acciones en octubre de 2012, ajustadas por los splits, y 14.532 M en octubre de 2026, −44,8 %; año fiscal 2026: 86.390 M$ en recompras, 297 M de acciones retiradas, un 2,0 %; beneficio neto +18,0 % y BPA diluido +20,4 %; SEC EDGAR; hoy, a las 18:06, Apple −0,43 % y S&P 500 −0,35 %, Yahoo Finance; el mosaico de cien trozos; de la lista, n.º 5) | `2026-12-28-recompras` |
 
 ### Por hacer
 
@@ -49,7 +50,6 @@ En este orden si nada del mercado de hoy pide otro: **gana el que conecta con la
 (día de la Fed, los tipos; un gran resultado, el BPA y la previsión; un split, el split). Un
 concepto que no está en la lista se puede hacer si hoy lo pide el mercado; se añade a «Hechos».
 
-5. Las recompras de acciones
 6. El split: por qué partir una acción no la abarata
 10. Las ventas en corto y el short squeeze
 11. Margen bruto, operativo y neto
