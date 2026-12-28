@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="grid">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Próxima semana</header>
+<main class="reel">
+<p class="kicker in">De dónde viene</p>
+<h1 class="small in">Dos semanas <span class="g">al alza</span></h1>
+<div class="card chartcard in">
+  <div class="chart-head"><span class="name">S&amp;P 500<small>Cierre diario desde octubre · en puntos</small></span></div>
+  <canvas class="chart tall"></canvas>
+  <p class="note">Yahoo Finance, al cierre</p>
+</div>
+<div class="duo">
+  <div class="side up in" data-say="ocho"><small>Desde el 15 de diciembre</small><span class="fig g">▲ 7,8 %</span><p>Cierre del jueves 24: 7.430,93</p></div>
+  <div class="side in" data-say="octubre"><small>Frente al máximo del 6 oct</small><span class="fig r">▼ 5,0 %</span><p>Entonces, 7.818,93</p></div>
+</div>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>window.SERIES["^GSPC"].currency = "points";
+reelLine("canvas.chart", { span: "daily", from: "2026-10-01", to: "2026-12-24", unit: "price",
+  series: [{ symbol: "^GSPC", label: "S&P 500", color: "amber" }],
+  draw: [{ at: 0.2, for: 2.0, to: "2026-12-15" }, { say: "jueves", for: 1.6 }],
+  marks: [{ type: "event", when: "2026-12-15", say: "abril", label: "15 dic · mínimo desde abril" },
+          { type: "peak", which: "high", say: "octubre", label: "6 oct · 7.818,93" }] });</script>
+</body>
+</html>

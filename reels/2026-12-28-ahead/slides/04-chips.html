@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="candles">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Próxima semana</header>
+<main class="reel center">
+<p class="kicker in">Los chips · la semana pasada</p>
+<h1 class="small in">Los chips <span class="r">ya cayeron</span></h1>
+<div class="card chartcard in">
+  <div class="chart-head"><span class="name">Del viernes 18 al jueves 24<small>Cierre frente a cierre, en %</small></span></div>
+  <div id="bars"></div>
+  <p class="note">SOX: índice de semiconductores de Filadelfia · Yahoo Finance</p>
+</div>
+<span class="sticker amber small pop" data-say="Reuters">Reuters: China estudia limitar sus tierras raras</span>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>reelBars("#bars", { rows: [["S&P 500", 1.78, null, "subía"], ["Nvidia", 0.43, "nvidia", "subía"], ["Chips · SOX", -4.43, null, "semiconductores"], ["AMD", -6.19, "amd", "AMD"]], hl: ["Chips · SOX", "AMD"], decimals: 1 });</script>
+</body>
+</html>
