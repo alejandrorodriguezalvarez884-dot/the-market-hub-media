@@ -235,14 +235,25 @@ export const Frame: React.FC<{ day: number; purse: Purse; title?: React.ReactNod
             <rect x="8" y="10" width="68" height="13" rx="6.5" fill="#f4f1ea" /><rect x="8" y="10" width="68" height="13" rx="6.5" fill="url(#nk-cyl)" opacity="0.45" />
           </g>}
         </g>
-        {/* from day 9 (23 Dec): a bar of turrón, half unwrapped, in front of the cat; for tomorrow's dinner at his mother's, already started */}
-        {day >= 9 && <g transform="translate(838 1146) rotate(-4)">
+        {/* days 9 and 10 (23-24 Dec): a bar of turrón, half unwrapped, in front of the cat; it went to Christmas Eve dinner and did not come back */}
+        {day >= 9 && day < 11 && <g transform="translate(838 1146) rotate(-4)">
           {shade(52, 22, 58, 6, 0.7)}
           <path d="M0 8 h104 l6 -8 h-104 z" fill="#e8d6a8" /><path d="M0 8 h104 v12 h-104 z" fill="#d9c08a" />
           {[12, 30, 47, 66, 84].map((x, i) => <ellipse key={x} cx={x} cy={i % 2 ? 13 : 15} rx="5" ry="3" fill="#a5672e" />)}
           <path d="M44 -2 h66 l-6 8 v14 h-60 z" fill="#c5362e" /><path d="M44 6 h60 v14 h-60 z" fill="#a8261f" />
           <rect x="44" y="9" width="60" height="5" fill="#e0b84a" /><path d="M44 6 h60 v14 h-60 z" fill="url(#nk-cyl)" opacity="0.5" />
           <path d="M44 -2 l-6 10 v12" fill="none" stroke="#e0b84a" strokeWidth="1.5" opacity="0.8" />
+        </g>}
+        {/* from day 11 (28 Dec): the mug the brother-in-law gave him at Christmas Eve dinner, «TU ASESOR», where the turrón was */}
+        {day >= 11 && <g transform="translate(856 1092)">
+          {shade(34, 66, 44, 6, 0.7)}
+          <path d="M54 16 q24 0 24 21 q0 21 -24 21" fill="none" stroke="#e9e4d8" strokeWidth="9" strokeLinecap="round" />
+          <path d="M54 16 q24 0 24 21 q0 21 -24 21" fill="none" stroke="#000" strokeWidth="9" strokeLinecap="round" opacity="0.25" />
+          <path d="M0 4 h58 v54 a8 8 0 0 1 -8 8 h-42 a8 8 0 0 1 -8 -8 z" fill="#f4f1ea" />
+          <text x="29" y="30" textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight="900" fontSize="12" fill="#c5362e">TU</text>
+          <text x="29" y="45" textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight="900" fontSize="11" fill="#c5362e">ASESOR</text>
+          <path d="M0 4 h58 v54 a8 8 0 0 1 -8 8 h-42 a8 8 0 0 1 -8 -8 z" fill="url(#nk-cyl)" opacity="0.7" />
+          <ellipse cx="29" cy="4" rx="29" ry="6" fill="#d9d4c8" /><ellipse cx="29" cy="5" rx="24" ry="4" fill="#2a1a12" />
         </g>}
         {/* the duck */}
         {shade(984, 1158, 36, 7)}
