@@ -1,0 +1,22 @@
+{
+  "A": 11,
+  "B": 4,
+  "C": 6,
+  "D": 3,
+  "comments": 0,
+  "winner": "A",
+  "read_utc": "2026-12-29T14:45:47+00:00",
+  "poll": {
+    "total": 24,
+    "options": {
+      "A": "M\u00e1s Nvidia",
+      "B": "M\u00e1s Anthropic",
+      "C": "Fondo S&P 500",
+      "D": "Venderlo todo"
+    },
+    "A": 11,
+    "B": 4,
+    "C": 6,
+    "D": 3
+  }
+}

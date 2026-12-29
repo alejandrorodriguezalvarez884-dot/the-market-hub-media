@@ -254,6 +254,10 @@ export const Frame: React.FC<{ day: number; purse: Purse; title?: React.ReactNod
           <text x="29" y="45" textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight="900" fontSize="11" fill="#c5362e">ASESOR</text>
           <path d="M0 4 h58 v54 a8 8 0 0 1 -8 8 h-42 a8 8 0 0 1 -8 -8 z" fill="url(#nk-cyl)" opacity="0.7" />
           <ellipse cx="29" cy="4" rx="29" ry="6" fill="#d9d4c8" /><ellipse cx="29" cy="5" rx="24" ry="4" fill="#2a1a12" />
+          {/* from day 12 (29 Dec): he has started using it; hot coffee, steam rising */}
+          {day >= 12 && <g fill="none" stroke="#fff6e5" strokeWidth="3" strokeLinecap="round" opacity="0.35">
+            <path d="M20 -4 q-7 -10 0 -20 q7 -10 0 -20" /><path d="M36 -6 q7 -9 0 -18 q-7 -9 0 -18" />
+          </g>}
         </g>}
         {/* the duck */}
         {shade(984, 1158, 36, 7)}

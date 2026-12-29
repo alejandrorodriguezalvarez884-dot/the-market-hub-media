@@ -159,17 +159,32 @@ Reel: https://www.instagram.com/reel/DhfyNqBhshy/
 
 | | Respuesta | Qué haría Nico | Encuesta | Comentarios | Total |
 |---|---|---|---|---|---|
+| A | Más Nvidia **(gana)** | buy NVDA with today's 100 euros | 11 | 0 | 11 |
+| B | Más Anthropic | buy ANT with today's 100 euros | 4 | 0 | 4 |
+| C | Fondo S&P 500 (SPDR SPY) | buy SPY with today's 100 euros | 6 | 0 | 6 |
+| D | Venderlo todo | sell all NVDA, ORCL and ANT at today's open; everything, today's 100 included, stays in cash | 3 | 0 | 3 |
+
+Votación leída el 2026-12-29T14:45:47+00:00 (UTC): 24 votos en la encuesta, 0 comentarios leídos. Gana A.
+Lo que hizo Nico: {"answer": "A", "what": "bought NVDA with the day's 100 euros (106.78 dollars)", "units": 0.766, "price_usd": 139.4, "eurusd": 1.0678, "read_at": "2026-12-29T14:47:31Z (Yahoo Finance, first 5-minute bar of 2026-12-28, 14:30 UTC, NVDA and EURUSD=X; make reeldata in reels/2026-12-29-nico-dia-12/data/series.js)"}
+
+## Día 12 · 2026-12-29
+
+Pregunta: Operation 12: what does Nico do today with his 100 euros?
+Reel: https://www.instagram.com/reel/DhiXzppiGMC/
+
+| | Respuesta | Qué haría Nico | Encuesta | Comentarios | Total |
+|---|---|---|---|---|---|
 | A | Más Nvidia | buy NVDA with today's 100 euros |  |  |  |
 | B | Más Anthropic | buy ANT with today's 100 euros |  |  |  |
-| C | Fondo S&P 500 (SPDR SPY) | buy SPY with today's 100 euros |  |  |  |
-| D | Venderlo todo | sell all NVDA, ORCL and ANT at today's open; everything, today's 100 included, stays in cash |  |  |  |
+| C | Fondo de bonos EE. UU. (iShares IEF, Treasuries 7-10 years) | buy IEF with today's 100 euros |  |  |  |
+| D | No tocar nada | no trade: the 100 euros stay in cash |  |  |  |
 
 Votación: aún sin contar.
 
 ## Cómo está hoy
 
-- Puesto de su bolsillo: 2.000,00 €
+- Puesto de su bolsillo: 2.100,00 €
 - Sin invertir: 100,00 €
-- {"symbol": "NVDA", "name": "Nvidia", "units": 12.6981, "price_usd": 127.26, "eurusd": 1.0804, "cost_eur": 1500.0, "bought": "2026-12-11 (open) 8.593 at 125.73 $ (1.0804); 2026-12-15 (open) 0.8748 at 122.93 $ (1.0754); 2026-12-16 (open) 0.8697 at 123.15 $ (1.0710); 2026-12-17 (open) 0.812 at 131.84 $ (1.0705); 2026-12-23 (open) 0.7938 at 134.50 $ (1.0676); 2026-12-24 (open) 0.7548 at 141.90 $ (1.0711); price_usd is the average"}
+- {"symbol": "NVDA", "name": "Nvidia", "units": 13.4641, "price_usd": 127.95, "eurusd": 1.0804, "cost_eur": 1600.0, "bought": "2026-12-11 (open) 8.593 at 125.73 $ (1.0804); 2026-12-15 (open) 0.8748 at 122.93 $ (1.0754); 2026-12-16 (open) 0.8697 at 123.15 $ (1.0710); 2026-12-17 (open) 0.812 at 131.84 $ (1.0705); 2026-12-23 (open) 0.7938 at 134.50 $ (1.0676); 2026-12-24 (open) 0.7548 at 141.90 $ (1.0711); 2026-12-28 (open) 0.766 at 139.40 $ (1.0678); price_usd is the average"}
 - {"symbol": "ORCL", "name": "Oracle", "units": 1.0617, "price_usd": 101.38, "eurusd": 1.0764, "cost_eur": 100.0, "bought": "2026-12-14 (open)"}
 - {"symbol": "ANT", "name": "Anthropic", "units": 2.1972, "price_usd": 146.25, "eurusd": 1.0711, "cost_eur": 300.0, "bought": "2026-12-21 (open) 1.4614 at 146.59 $ (1.0711); 2026-12-22 (open) 0.7358 at 145.56 $ (1.0711); price_usd is the average"}
