@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="tape">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Cierre</header>
+<main class="reel">
+<p class="kicker in">Wall Street cierra · martes 29</p>
+<h1 class="in">Los chips, <span class="r">a la baja</span> todo el día</h1>
+<div class="card chartcard in">
+  <div class="chart-head"><span class="name">La sesión<small>Cada 5 minutos · en % · hora de España</small></span></div>
+  <canvas class="chart tall"></canvas>
+  <p class="note">Línea discontinua: cierre del lunes 28 · Yahoo Finance</p>
+</div>
+<span class="sticker red small pop" data-say="índice">Semiconductores · ▼ 1,94 %</span>
+<span class="sticker amber small tilt pop" data-say="segundo">S&amp;P 500 · 7.393,40 · ▼ 0,34 %</span>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>reelLine("canvas.chart", { span: "day", day: "2026-12-29", base: "Cierre del lunes",
+  series: [{ symbol: "^SOX", label: "Semiconductores", color: "amber" }, { symbol: "^GSPC", label: "S&P 500", color: "sky" }],
+  draw: [{ to: "17:00", at: 0, for: 1.2 }, { to: "20:00", say: "campana", for: 1.8 }, { say: "minuto", for: 1.6 }],
+  marks: [{ type: "peak", which: "low", say: "minuto", label: "Mínimo · 21:50" }] });</script>
+</body>
+</html>

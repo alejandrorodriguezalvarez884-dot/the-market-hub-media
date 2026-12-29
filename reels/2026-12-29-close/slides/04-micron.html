@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="candles">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Cierre</header>
+<main class="reel center">
+<p class="kicker in">Micron</p>
+<h1 class="small in"><span class="logo"><img src="../../../theme/logos/micron.svg" alt="Micron"></span>Siete <span class="r">de siete</span></h1>
+<div class="card chartcard in">
+  <div class="chart-head"><span class="name">Micron<small>Cada sesión, en %</small></span></div>
+  <div id="streak"></div>
+  <p class="note">Últimas 10 sesiones · Yahoo Finance</p>
+</div>
+<span class="sticker red small pop" data-say="semana">▼ 11 % en la semana · 712,35 $</span>
+<span class="sticker amber small tilt pop" data-say="CXMT">Su rival: la china CXMT</span>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>reelStreak("#streak", { symbol: "MU", day: "2026-12-29", days: 10, run: 7, label: "7 seguidas", at: 0.2, run_say: "séptima" });</script>
+</body>
+</html>
