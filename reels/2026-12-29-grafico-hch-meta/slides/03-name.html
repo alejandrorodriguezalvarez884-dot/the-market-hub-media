@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- The pattern named: the two shoulders, the head, the shape traced -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+<link rel="stylesheet" href="../../../theme/chart.css">
+</head>
+<body class="light chart-reel" data-bg="plain">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Lee el gráfico</header>
+<main class="reel">
+<p class="kicker in">Un patrón de giro</p>
+<h1 class="small in">Es un <span class="hl" data-say="es_un">hombro-cabeza-hombro</span></h1>
+<p class="secret">Valor <i></i> Fechas <i></i></p>
+<div class="plot"><canvas class="chart"></canvas></div>
+<p class="source">Velas diarias reales · Yahoo Finance</p>
+</main>
+<script src="../data/candles.js"></script>
+<script src="../data/episode.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/chart.js"></script>
+<script>
+reelChart("canvas.chart", chartOf({
+  show: [{ to: EPISODE.ask }],
+  marks: [
+    hsPath({ say: "medio", for: 1 }),
+    { type: "ring", day: EPISODE.ls, where: "high", r: 30, color: "amber", label: "Hombro", side: "above", say: "hombros" },
+    { type: "ring", day: EPISODE.rs, where: "high", r: 30, color: "amber", label: "Hombro", side: "above", say: "altura" },
+    { type: "ring", day: EPISODE.head, where: "high", r: 30, color: "amber", label: "Cabeza", side: "below", say: "cabeza_mas" },
+  ],
+}));
+</script>
+</body>
+</html>

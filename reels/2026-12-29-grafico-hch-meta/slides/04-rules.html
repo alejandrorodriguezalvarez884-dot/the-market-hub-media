@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- What makes it, each rule shown on the chart as it is said -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+<link rel="stylesheet" href="../../../theme/chart.css">
+</head>
+<body class="light chart-reel" data-bg="plain">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Lee el gráfico</header>
+<main class="reel">
+<p class="kicker in">Lo que se mira</p>
+<div class="checks">
+  <p class="in" data-say="antes">Antes, una subida</p>
+  <p class="in" data-say="cabeza">Una cabeza más alta que los hombros</p>
+  <p class="in" data-say="iguales">Dos hombros casi iguales</p>
+</div>
+<div class="plot short"><canvas class="chart"></canvas></div>
+<p class="source">Velas diarias reales · Yahoo Finance</p>
+</main>
+<script src="../data/candles.js"></script>
+<script src="../data/episode.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/chart.js"></script>
+<script>
+reelChart("canvas.chart", chartOf({
+  show: [{ to: EPISODE.ask }],
+  marks: [
+    { type: "move", from: [EPISODE.low0, EPISODE.low0Price], to: [EPISODE.ls, EPISODE.lsPrice], color: "up", label: "+15 %", dx: -20, say: "subida", for: 0.8 },
+    { type: "move", from: [EPISODE.rs, EPISODE.rsPrice], to: [EPISODE.rs, EPISODE.headPrice], color: "ink", label: "+17 %", dx: 75, say: "diecisiete", for: 0.6 },
+    { type: "level", price: EPISODE.headPrice, dash: true, color: "ink", from: EPISODE.head, to: EPISODE.rs, say: "diecisiete", for: 0.6 },
+    { type: "level", price: EPISODE.lsPrice, dash: true, color: "amber", from: EPISODE.ls, to: EPISODE.rs, label: "0,3 %", say: "uno", for: 0.6 },
+  ],
+}));
+</script>
+</body>
+</html>
