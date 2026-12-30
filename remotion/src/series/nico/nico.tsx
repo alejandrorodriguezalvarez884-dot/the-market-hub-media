@@ -259,6 +259,16 @@ export const Frame: React.FC<{ day: number; purse: Purse; title?: React.ReactNod
             <path d="M20 -4 q-7 -10 0 -20 q7 -10 0 -20" /><path d="M36 -6 q7 -9 0 -18 q-7 -9 0 -18" />
           </g>}
         </g>}
+        {/* from day 13 (30 Dec): a bowl with the twelve grapes for New Year's Eve, in front of the old laptop; he has counted them */}
+        {day >= 13 && <g transform="translate(52 1112)">
+          {shade(44, 46, 50, 6, 0.75)}
+          {[[18, 14], [32, 10], [46, 12], [60, 15], [24, 2], [38, -1], [52, 2], [31, -11], [45, -10], [72, 20], [12, 22], [38, -21]].map(([x, y], i) => (
+            <g key={i}><circle cx={x + 2} cy={y + 8} r="8.5" fill={i % 3 ? "#7fae3a" : "#94c24a"} /><circle cx={x + 2} cy={y + 8} r="8.5" fill="url(#nk-ball)" opacity="0.8" /></g>
+          ))}
+          <path d="M0 22 h88 c-4 22 -20 30 -44 30 c-24 0 -40 -8 -44 -30 z" fill="#d9e6f2" opacity="0.5" />
+          <path d="M0 22 h88 c-4 22 -20 30 -44 30 c-24 0 -40 -8 -44 -30 z" fill="url(#nk-cyl)" opacity="0.6" />
+          <ellipse cx="44" cy="22" rx="44" ry="5" fill="none" stroke="#eef6ff" strokeWidth="2" opacity="0.7" />
+        </g>}
         {/* the duck */}
         {shade(984, 1158, 36, 7)}
         <g transform="translate(950 1102)">
