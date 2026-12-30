@@ -43,6 +43,7 @@ en la fila.
 | 2026-12-23 | La rotación sectorial: el dinero sale de unos sectores y entra en otros con el tiempo (Fidelity); el índice es la casa y los sectores, las salas (desde el 6 de octubre, cierre más alto del XLK, a las 18:06 de hoy: tecnología −18,4 %, energía −3,4 %, eléctricas +5,2 %, consumo básico +8,1 %, inmobiliario +8,3 %, S&P 500 −6,2 %; hoy, frente al cierre del martes, inmobiliario +0,61 %, consumo básico +0,53 %, eléctricas +0,42 %, tecnología +0,06 %; Yahoo Finance; la fiesta con dos salas; de la lista, n.º 35) | `2026-12-23-rotacion-sectorial` |
 | 2026-12-25 | El dividendo y la fecha ex-dividendo: la empresa reparte parte de su caja; para cobrar hay que constar el día de registro, y la fecha ex-dividendo suele ser ese día: quien compra en ella o después no cobra, cobra quien vende (Investor.gov, SEC) (Costco, dividendo especial de 30 $ por acción, unos 13.300 M$, anunciado el 10 de noviembre, registro el 24 y pago el 4 de diciembre, según investingLive; el 24 abrió a 1.071,38 $, 26,53 $ bajo el cierre del 23, 1.097,91 $, y cerró a 1.091,71 $; hoy, Navidad, Wall Street cerrado; ayer, sesión corta, S&P 500 +0,71 % a 7.430,93 y Costco a 1.051,81 $; Yahoo Finance; la tarta y la porción; de la lista, n.º 4) | `2026-12-25-dividendo-ex-dividendo` |
 | 2026-12-28 | Las recompras de acciones: la empresa compra sus propias acciones a quien quiere vender y las retira; quien no vende tiene un trozo mayor (Apple, 26.339 M de acciones en octubre de 2012, ajustadas por los splits, y 14.532 M en octubre de 2026, −44,8 %; año fiscal 2026: 86.390 M$ en recompras, 297 M de acciones retiradas, un 2,0 %; beneficio neto +18,0 % y BPA diluido +20,4 %; SEC EDGAR; hoy, a las 18:06, Apple −0,43 % y S&P 500 −0,35 %, Yahoo Finance; el mosaico de cien trozos; de la lista, n.º 5) | `2026-12-28-recompras` |
+| 2026-12-30 | Las pequeñas frente a las grandes: el S&P 500, unas 500 grandes empresas de EE. UU.; el Russell 2000, las 2.000 siguientes a las 1.000 mayores (FTSE Russell); con la misma noticia, las pequeñas se mueven más (hoy, a las 18:06, Russell 2000 −1,43 % y S&P 500 −0,65 %; en el último año, el Russell se movió más en 167 de 251 sesiones, 0,94 % al día de media frente a 0,72 %; hasta junio +21,9 % frente a +9,6 %, desde su máximo del 14-ago −13,7 %, en el año +6,7 % frente a +7,3 %; Yahoo Finance; el puerto: trasatlánticos y barcas; n.º 17 de «Por hacer») | `2026-12-30-pequenas-y-grandes` |
 
 ### Por hacer
 
@@ -58,7 +59,6 @@ concepto que no está en la lista se puede hacer si hoy lo pide el mercado; se a
 14. La deuda de una empresa: deuda neta y EBITDA
 15. Cíclicas y defensivas
 16. Crecimiento y valor (growth y value)
-17. Las pequeñas frente a las grandes (Russell 2000 y S&P 500)
 19. La diversificación y la correlación
 20. La volatilidad implícita y por qué cae después de los resultados
 23. El PIB y la recesión técnica
