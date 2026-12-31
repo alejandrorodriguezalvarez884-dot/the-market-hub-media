@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="tape">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Cierre</header>
+<main class="reel">
+<p class="kicker in">Wall Street cierra · jueves 31</p>
+<h1 class="in">Cuarta caída,<br><span class="r">fin de año</span></h1>
+<div class="card chartcard in">
+  <div class="chart-head"><span class="name">S&amp;P 500<small>Las últimas 10 sesiones · en %</small></span></div>
+  <div id="streak"></div>
+  <p class="note">Cierre de cada día frente al anterior · Yahoo Finance</p>
+</div>
+<span class="sticker red small pop" data-say="diciembre">▼ Diciembre: −1,87 %</span>
+<span class="sticker green small tilt pop" data-say="seis">▲ 2026: +6,1 %</span>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>reelStreak("#streak", { symbol: "^GSPC", day: "2026-12-31", days: 10, run: 4, label: "4 seguidas", at: 0.1, run_say: "cuarta" });</script>
+</body>
+</html>

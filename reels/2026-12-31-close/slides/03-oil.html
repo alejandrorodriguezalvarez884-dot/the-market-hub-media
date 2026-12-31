@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="city">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Cierre</header>
+<main class="reel">
+<p class="kicker in">El petróleo</p>
+<h1 class="small in">Irán sube <span class="y">el barril</span></h1>
+<div class="chain">
+  <div class="node in" data-say="Times"><small>Según el New York Times</small><b>EE. UU. estudia atacar Irán</b></div>
+  <i class="link" data-say="Texas"></i>
+  <div class="node up in" data-say="Texas"><small>Petróleo de Texas</small><b>80,70 $</b><span class="fig g">▲ 5,7 %</span></div>
+</div>
+<div class="card in" data-say="aerolíneas">
+  <div id="bars"></div>
+  <p class="note">Al cierre, 22:05 de España · Market Hub (Yahoo Finance)</p>
+</div>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>reelBars("#bars", { sort: false, decimals: 1, hl: ["JetBlue"], rows: [
+  ["JetBlue", -13.13, "", "JetBlue"], ["Alaska Air", -6.62, "", "JetBlue+0.4"], ["Allegiant", -5.40, "", "JetBlue+0.8"],
+  ["S&P 500", -0.90, "", "JetBlue+1.2"]] });</script>
+</body>
+</html>

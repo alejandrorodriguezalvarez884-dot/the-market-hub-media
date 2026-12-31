@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="grid">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Cierre</header>
+<main class="reel">
+<p class="kicker in">La sesión</p>
+<h1 class="small in">En rojo <span class="r">de principio a fin</span></h1>
+<div class="card chartcard in">
+  <div class="chart-head"><span class="name">S&amp;P 500<small>Cada 5 minutos · hora de España</small></span></div>
+  <canvas class="chart tall"></canvas>
+  <p class="note">Frente al cierre del miércoles 30 · Yahoo Finance</p>
+</div>
+<span class="sticker red small pop" data-say="cierra">S&amp;P 500: 7.265,61</span>
+<span class="sticker small tilt pop" data-say="menos">Nasdaq −0,96 % · Dow −0,88 %</span>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>reelLine("canvas.chart", { series: [{ symbol: "^GSPC" }], span: "day", day: "2026-12-31", unit: "pct", base: "Cierre del miércoles",
+  draw: [{ to: "15:35", at: 0.1, for: 0.6 }, { to: "18:40", say: "fondo", for: 2 }, { say: "recorta", for: 2.2 }],
+  marks: [{ type: "peak", which: "low", say: "uno", label: "18:40 · −1,51 %" }] });</script>
+</body>
+</html>
