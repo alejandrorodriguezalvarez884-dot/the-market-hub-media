@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- What makes it, each rule shown on the chart -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+<link rel="stylesheet" href="../../../theme/chart.css">
+</head>
+<body class="light chart-reel" data-bg="plain">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · Lee el gráfico</header>
+<main class="reel">
+<p class="kicker in">Lo que se mira</p>
+<div class="checks">
+  <p class="in" data-say="toques">Cuatro toques en un mes</p>
+  <p class="in" data-say="caida">Antes, una caída del 33 %</p>
+  <p class="in" data-say="cierre">Cierra un 2,3 % debajo, con 2,3 veces el volumen</p>
+</div>
+<div class="plot short"><canvas class="chart"></canvas></div>
+<p class="source">Velas diarias reales · Yahoo Finance</p>
+</main>
+<script src="../data/candles.js"></script>
+<script src="../data/episode.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/chart.js"></script>
+<script>
+reelChart("canvas.chart", chartOf({
+  show: [{ to: EPISODE.ask }],
+  marks: [{ type: "level", price: EPISODE.line, from: EPISODE.t1, dash: true, at: 0, for: 0.01 },
+          { type: "ring", id: "r1", day: EPISODE.t1, where: "low", r: 22, color: "sky", say: "toques" },
+          { type: "ring", id: "r2", day: EPISODE.t2, where: "low", r: 22, color: "sky", say: "toques+0.2" },
+          { type: "ring", id: "r3", day: EPISODE.t3, where: "low", r: 22, color: "sky", say: "toques+0.4" },
+          { type: "ring", id: "r4", day: EPISODE.t4, where: "low", r: 22, color: "sky", say: "toques+0.6" },
+          { type: "move", id: "fall", from: [EPISODE.top, 44.52], to: [EPISODE.t1, 29.73], label: "−33 %", color: "down", say: "caida" },
+          { type: "hide", marks: ["fall"], say: "cierre" },
+          { type: "note", day: EPISODE.ask, price: "low", side: "below", text: "Cierre debajo", color: "down", say: "cierre" }],
+}));
+</script>
+</body>
+</html>
