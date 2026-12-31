@@ -274,6 +274,14 @@ export const Frame: React.FC<{ day: number; purse: Purse; title?: React.ReactNod
         <g transform="translate(950 1102)">
           <ellipse cx="34" cy="38" rx="32" ry="20" fill="#f2c21d" /><circle cx="50" cy="16" r="17" fill="#f2c21d" /><ellipse cx="34" cy="38" rx="32" ry="20" fill="url(#nk-ball)" opacity="0.7" /><circle cx="50" cy="16" r="17" fill="url(#nk-ball)" opacity="0.7" />
           <path d="M64 13 q14 2 20 7 q-8 6 -20 5 z" fill="#e8742a" /><circle cx="55" cy="11" r="3.5" fill="#15132b" /><circle cx="56" cy="10" r="1.2" fill="#fff" />
+          {/* from day 14 (31 Dec, New Year's Eve): a paper party hat on the duck, a little crooked */}
+          {day >= 14 && <g transform="rotate(10 50 0)">
+            <path d="M36 3 L52 -36 L66 3 Z" fill="#8a5be0" />
+            <path d="M40 -6 L62 -6 M44 -17 L59 -17 M48 -27 L56 -27" stroke="#ffd34d" strokeWidth="4" />
+            <path d="M36 3 L52 -36 L66 3 Z" fill="url(#nk-cyl)" opacity="0.6" />
+            <ellipse cx="51" cy="3" rx="15" ry="3.5" fill="#5b3aa6" />
+            <circle cx="52" cy="-37" r="5.5" fill="#ffd34d" /><circle cx="52" cy="-37" r="5.5" fill="url(#nk-ball)" opacity="0.6" />
+          </g>}
         </g>
         {/* Nico, from behind, in his chair */}
         <g transform={`translate(0 ${bob})`}>
