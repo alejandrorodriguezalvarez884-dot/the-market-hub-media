@@ -44,6 +44,7 @@ en la fila.
 | 2026-12-25 | El dividendo y la fecha ex-dividendo: la empresa reparte parte de su caja; para cobrar hay que constar el día de registro, y la fecha ex-dividendo suele ser ese día: quien compra en ella o después no cobra, cobra quien vende (Investor.gov, SEC) (Costco, dividendo especial de 30 $ por acción, unos 13.300 M$, anunciado el 10 de noviembre, registro el 24 y pago el 4 de diciembre, según investingLive; el 24 abrió a 1.071,38 $, 26,53 $ bajo el cierre del 23, 1.097,91 $, y cerró a 1.091,71 $; hoy, Navidad, Wall Street cerrado; ayer, sesión corta, S&P 500 +0,71 % a 7.430,93 y Costco a 1.051,81 $; Yahoo Finance; la tarta y la porción; de la lista, n.º 4) | `2026-12-25-dividendo-ex-dividendo` |
 | 2026-12-28 | Las recompras de acciones: la empresa compra sus propias acciones a quien quiere vender y las retira; quien no vende tiene un trozo mayor (Apple, 26.339 M de acciones en octubre de 2012, ajustadas por los splits, y 14.532 M en octubre de 2026, −44,8 %; año fiscal 2026: 86.390 M$ en recompras, 297 M de acciones retiradas, un 2,0 %; beneficio neto +18,0 % y BPA diluido +20,4 %; SEC EDGAR; hoy, a las 18:06, Apple −0,43 % y S&P 500 −0,35 %, Yahoo Finance; el mosaico de cien trozos; de la lista, n.º 5) | `2026-12-28-recompras` |
 | 2026-12-30 | Las pequeñas frente a las grandes: el S&P 500, unas 500 grandes empresas de EE. UU.; el Russell 2000, las 2.000 siguientes a las 1.000 mayores (FTSE Russell); con la misma noticia, las pequeñas se mueven más (hoy, a las 18:06, Russell 2000 −1,43 % y S&P 500 −0,65 %; en el último año, el Russell se movió más en 167 de 251 sesiones, 0,94 % al día de media frente a 0,72 %; hasta junio +21,9 % frente a +9,6 %, desde su máximo del 14-ago −13,7 %, en el año +6,7 % frente a +7,3 %; Yahoo Finance; el puerto: trasatlánticos y barcas; n.º 17 de «Por hacer») | `2026-12-30-pequenas-y-grandes` |
+| 2027-01-01 | El split: partir cada acción en varias; más acciones, cada una más barata, y la empresa vale lo mismo (Investor.gov, SEC) (hoy, Año Nuevo, Wall Street cerrado; Nvidia cerró 2026, el 31, a 134,85 $: sin su 4 por 1 de julio de 2021 y su 10 por 1 de junio de 2024, 4 × 10 = 40, cada acción costaría 5.394 $; el 10 por 1: cierre de 1.208,88 $ el viernes 7 de junio de 2024 y apertura a 120,37 $ el lunes 10, «to make stock ownership more accessible to employees and investors», según NVIDIA; Yahoo Finance; la pizza: en cuatro o en ocho, la misma pizza; de la lista, n.º 6) | `2027-01-01-split` |
 
 ### Por hacer
 
@@ -51,7 +52,6 @@ En este orden si nada del mercado de hoy pide otro: **gana el que conecta con la
 (día de la Fed, los tipos; un gran resultado, el BPA y la previsión; un split, el split). Un
 concepto que no está en la lista se puede hacer si hoy lo pide el mercado; se añade a «Hechos».
 
-6. El split: por qué partir una acción no la abarata
 10. Las ventas en corto y el short squeeze
 11. Margen bruto, operativo y neto
 12. El flujo de caja libre: beneficio no es caja
