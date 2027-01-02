@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="city">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · La semana</header>
+<main class="reel">
+<p class="kicker in">Miércoles · los tipos</p>
+<h1 class="small in">El bono, <span class="y">en el 5,2 %</span></h1>
+<div class="card chartcard in">
+  <div class="chart-head"><span class="name">Rendimiento a 10 años de EE. UU.<small>Cierre diario de 2026, en %</small></span></div>
+  <canvas class="chart tall"></canvas>
+  <p class="note">Hasta el cierre del 31 de diciembre · Yahoo Finance</p>
+</div>
+<span class="sticker amber small pop" data-say="actas">Actas de la Fed: casi todos ven más subidas</span>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>window.SERIES["^TNX"].currency = "";</script>
+<script>reelLine("canvas.chart", { series: [{ symbol: "^TNX", color: "amber" }], span: "daily", from: "2026-01-02", to: "2026-12-31", unit: "price",
+  draw: [{ to: "2026-10-05", at: 0.2, for: 1.6 }, { say: "bono", for: 1.2 }],
+  marks: [{ type: "event", when: "2026-12-31", say: "cinco", label: "31 dic · 5,20 %" },
+          { type: "event", when: "2026-02-27", say: "febrero", label: "27 feb · 3,96 %", color: "down" }] });</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../theme/reel.css">
+</head>
+<body data-bg="candles">
+<canvas class="bg"></canvas>
+<header class="brand">The Market Hub · La semana</header>
+<main class="reel">
+<p class="kicker in">Lunes y martes · los chips</p>
+<h1 class="small in">La ley, <span class="r">en vigor</span></h1>
+<div class="chain">
+  <div class="node in" data-say="ley"><small>Desde el 1 de enero, sin la firma de Trump</small><b>Limita la venta a China de los chips de IA más potentes</b></div>
+  <i class="link" data-say="índice"></i>
+  <div class="node down in" data-say="índice"><small>Semiconductores de Filadelfia</small><b>Segunda semana en rojo</b><span class="fig r">▼ 4,1 %</span></div>
+</div>
+<div class="card in" data-say="Micron">
+  <p class="label">En la semana · del 24 al 31 de diciembre</p>
+  <div id="bars"></div>
+  <p class="note">Al cierre · Yahoo Finance</p>
+</div>
+</main>
+<script src="../data/series.js"></script>
+<script src="../../../theme/reel.js"></script>
+<script src="../../../theme/reel-charts.js"></script>
+<script>reelBars("#bars", { decimals: 2, hl: ["Micron"], rows: [
+  ["S&P 500", -2.22, null, "Micron"], ["Nasdaq", -2.76, null, "Micron"], ["Semiconductores", -4.14, null, "Micron"], ["Micron", -10.54, null, "diez"]] });</script>
+</body>
+</html>
